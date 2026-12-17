@@ -6,7 +6,8 @@ gate_bad() { GATE_STATUS=1; }
 required_files_check() {
   RF_MISSING=""
   for RF_PATH in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md README.md \
-    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md rules/STYLE_GUIDE.md archive/README.md; do
+    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md rules/STYLE_GUIDE.md rules/COMMON_RULES.md \
+    rules/NEW_CLIENT.md archive/README.md; do
     [ -s "$ROOT/$RF_PATH" ] || RF_MISSING="$RF_MISSING $RF_PATH"
   done
   if [ -n "$RF_MISSING" ]; then
@@ -18,7 +19,7 @@ required_files_check() {
 
 bilingual_check() {
   for BF in CHANGELOG.md README.md AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md \
-    rules/STYLE_GUIDE.md archive/README.md; do
+    rules/STYLE_GUIDE.md rules/COMMON_RULES.md rules/NEW_CLIENT.md archive/README.md; do
     if ! grep -qx '### VN' "$ROOT/$BF" 2>/dev/null || ! grep -qx '### EN' "$ROOT/$BF" 2>/dev/null; then
       printf 'bilingual FAIL %s\n' "$BF"; gate_bad; return
     fi
@@ -29,9 +30,12 @@ bilingual_check() {
 links_check() {
   LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
   for LF in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md README.md \
-    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md rules/STYLE_GUIDE.md archive/README.md; do
+    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md rules/STYLE_GUIDE.md rules/COMMON_RULES.md \
+    rules/NEW_CLIENT.md archive/README.md; do
     [ -f "$ROOT/$LF" ] || continue
     LR="$ROOT/$LF"
+    LF_DIR="$(dirname "$LF")"
+    [ "$LF_DIR" = . ] && LF_DIR=""
     while read -r LN; do
       REST="$LN"
       while [ -n "$REST" ]; do
@@ -42,7 +46,9 @@ links_check() {
             REST="${REST#*)}"
             LT="${LT%%#*}"
             case "$LT" in ''|http:*|https:*|mailto:*) continue ;; esac
-            [ -e "$ROOT/$LT" ] || { printf 'links FAIL %s\n' "$LT"; gate_bad; return; }
+            if [ -n "$LF_DIR" ]; then LPATH="$ROOT/$LF_DIR/$LT"
+            else LPATH="$ROOT/$LT"; fi
+            [ -e "$LPATH" ] || { printf 'links FAIL %s\n' "$LT"; gate_bad; return; }
             ;;
           *) break ;;
         esac

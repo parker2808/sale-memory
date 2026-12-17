@@ -57,6 +57,12 @@ entry_stubs() {
     'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
     'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/archive/README.md"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/rules/COMMON_RULES.md"
+  NC_B="$(printf '%s' ']')"; NC_P="$(printf '%s' '(')"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+    "- ref [x${NC_B}${NC_P}COMMON_RULES.md)" '- gate stub en.' > "$TD/rules/NEW_CLIENT.md"
 }
 
 cl() {
@@ -194,6 +200,78 @@ printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'links FAIL missing-target.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+for OM in rules/COMMON_RULES.md rules/NEW_CLIENT.md; do
+  newtd; cl
+  rm -f "$TD/$OM"
+  take
+  [ "$RC" -ne 0 ] || exit 1
+  echo "$OUT" | grep -q "required-files FAIL.*${OM}" || exit 1
+  echo "$OUT" | grep 'required-files RAN' && exit 1
+done
+
+for OM in rules/COMMON_RULES.md rules/NEW_CLIENT.md; do
+  newtd; cl
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/$OM"
+  take
+  [ "$RC" -ne 0 ] || exit 1
+  echo "$OUT" | grep -qx "bilingual FAIL ${OM}" || exit 1
+  echo "$OUT" | grep 'bilingual RAN' && exit 1
+done
+
+for OM in rules/COMMON_RULES.md rules/NEW_CLIENT.md; do
+  newtd; cl
+  LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+    "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/$OM"
+  take
+  [ "$RC" -ne 0 ] || exit 1
+  echo "$OUT" | grep -qx 'links FAIL missing-target.md' || exit 1
+  echo "$OUT" | grep 'links RAN' && exit 1
+done
+
+newtd; cl
+rm -f "$TD/rules/COMMON_RULES.md"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- decoy vn.' '### EN' '- decoy en.' > "$TD/COMMON_RULES.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+RB_B="$(printf '%s' ']')"; RB_P="$(printf '%s' '(')"; RB_T="root-only.md"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  "- bad [x${RB_B}${RB_P}${RB_T})" '- gate stub en.' > "$TD/archive/README.md"
+printf '%s\n' 'root stub' > "$TD/$RB_T"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL root-only.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+RB_B="$(printf '%s' ']')"; RB_P="$(printf '%s' '(')"; RB_T="root-only.md"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  "- bad [x${RB_B}${RB_P}${RB_T})" '- gate stub en.' > "$TD/archive/README.md"
+printf '%s\n' 'rules stub' > "$TD/rules/$RB_T"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL root-only.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"; SP_T="$(printf '%s%s' 'COMMON_RULES' '.md')"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  "- bad [x${SP_B}${SP_P}${SP_T})" '- gate stub en.' > "$TD/archive/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL COMMON_RULES.md' || exit 1
 echo "$OUT" | grep 'links RAN' && exit 1
 
 exit 0
