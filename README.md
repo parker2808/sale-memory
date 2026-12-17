@@ -23,6 +23,8 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Nghiên cứu khách | [skills/account-research/SKILL.md](skills/account-research/SKILL.md) |
 | Đề xuất và RFP | [skills/proposal-and-rfp/SKILL.md](skills/proposal-and-rfp/SKILL.md) |
 | Dàn ý pitch | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
+| Email theo dõi | [skills/follow-up-email/SKILL.md](skills/follow-up-email/SKILL.md) |
+| Lưu lên GitHub | [skills/save-to-github/SKILL.md](skills/save-to-github/SKILL.md) |
 | Bản đồ này | [README.md](README.md) |
 
 ### EN
@@ -46,4 +48,6 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Research an account | [skills/account-research/SKILL.md](skills/account-research/SKILL.md) |
 | Proposal and RFP | [skills/proposal-and-rfp/SKILL.md](skills/proposal-and-rfp/SKILL.md) |
 | Pitch deck outline | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
+| Follow-up email | [skills/follow-up-email/SKILL.md](skills/follow-up-email/SKILL.md) |
+| Save to GitHub | [skills/save-to-github/SKILL.md](skills/save-to-github/SKILL.md) |
 | This map | [README.md](README.md) |
