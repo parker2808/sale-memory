@@ -19,6 +19,7 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Mở repo khách | [rules/NEW_CLIENT.md](rules/NEW_CLIENT.md) |
 | Hồ sơ công ty mẫu | [company/PROFILE.md](company/PROFILE.md) |
 | Sản phẩm và giá mẫu | [company/PRODUCTS_AND_PRICING.md](company/PRODUCTS_AND_PRICING.md) |
+| Nối AI với repo | [docs/connect-to-ai.md](docs/connect-to-ai.md) |
 | Bản đồ này | [README.md](README.md) |
 
 ### EN
@@ -38,4 +39,5 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Open a client repo | [rules/NEW_CLIENT.md](rules/NEW_CLIENT.md) |
 | Sample company profile | [company/PROFILE.md](company/PROFILE.md) |
 | Sample products and prices | [company/PRODUCTS_AND_PRICING.md](company/PRODUCTS_AND_PRICING.md) |
+| Connect AI to the repo | [docs/connect-to-ai.md](docs/connect-to-ai.md) |
 | This map | [README.md](README.md) |

@@ -3,6 +3,7 @@ What: local gate for sale-memory.
 Last updated: 18 Dec 2026.
 
 ### VN
+- 18 Dec 2026: thêm docs/connect-to-ai.md; cập nhật README và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm hồ sơ công ty mẫu và sản phẩm giá mẫu trong company/.
 - 18 Dec 2026: cổng bắt buộc và kiểm tra liên kết cho COMMON_RULES và NEW_CLIENT.
 - 18 Dec 2026: thêm cổng kiểm tra cục bộ.
@@ -10,6 +11,7 @@ Last updated: 18 Dec 2026.
 - 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
 - 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
 ### EN
+- 18 Dec 2026: add docs/connect-to-ai.md; update README and PROJECT_CONTEXT.
 - 18 Dec 2026: add sample company profile and sample product figures under company/.
 - 18 Dec 2026: gate now requires and link-checks COMMON_RULES and NEW_CLIENT.
 - 18 Dec 2026: add the local gate.
