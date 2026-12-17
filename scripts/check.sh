@@ -1,0 +1,130 @@
+#!/bin/sh
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+GATE_STATUS=0
+gate_bad() { GATE_STATUS=1; }
+
+required_files_check() {
+  RF_MISSING=""
+  for RF_PATH in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md; do
+    [ -s "$ROOT/$RF_PATH" ] || RF_MISSING="$RF_MISSING $RF_PATH"
+  done
+  if [ -n "$RF_MISSING" ]; then
+    printf 'required-files FAIL%s\n' "$RF_MISSING"
+    gate_bad; return
+  fi
+  printf 'required-files RAN\n'
+}
+
+bilingual_check() {
+  BF=CHANGELOG.md
+  if ! grep -qx '### VN' "$ROOT/$BF" 2>/dev/null || ! grep -qx '### EN' "$ROOT/$BF" 2>/dev/null; then
+    printf 'bilingual FAIL %s\n' "$BF"; gate_bad; return
+  fi
+  printf 'bilingual RAN\n'
+}
+
+links_check() {
+  LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
+  for LF in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md; do
+    [ -f "$ROOT/$LF" ] || continue
+    LR="$ROOT/$LF"
+    while read -r LN; do
+      REST="$LN"
+      while [ -n "$REST" ]; do
+        case "$REST" in
+          *"${LB}${LP}"*)
+            REST="${REST#*"${LB}${LP}"}"
+            LT="${REST%%)*}"
+            REST="${REST#*)}"
+            LT="${LT%%#*}"
+            case "$LT" in ''|http:*|https:*|mailto:*) continue ;; esac
+            [ -e "$ROOT/$LT" ] || { printf 'links FAIL %s\n' "$LT"; gate_bad; return; }
+            ;;
+          *) break ;;
+        esac
+      done
+    done < "$LR"
+  done
+  printf 'links RAN\n'
+}
+
+skills_frontmatter_check() {
+  SK_ANY=0
+  for SK_FILE in "$ROOT"/skills/*/SKILL.md; do
+    [ -f "$SK_FILE" ] || continue
+    SK_ANY=1
+    SK_DIR="$(basename "$(dirname "$SK_FILE")")"
+    SK_NAME="$(awk '/^---$/{p++;next} p==1 && /^name:/{sub(/^name:[ ]*/,"");print;exit}' "$SK_FILE")"
+    if [ "$SK_NAME" != "$SK_DIR" ]; then
+      printf 'skills-frontmatter FAIL %s\n' "$SK_FILE"; gate_bad; return
+    fi
+  done
+  if [ "$SK_ANY" -eq 0 ]; then printf 'skills-frontmatter RAN count=0\n'
+  else printf 'skills-frontmatter RAN\n'; fi
+}
+
+secrets_gitleaks_check() {
+  if ! command -v gitleaks >/dev/null 2>&1; then
+    printf 'secrets-gitleaks NOT-RUN\n'; gate_bad; return
+  fi
+  if gitleaks detect --source "$ROOT" --redact --no-banner; then
+    printf 'secrets-gitleaks RAN\n'
+  else
+    printf 'secrets-gitleaks FAIL %s\n' "$?"; gate_bad
+  fi
+}
+
+privacy_check() {
+  N1="$(printf '%s%s' 's' 'k-')"; N2="$(printf '%s%s' 'AK' 'IA')"
+  N3="$(printf '%s %s %s' 'BEGIN' 'PRIVATE' 'KEY')"
+  N4="$(printf '%s %s %s' 'BEGIN' 'RSA' 'PRIVATE KEY')"
+  N5="$(printf '%s%s' 'xox' 'b-')"; N6="$(printf '%s%s' 'gh' 'p_')"
+  N7="$(printf '%s%s' 'github_pat' '_')"
+  R4P="$(printf '%s_%s|%s-%s|%s%s|%s|%s%s|%s' \
+    api key api key api key secret pass word token)"
+  PF_LOG="$(mktemp -t salepriv)"
+  find "$ROOT" -path "$ROOT/.git" -prune -o -type f -print | while read -r PF; do
+    grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' "$PF" 2>/dev/null | while read -r EM; do
+      case "${EM#*@}" in example.com|example.org|example.net) ;; *)
+        printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"; break ;; esac
+    done
+    grep -oE '\+[0-9][0-9 -]{6,}[0-9]' "$PF" 2>/dev/null | while read -r PH; do
+      case "$PH" in *-*-*-*) continue ;; esac
+      PD="$(echo "$PH" | tr -cd 0-9 | wc -c | tr -d ' ')"
+      if [ "$PD" -ge 8 ] && [ "$PD" -le 15 ]; then
+        printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"; break
+      fi
+    done
+    for NN in "$N1" "$N2" "$N3" "$N4" "$N5" "$N6" "$N7"; do
+      if grep -qF "$NN" "$PF" 2>/dev/null; then
+        printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"; break
+      fi
+    done
+    grep -qiE "(${R4P})[[:space:]]*[:=][[:space:]]*[^[:space:]]" "$PF" 2>/dev/null && {
+      printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"
+    }
+  done
+  if [ -s "$PF_LOG" ]; then rm -f "$PF_LOG"; gate_bad; return; fi
+  rm -f "$PF_LOG"
+  printf 'privacy RAN\n'
+}
+
+gate_coverage_check() {
+  if [ -n "${SALE_GATE_COVERAGE:-}" ]; then return 0; fi
+  if [ ! -f "$ROOT/tests/test-gate-coverage.sh" ]; then
+    printf 'gate-coverage NOT-RUN\n'; gate_bad; return
+  fi
+  SALE_GATE_COVERAGE=1 export SALE_GATE_COVERAGE
+  sh "$ROOT/tests/test-gate-coverage.sh"; GC=$?
+  if [ "$GC" -eq 0 ]; then printf 'gate-coverage RAN\n'
+  else printf 'gate-coverage FAIL %s\n' "$GC"; gate_bad; fi
+}
+
+required_files_check
+links_check
+skills_frontmatter_check
+secrets_gitleaks_check
+privacy_check
+bilingual_check
+gate_coverage_check
+exit "$GATE_STATUS"
