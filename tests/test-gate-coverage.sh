@@ -45,9 +45,20 @@ take() {
 
 trap 'rm -rf "$TD"' EXIT
 
+entry_stubs() {
+  mkdir -p "$TD/docs"
+  for EP in README.md AGENTS.md PROJECT_CONTEXT.md; do
+    printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+      'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/$EP"
+  done
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/docs/LESSONS.md"
+}
+
 cl() {
   printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
     'Last updated: 18 Dec 2026.' '### VN' '- x' '### EN' '- x' > "$TD/CHANGELOG.md"
+  entry_stubs
 }
 
 newtd; cl
@@ -68,6 +79,7 @@ printf '2026-12-18 ok name@example.com sentence password\n' > "$TD/ok.txt"
 printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
   'Last updated: 18 Dec 2026.' '### VN' '- 18 Dec 2026: thêm cổng kiểm tra cục bộ.' \
   '### EN' '- 18 Dec 2026: add the local gate.' > "$TD/CHANGELOG.md"
+entry_stubs
 take
 [ "$RC" -eq 0 ] || exit 1
 for ID in required-files links skills-frontmatter secrets-gitleaks privacy bilingual; do
@@ -126,5 +138,32 @@ j=0; while [ "$j" -lt 7 ]; do j=$((j + 1))
   echo "$OUT" | grep -qx "privacy FAIL $TD/n$j.txt" || exit 1
 done
 echo "$OUT" | grep 'privacy RAN' && exit 1
+
+newtd; cl
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/AGENTS.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL AGENTS.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+for OM in README.md AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md; do
+  newtd; cl
+  rm -f "$TD/$OM"
+  take
+  [ "$RC" -ne 0 ] || exit 1
+  echo "$OUT" | grep -q "required-files FAIL.*${OM}" || exit 1
+  echo "$OUT" | grep 'required-files RAN' && exit 1
+done
+
+newtd; cl
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-target.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
 
 exit 0

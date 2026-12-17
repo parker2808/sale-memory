@@ -5,7 +5,8 @@ gate_bad() { GATE_STATUS=1; }
 
 required_files_check() {
   RF_MISSING=""
-  for RF_PATH in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md; do
+  for RF_PATH in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md README.md \
+    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md; do
     [ -s "$ROOT/$RF_PATH" ] || RF_MISSING="$RF_MISSING $RF_PATH"
   done
   if [ -n "$RF_MISSING" ]; then
@@ -16,16 +17,18 @@ required_files_check() {
 }
 
 bilingual_check() {
-  BF=CHANGELOG.md
-  if ! grep -qx '### VN' "$ROOT/$BF" 2>/dev/null || ! grep -qx '### EN' "$ROOT/$BF" 2>/dev/null; then
-    printf 'bilingual FAIL %s\n' "$BF"; gate_bad; return
-  fi
+  for BF in CHANGELOG.md README.md AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md; do
+    if ! grep -qx '### VN' "$ROOT/$BF" 2>/dev/null || ! grep -qx '### EN' "$ROOT/$BF" 2>/dev/null; then
+      printf 'bilingual FAIL %s\n' "$BF"; gate_bad; return
+    fi
+  done
   printf 'bilingual RAN\n'
 }
 
 links_check() {
   LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
-  for LF in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md; do
+  for LF in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md README.md \
+    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md; do
     [ -f "$ROOT/$LF" ] || continue
     LR="$ROOT/$LF"
     while read -r LN; do
