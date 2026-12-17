@@ -46,13 +46,17 @@ take() {
 trap 'rm -rf "$TD"' EXIT
 
 entry_stubs() {
-  mkdir -p "$TD/docs"
+  mkdir -p "$TD/docs" "$TD/rules" "$TD/archive"
   for EP in README.md AGENTS.md PROJECT_CONTEXT.md; do
     printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
       'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/$EP"
   done
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
     'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/docs/LESSONS.md"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/archive/README.md"
 }
 
 cl() {
@@ -161,6 +165,33 @@ LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
   'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
   "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-target.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+for OM in rules/STYLE_GUIDE.md archive/README.md; do
+  newtd; cl
+  rm -f "$TD/$OM"
+  take
+  [ "$RC" -ne 0 ] || exit 1
+  echo "$OUT" | grep -q "required-files FAIL.*${OM}" || exit 1
+  echo "$OUT" | grep 'required-files RAN' && exit 1
+done
+
+newtd; cl
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/archive/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL archive/README.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'links FAIL missing-target.md' || exit 1
