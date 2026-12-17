@@ -89,7 +89,6 @@ privacy_check() {
         printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"; break ;; esac
     done
     grep -oE '\+[0-9][0-9 -]{6,}[0-9]' "$PF" 2>/dev/null | while read -r PH; do
-      case "$PH" in *-*-*-*) continue ;; esac
       PD="$(echo "$PH" | tr -cd 0-9 | wc -c | tr -d ' ')"
       if [ "$PD" -ge 8 ] && [ "$PD" -le 15 ]; then
         printf 'privacy FAIL %s\n' "$PF"; echo 1 >> "$PF_LOG"; break

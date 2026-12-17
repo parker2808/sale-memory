@@ -1,6 +1,5 @@
 #!/bin/sh
 set -u
-TC_FAIL=0
 ROOT_SRC="$(cd "$(dirname "$0")/.." && pwd)"
 CHECK_SRC="$ROOT_SRC/scripts/check.sh"
 
@@ -12,7 +11,12 @@ SM_SAMPLE="  skills-frontmatter_check"
 if is_col0 "$SM_SAMPLE" || ! is_col0 "skills_frontmatter_check"; then exit 1; fi
 grep -q '^skills_frontmatter_check$' "$CHECK_SRC" || exit 1
 grep -q 'privacy_check' "$CHECK_SRC" && grep -q 'privacy RAN' "$CHECK_SRC" || exit 1
-grep -q 'docs/index.html' "$CHECK_SRC" && exit 1
+grep -q '^gate_coverage_check$' "$CHECK_SRC" || exit 1
+grep -q 'gate-coverage RAN' "$CHECK_SRC" || exit 1
+grep -q 'tests/test-gate-coverage.sh' "$CHECK_SRC" || exit 1
+HN="$(printf '%s%s%s' 'docs/' 'index' '.html')"
+grep -q "$HN" "$CHECK_SRC" && exit 1
+grep -q "$HN" "$0" && exit 1
 
 TD=""
 newtd() {
@@ -26,11 +30,17 @@ newtd() {
 run_td() {
   SAVE_PATH="$PATH"
   if [ -n "${1:-}" ]; then PATH="$1"; export PATH; fi
-  RC=0
-  OUT="$(cd "$TD" && SALE_GATE_COVERAGE=1 sh scripts/check.sh 2>&1)" || RC=$?
+  RC_RUN=0
+  OUT="$(cd "$TD" && SALE_GATE_COVERAGE=1 sh scripts/check.sh 2>&1)" || RC_RUN=$?
   PATH="$SAVE_PATH"; export PATH
   printf '%s\n' "$OUT"
-  return "$RC"
+  return "$RC_RUN"
+}
+
+take() {
+  RC=0
+  if [ -n "${1:-}" ]; then OUT="$(run_td "$1")" || RC=$?
+  else OUT="$(run_td)" || RC=$?; fi
 }
 
 trap 'rm -rf "$TD"' EXIT
@@ -41,15 +51,15 @@ cl() {
 }
 
 newtd; cl
-OUT="$(run_td /usr/bin:/bin)" || true
+take /usr/bin:/bin
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'secrets-gitleaks NOT-RUN' || exit 1
 echo "$OUT" | grep 'secrets-gitleaks RAN' && exit 1
 
 newtd
-BADEM="$(printf '%s@%s.%s' 'sales' 'acme' 'test')"
-printf '%s\n' "$BADEM" > "$TD/leak.txt"
-cl
-OUT="$(run_td)" || true
+printf '%s\n' "$(printf '%s@%s.%s' 'sales' 'acme' 'test')" > "$TD/leak.txt"
+cl; take
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx "privacy FAIL $TD/leak.txt" || exit 1
 echo "$OUT" | grep 'privacy RAN' && exit 1
 
@@ -58,34 +68,45 @@ printf '2026-12-18 ok name@example.com sentence password\n' > "$TD/ok.txt"
 printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
   'Last updated: 18 Dec 2026.' '### VN' '- 18 Dec 2026: thêm cổng kiểm tra cục bộ.' \
   '### EN' '- 18 Dec 2026: add the local gate.' > "$TD/CHANGELOG.md"
-OUT="$(run_td)" || true
+take
+[ "$RC" -eq 0 ] || exit 1
 for ID in required-files links skills-frontmatter secrets-gitleaks privacy bilingual; do
   echo "$OUT" | grep -q "${ID} RAN" || exit 1
 done
 
 newtd
-BADPH="$(printf '%s%s %s %s %s' '+' '1' '234' '567' '8901')"
-printf '%s\n' "$BADPH" > "$TD/phone.txt"
-cl
-OUT="$(run_td)" || true
+printf '%s\n' "$(printf '%s%s %s %s %s' '+' '1' '234' '567' '8901')" > "$TD/phone.txt"
+cl; take
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx "privacy FAIL $TD/phone.txt" || exit 1
 echo "$OUT" | grep 'privacy RAN' && exit 1
 
 newtd
-PW="$(printf '%s%s' 'pass' 'word')"; printf '%s = hunter2\n' "$PW" > "$TD/assign.txt"; cl
-OUT="$(run_td)" || true
+printf '%s\n' "$(printf '%s%s-%s-%s-%s' '+' '84' '901' '234' '567')" > "$TD/hy.txt"
+cl; take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx "privacy FAIL $TD/hy.txt" || exit 1
+echo "$OUT" | grep 'privacy RAN' && exit 1
+
+newtd
+PW="$(printf '%s%s' 'pass' 'word')"
+printf '%s: hunter2\n' "$PW" > "$TD/assign.txt"
+cl; take
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx "privacy FAIL $TD/assign.txt" || exit 1
 echo "$OUT" | grep 'privacy RAN' && exit 1
 
 newtd
 printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
   'Last updated: 18 Dec 2026.' '### VN' '- x' > "$TD/CHANGELOG.md"
-OUT="$(run_td)" || true
+take
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'bilingual FAIL CHANGELOG.md' || exit 1
 echo "$OUT" | grep 'bilingual RAN' && exit 1
 
 newtd; rm -f "$TD/CHANGELOG.md"
-OUT="$(run_td)" || true
+take
+[ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -q 'required-files FAIL.*CHANGELOG.md' || exit 1
 echo "$OUT" | grep 'required-files RAN' && exit 1
 
@@ -99,7 +120,8 @@ for P in "$(printf '%s%s' 's' 'k-')x" "$(printf '%s%s' 'AK' 'IA')x" \
 do
   i=$((i + 1)); printf '%s\n' "$P" > "$TD/n$i.txt"
 done
-OUT="$(run_td)" || true
+take
+[ "$RC" -ne 0 ] || exit 1
 j=0; while [ "$j" -lt 7 ]; do j=$((j + 1))
   echo "$OUT" | grep -qx "privacy FAIL $TD/n$j.txt" || exit 1
 done
