@@ -178,7 +178,6 @@ for OM in rules/STYLE_GUIDE.md archive/README.md; do
   echo "$OUT" | grep -q "required-files FAIL.*${OM}" || exit 1
   echo "$OUT" | grep 'required-files RAN' && exit 1
 done
-
 newtd; cl
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
   'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/archive/README.md"
