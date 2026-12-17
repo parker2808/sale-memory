@@ -6,7 +6,7 @@ Last updated: 18 Dec 2026.
 
 Đối tượng: nhân viên kinh doanh B2B phi kỹ thuật dùng repo này với Claude hoặc agent AI khác.
 
-**Cấm (cho đến khi có rules/COMMON_RULES.md):** không đưa bí mật vào repo; không lưu dữ liệu liên hệ cá nhân của khách; không gửi bất kỳ thứ gì cho khách nếu chưa có người duyệt.
+Luật làm việc: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
 Chạy `sh scripts/check.sh` trước commit hoặc handoff.
 
@@ -26,7 +26,7 @@ Chạy `sh scripts/check.sh` trước commit hoặc handoff.
 
 Audience: non-tech B2B sales staff using this repo with Claude or another AI agent.
 
-**Forbidden (until rules/COMMON_RULES.md exists):** no secrets in the repo; no personal contact data of clients; never send anything to a client without human approval.
+Operating rules: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
 Run `sh scripts/check.sh` before commit or handoff.
 
