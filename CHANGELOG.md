@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 Vietnamese reference: [CHANGELOG.vi.md](CHANGELOG.vi.md)
 
+- 18 Dec 2026: move the Vietnamese text of STYLE_GUIDE, COMMON_RULES, NEW_CLIENT, and archive/README into .vi.md files; the sources are English only; STYLE_GUIDE and archive/README describe the English source and its .vi.md reference.
 - 18 Dec 2026: move the Vietnamese text of CHANGELOG into CHANGELOG.vi.md; the source is English only.
 - 18 Dec 2026: move the Vietnamese text of README, AGENTS, and PROJECT_CONTEXT into .vi.md files; the sources are English only; PROJECT_CONTEXT says the repo is public.
 - 18 Dec 2026: let the gate accept both the old shared layout and the new split .vi.md layout during the transition; check links in every Markdown file.
