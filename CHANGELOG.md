@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 Vietnamese reference: [CHANGELOG.vi.md](CHANGELOG.vi.md)
 
+- 18 Dec 2026: move the Vietnamese text of the account-research, proposal-and-rfp, and pitch-deck skills into SKILL.vi.md files; the sources are English only.
 - 18 Dec 2026: move the Vietnamese text of company/ and templates/ into .vi.md files; the sources are English only.
 - 18 Dec 2026: move the Vietnamese text of the docs Markdown files into .vi.md files; the sources are English only.
 - 18 Dec 2026: move the Vietnamese text of STYLE_GUIDE, COMMON_RULES, NEW_CLIENT, and archive/README into .vi.md files; the sources are English only; STYLE_GUIDE and archive/README describe the English source and its .vi.md reference.
