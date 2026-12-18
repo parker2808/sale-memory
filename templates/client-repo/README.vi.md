@@ -8,4 +8,4 @@ Repo riêng cho một khách B2B. Repo kế thừa Base sale-memory và không n
 
 Một người đọc trước khi khách nhận.
 
-Cập nhật hồ sơ khách tại [CLIENT_BRIEF.md](CLIENT_BRIEF.md).
+Cập nhật hồ sơ khách tại [CLIENT_BRIEF.vi.md](CLIENT_BRIEF.vi.md).

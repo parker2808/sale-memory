@@ -12,4 +12,4 @@ English source: [07-appendix-glossary-and-cheatsheet.md](07-appendix-glossary-an
 **skill** — thủ tục trong skills/ như account-research, proposal-and-rfp, pitch-deck, follow-up-email, save-to-github.
 **template** — khung sẵn trong templates/ cho thư hoặc đề xuất.
 
-Tóm tắt nhanh: [04-daily-sales-workflows.md](04-daily-sales-workflows.md), [05-office-deliverables.md](05-office-deliverables.md), [06-privacy-and-review-checklist.md](06-privacy-and-review-checklist.md).
+Tóm tắt nhanh: [04-daily-sales-workflows.vi.md](04-daily-sales-workflows.vi.md), [05-office-deliverables.vi.md](05-office-deliverables.vi.md), [06-privacy-and-review-checklist.vi.md](06-privacy-and-review-checklist.vi.md).

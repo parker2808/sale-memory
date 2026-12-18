@@ -4,7 +4,7 @@ Last updated: 18 Dec 2026.
 
 English source: [06-privacy-and-review-checklist.md](06-privacy-and-review-checklist.md)
 
-Trước khi dán vào GitHub hoặc vào Claude, loại bỏ nội dung nhạy cảm. Luật đầy đủ tại [../rules/COMMON_RULES.md](../rules/COMMON_RULES.md).
+Trước khi dán vào GitHub hoặc vào Claude, loại bỏ nội dung nhạy cảm. Luật đầy đủ tại [../rules/COMMON_RULES.vi.md](../rules/COMMON_RULES.vi.md).
 
 - bí mật đăng nhập và mã truy cập
 - thông tin liên hệ cá nhân

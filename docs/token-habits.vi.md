@@ -14,4 +14,4 @@ Bốn thói quen giúp agent tiết kiệm lượt chữ khi làm việc với r
 
 4. Đổi tập đính kèm giữa các cuộc trò chuyện, không giữa một việc. Giữ cùng trợ lý cho một việc.
 
-Cuộc trò chuyện dài: [docs/agent-work.md](agent-work.md).
+Cuộc trò chuyện dài: [docs/agent-work.md](agent-work.vi.md).

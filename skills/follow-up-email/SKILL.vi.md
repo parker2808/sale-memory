@@ -11,7 +11,7 @@ English source: [SKILL.md](SKILL.md)
 
 **Các bước**
 
-1. Đọc [../../rules/COMMON_RULES.md](../../rules/COMMON_RULES.md) để giữ giới hạn nội dung và duyệt người.
+1. Đọc [../../rules/COMMON_RULES.vi.md](../../rules/COMMON_RULES.vi.md) để giữ giới hạn nội dung và duyệt người.
 2. Soạn **Chủ đề** — một dòng ngắn phản ánh nội dung cuộc trao đổi.
 3. Soạn **Tóm tắt** — vài câu nhắc lại điểm chính đã nói.
 4. Soạn **Việc đã thống nhất** — từng bước hoặc cam kết rõ ràng trong phạm vi đã duyệt.

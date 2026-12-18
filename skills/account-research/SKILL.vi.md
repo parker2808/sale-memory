@@ -13,7 +13,7 @@ English source: [SKILL.md](SKILL.md)
 
 **Các bước**
 
-1. Đọc [../../rules/COMMON_RULES.md](../../rules/COMMON_RULES.md) để giữ giới hạn nội dung và duyệt người.
+1. Đọc [../../rules/COMMON_RULES.vi.md](../../rules/COMMON_RULES.vi.md) để giữ giới hạn nội dung và duyệt người.
 2. Ghi **Tài khoản** — tên tổ chức, ngành, quy mô ước lượng nếu đã biết.
 3. Ghi **Họ làm gì** — sản phẩm hoặc dịch vụ chính, khách hàng của họ, địa lý nếu có.
 4. Ghi **Vì sao đáng nói chuyện** — một vài lý do kinh doanh ngắn, không hứa hẹn chưa được duyệt.

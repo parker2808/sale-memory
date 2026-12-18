@@ -4,7 +4,7 @@ Last updated: 18 Dec 2026.
 
 English source: [03-connect-claude-and-ai.md](03-connect-claude-and-ai.md)
 
-Claude là AI chính. Cách gắn Base và repo khách: [docs/connect-to-ai.md](../docs/connect-to-ai.md). Luật chung: [rules/COMMON_RULES.md](../rules/COMMON_RULES.md).
+Claude là AI chính. Cách gắn Base và repo khách: [docs/connect-to-ai.vi.md](../docs/connect-to-ai.vi.md). Luật chung: [rules/COMMON_RULES.vi.md](../rules/COMMON_RULES.vi.md).
 
 Agent khác dùng cùng ba lớp: luật Base, sự kiện repo khách, rồi skill trong thư mục skills/ khớp việc bạn làm (thư mục skills/ nằm trong Base này).
 

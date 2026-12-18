@@ -8,4 +8,4 @@ Base là repo sale-memory: luật chung, company/, skills/, và templates/. Repo
 
 Sự kiện khách nằm trong CLIENT_BRIEF.md và trong notes đã có sẵn trong repo khách. Không dán luật Base vào repo khách.
 
-Đọc luật tại [rules/COMMON_RULES.md](../rules/COMMON_RULES.md). Khung repo khách tại [templates/client-repo/README.md](../templates/client-repo/README.md).
+Đọc luật tại [rules/COMMON_RULES.vi.md](../rules/COMMON_RULES.vi.md). Khung repo khách tại [templates/client-repo/README.vi.md](../templates/client-repo/README.vi.md).

@@ -10,6 +10,6 @@ GitHub lưu repo: kho file của một dự án. Repo có nhánh; nhánh là b�
 
 Trên trang web bạn mở repo, chọn nhánh, mở file văn bản, sửa nội dung, rồi lưu. Sau đó gửi pull request để đồng nghiệp xem lại. Khi duyệt xong, thay đổi vào nhánh chính.
 
-Repo khách mới theo [rules/NEW_CLIENT.md](../rules/NEW_CLIENT.md).
+Repo khách mới theo [rules/NEW_CLIENT.vi.md](../rules/NEW_CLIENT.vi.md).
 
 Một người đọc trước khi khách nhận.

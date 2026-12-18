@@ -13,4 +13,4 @@ Dữ liệu mẫu, không phải công ty thật.
 - **Điểm mạnh:** quy trình chuẩn hóa, báo cáo định kỳ, đội vận hành theo ca.
 - **Cách làm việc:** hợp đồng khung, phụ lục theo gói; không công bố thông tin liên hệ cá nhân trong repo này.
 
-Chi tiết gói và con số minh họa nằm ở [PRODUCTS_AND_PRICING.md](PRODUCTS_AND_PRICING.md). Luật vận hành: [rules/COMMON_RULES.md](../rules/COMMON_RULES.md).
+Chi tiết gói và con số minh họa nằm ở [PRODUCTS_AND_PRICING.vi.md](PRODUCTS_AND_PRICING.vi.md). Luật vận hành: [rules/COMMON_RULES.vi.md](../rules/COMMON_RULES.vi.md).

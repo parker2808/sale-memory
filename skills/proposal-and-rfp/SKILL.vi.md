@@ -13,7 +13,7 @@ English source: [SKILL.md](SKILL.md)
 
 **Các bước**
 
-1. Đọc [../../rules/COMMON_RULES.md](../../rules/COMMON_RULES.md) và [../../company/PRODUCTS_AND_PRICING.md](../../company/PRODUCTS_AND_PRICING.md).
+1. Đọc [../../rules/COMMON_RULES.vi.md](../../rules/COMMON_RULES.vi.md) và [../../company/PRODUCTS_AND_PRICING.vi.md](../../company/PRODUCTS_AND_PRICING.vi.md).
 2. **Người đọc** — vai trò, bối cảnh quyết định, và tiêu chí họ quan tâm.
 3. **Nhu cầu** — tóm tắt nhu cầu đã xác nhận; tách giả định chưa kiểm chứng.
 4. **Gói đề xuất** — chỉ gói Harbor Starter, Harbor Standard, hoặc Harbor Plus như trong file giá mẫu; mô tả phạm vi bằng lời.

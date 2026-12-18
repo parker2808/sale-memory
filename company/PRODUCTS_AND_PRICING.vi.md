@@ -14,6 +14,6 @@ Các con số dưới đây là **mẫu minh họa**, không phải báo giá v�
 
 Harbor Starter phù hợp thử nghiệm quy mô nhỏ; Harbor Standard cho vận hành ổn định; Harbor Plus cho phạm vi rộng và tần suất báo cáo cao hơn.
 
-Chiết khấu, điều khoản SLA và giá tùy biến **không** nằm trong bộ mẫu này. Trước khi gửi khách, luôn đối chiếu [rules/COMMON_RULES.md](../rules/COMMON_RULES.md) và chỉ dùng số liệu đã được phép nội bộ.
+Chiết khấu, điều khoản SLA và giá tùy biến **không** nằm trong bộ mẫu này. Trước khi gửi khách, luôn đối chiếu [rules/COMMON_RULES.vi.md](../rules/COMMON_RULES.vi.md) và chỉ dùng số liệu đã được phép nội bộ.
 
-Hồ sơ công ty mẫu: [PROFILE.md](PROFILE.md).
+Hồ sơ công ty mẫu: [PROFILE.vi.md](PROFILE.vi.md).
