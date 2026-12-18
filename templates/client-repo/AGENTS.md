@@ -2,15 +2,7 @@ What: starter instructions for an agent in a client repo.
 Who: sale-memory maintainers.
 Last updated: 18 Dec 2026.
 
-### VN
-
-Đối tượng: agent AI trong repo khách riêng.
-
-Đọc sale-memory rules/COMMON_RULES.md và company/ trước; sau đó [CLIENT_BRIEF.md](CLIENT_BRIEF.md) và ghi chú đã có trong repo khách.
-
-Không dán toàn bộ luật Base vào repo khách.
-
-### EN
+Vietnamese reference: [AGENTS.vi.md](AGENTS.vi.md)
 
 Audience: an AI agent in a separate client repo.
 

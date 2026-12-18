@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 English source: [CHANGELOG.md](CHANGELOG.md)
 
+- 18 Dec 2026: tách bản tiếng Việt của company/ và templates/ sang file .vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của các file Markdown trong docs sang file .vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của STYLE_GUIDE, COMMON_RULES, NEW_CLIENT và archive/README sang file .vi.md; nguồn chỉ còn tiếng Anh; STYLE_GUIDE và archive/README mô tả nguồn tiếng Anh và bản tham chiếu .vi.md.
 - 18 Dec 2026: tách bản tiếng Việt của CHANGELOG sang CHANGELOG.vi.md; nguồn chỉ còn tiếng Anh.
