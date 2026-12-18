@@ -3,7 +3,7 @@ What: local gate for sale-memory.
 Last updated: 18 Dec 2026.
 
 ### VN
-- 18 Dec 2026: đổi mktemp sang mẫu có chữ X; chưa chạy lại trên Linux hay Windows.
+- 18 Dec 2026: đổi mktemp sang mẫu có chữ X; đã chạy trên Linux; chưa chạy trên Windows.
 - 18 Dec 2026: thêm docs/index.html; cập nhật README và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm training module 4 đến 7.
 - 18 Dec 2026: thêm training module 0 đến 3.
@@ -18,7 +18,7 @@ Last updated: 18 Dec 2026.
 - 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
 - 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
 ### EN
-- 18 Dec 2026: point mktemp at a template with X characters; not re-run on Linux or Windows.
+- 18 Dec 2026: point mktemp at a template with X characters; ran on Linux; not run on Windows.
 - 18 Dec 2026: add docs/index.html; update README and PROJECT_CONTEXT.
 - 18 Dec 2026: add training modules 4 through 7.
 - 18 Dec 2026: add training modules 0 through 3.
