@@ -12,7 +12,8 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Bối cảnh repo | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) |
 | Bài học vận hành | [docs/LESSONS.md](docs/LESSONS.md) |
 | Thay đổi gần đây | [CHANGELOG.md](CHANGELOG.md) |
-| Cổng cục bộ | [scripts/check.sh](scripts/check.sh) |
+| Cổng kiểm tra trên pull request | [.github/workflows/pr-gate.yml](.github/workflows/pr-gate.yml) |
+| Lệnh kiểm tra chạy được trên máy | [scripts/check.sh](scripts/check.sh) |
 | Cách viết | [rules/STYLE_GUIDE.md](rules/STYLE_GUIDE.md) |
 | File lưu trữ | [archive/README.md](archive/README.md) |
 | Luật vận hành | [rules/COMMON_RULES.md](rules/COMMON_RULES.md) |
@@ -44,7 +45,8 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Repo facts | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) |
 | Operations lessons | [docs/LESSONS.md](docs/LESSONS.md) |
 | Recent changes | [CHANGELOG.md](CHANGELOG.md) |
-| Local gate | [scripts/check.sh](scripts/check.sh) |
+| Pull request gate | [.github/workflows/pr-gate.yml](.github/workflows/pr-gate.yml) |
+| Check commands that still run locally | [scripts/check.sh](scripts/check.sh) |
 | How to write | [rules/STYLE_GUIDE.md](rules/STYLE_GUIDE.md) |
 | Archive rule | [archive/README.md](archive/README.md) |
 | Operating rules | [rules/COMMON_RULES.md](rules/COMMON_RULES.md) |

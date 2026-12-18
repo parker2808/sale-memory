@@ -1,4 +1,4 @@
-What: Tools needed to run the local gate on your machine.
+What: Tools needed to run the gate scripts on your machine.
 Who: sale-memory maintainers.
 Last updated: 18 Dec 2026.
 
@@ -6,7 +6,7 @@ Last updated: 18 Dec 2026.
 
 Các lệnh cài dưới đây lấy từ trang chính thức ngày 18 Dec 2026; không có lệnh nào được chạy lại khi viết hướng dẫn này. Mỗi dòng cài ghi **not re-checked**. Windows chưa được chạy thử.
 
-Thứ tự: `command -v` cho `sh`, `git`, và `gitleaks`; chỉ cài phần còn thiếu; rồi chạy `sh scripts/check.sh`. Nếu cổng in `secrets-gitleaks NOT-RUN`, `gitleaks` vẫn chưa có trên đường lệnh.
+Thứ tự: `command -v` cho `sh`, `git`, và `gitleaks`; chỉ cài phần còn thiếu; rồi chạy `sh scripts/check.sh` nếu muốn xem trước trên máy. Nếu cổng in `secrets-gitleaks NOT-RUN`, `gitleaks` vẫn chưa có trên đường lệnh.
 
 **sh** — `command -v sh`. Trên macOS và Linux đây là trình lệnh có sẵn của hệ thống; không thêm gói. Trên Windows, `sh` là trình lệnh trong Git Bash đi kèm Git for Windows từ https://git-scm.com/install/windows. Not re-checked.
 
@@ -16,13 +16,13 @@ Thứ tự: `command -v` cho `sh`, `git`, và `gitleaks`; chỉ cài phần còn
 
 Giải nén, rồi chép chương trình vào một thư mục mà cửa sổ lệnh đã tìm. Chạy lại `command -v gitleaks`.
 
-**Cổng** — `sh scripts/check.sh`.
+**Cổng** — cổng bắt buộc trước khi gộp là CI của pull request: [.github/workflows/pr-gate.yml](../.github/workflows/pr-gate.yml). CI tự cài `gitleaks` 8.30.1, nên các lệnh cài ở trên chỉ cần khi chạy trên máy. Trên máy, `sh scripts/check.sh` chạy đủ mọi bước, kể cả độ phủ.
 
 ### EN
 
 Install lines below come from official pages on 18 Dec 2026; none was run while writing this guide. Each install line is marked **not re-checked**. Windows was not run.
 
-Order: `command -v` for `sh`, `git`, and `gitleaks`; install only what is missing; then run `sh scripts/check.sh`. If the gate prints `secrets-gitleaks NOT-RUN`, `gitleaks` is still not on the path.
+Order: `command -v` for `sh`, `git`, and `gitleaks`; install only what is missing; then run `sh scripts/check.sh` if you want a local preview. If the gate prints `secrets-gitleaks NOT-RUN`, `gitleaks` is still not on the path.
 
 **sh** — `command -v sh`. On macOS and Linux this is the system shell; do not add a package. On Windows, `sh` is the shell inside Git Bash bundled with Git for Windows from https://git-scm.com/install/windows. Not re-checked.
 
@@ -32,4 +32,4 @@ Order: `command -v` for `sh`, `git`, and `gitleaks`; install only what is missin
 
 Unpack it, then copy the program into a folder the terminal already searches. Run `command -v gitleaks` again.
 
-**Gate** — `sh scripts/check.sh`.
+**Gate** — the required gate before merge is the pull request CI: [.github/workflows/pr-gate.yml](../.github/workflows/pr-gate.yml). CI installs `gitleaks` 8.30.1 itself, so the install lines above are only needed for a local run. On your machine, `sh scripts/check.sh` runs every step, including coverage.
