@@ -4,6 +4,14 @@ Last updated: 18 Dec 2026.
 
 Vietnamese reference: [CHANGELOG.vi.md](CHANGELOG.vi.md)
 
+- 18 Dec 2026: add docx-proposal and xlsx-pricing-sheet skills.
+- 18 Dec 2026: add slide-design and markdown-to-office skills.
+- 18 Dec 2026: add market-research and rfp-compliance-matrix skills.
+- 18 Dec 2026: add crm-notes and competitive-research skills.
+- 18 Dec 2026: add objection-handling and presales-qualification skills.
+- 18 Dec 2026: add discovery-notes and stakeholder-map skills.
+- 18 Dec 2026: add meeting-prep and outreach-email skills.
+- 18 Dec 2026: list the fourteen new skills in README, AGENTS, PROJECT_CONTEXT, and training.
 - 18 Dec 2026: point docs/connect-to-ai and docs/LESSONS at the five skills now in skills/; label two Vietnamese links with the .vi.md file they open.
 - 18 Dec 2026: final gate: reject the old shared VN/EN heading layout; every Markdown source must be English only and link to its .vi.md file.
 - 18 Dec 2026: point links inside the Vietnamese .vi.md files at the matching .vi.md files.
