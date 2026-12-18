@@ -20,7 +20,7 @@ Tiết kiệm lượt chữ: [docs/token-habits.vi.md](docs/token-habits.vi.md).
 
 **company** — bối cảnh công ty và sản phẩm; chỉ thông tin đã được phép chia sẻ nội bộ.
 
-**skills** — thủ tục cho agent (gate, docs, bí mật). Năm thư mục skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, và skills/save-to-github đã có.
+**skills** — thủ tục cho agent (gate, docs, bí mật). Mười chín thư mục skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, skills/save-to-github, skills/meeting-prep, skills/outreach-email, skills/discovery-notes, skills/stakeholder-map, skills/objection-handling, skills/presales-qualification, skills/crm-notes, skills/competitive-research, skills/market-research, skills/rfp-compliance-matrix, skills/slide-design, skills/markdown-to-office, skills/docx-proposal, và skills/xlsx-pricing-sheet đã có.
 
 **templates** — khung email và đề xuất; luôn chỉnh tay trước khi gửi.
 

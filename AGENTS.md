@@ -20,7 +20,7 @@ Saving tokens: [docs/token-habits.md](docs/token-habits.md).
 
 **company** — company and product context; internal-approved material only.
 
-**skills** — agent procedures (gate, docs, secrets). The directories skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, and skills/save-to-github are in the tree.
+**skills** — agent procedures (gate, docs, secrets). The directories skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, skills/save-to-github, skills/meeting-prep, skills/outreach-email, skills/discovery-notes, skills/stakeholder-map, skills/objection-handling, skills/presales-qualification, skills/crm-notes, skills/competitive-research, skills/market-research, skills/rfp-compliance-matrix, skills/slide-design, skills/markdown-to-office, skills/docx-proposal, and skills/xlsx-pricing-sheet are in the tree.
 
 **templates** — email and proposal shells; always edit by hand before sending.
 
