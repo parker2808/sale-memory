@@ -92,7 +92,7 @@ h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;fo
 </section>
 <section id="s01">
 <h2><span data-vi>01 GitHub cho người mới</span><span data-en>01 GitHub from zero</span></h2>
-<p><span data-vi>GitHub lưu repo trên trang web. Trên trang web bạn mở repo, chọn branch, sửa bản văn bản, rồi gửi pull request để đồng nghiệp duyệt.</span><span data-en>GitHub stores a repo on the website. On the website you open the repo, choose a branch, edit a text file, then send a pull request for a colleague to review.</span></p>
+<p><span data-vi>GitHub lưu repo. Trên trang GitHub bạn mở repo, chọn branch, sửa bản văn bản, rồi gửi pull request để đồng nghiệp duyệt.</span><span data-en>GitHub stores a repo on the website. On the website you open the repo, choose a branch, edit a text file, then send a pull request for a colleague to review.</span></p>
 </section>
 <section id="s02">
 <h2><span data-vi>02 Nền chung và repo từng khách</span><span data-en>02 Base and client repos</span></h2>
@@ -100,7 +100,7 @@ h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;fo
 </section>
 <section id="s03">
 <h2><span data-vi>03 Nối Claude và trợ lý khác</span><span data-en>03 Connect Claude and other assistants</span></h2>
-<p><span data-vi>Claude là AI chính. Trợ lý khác dùng cùng ba lớp: luật Base, sự kiện repo khách, rồi skill trong skills/ khớp việc làm.</span><span data-en>Claude is the primary AI. Another agent uses the same three loads: Base rules, client repo facts, then the skill under skills/ that matches your task.</span></p>
+<p><span data-vi>Claude là trợ lý chính. Trợ lý khác dùng cùng ba lớp: luật Base, sự kiện repo khách, rồi skill trong skills/ khớp việc làm.</span><span data-en>Claude is the primary AI. Another agent uses the same three loads: Base rules, client repo facts, then the skill under skills/ that matches your task.</span></p>
 </section>
 <section id="s04">
 <h2><span data-vi>04 Việc trong ngày bán hàng</span><span data-en>04 Daily sales work</span></h2>
@@ -161,7 +161,7 @@ h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;fo
 <dt>branch</dt>
 <dd><span data-vi>nhánh làm việc tách khỏi bản chính.</span><span data-en>a working line split from main.</span></dd>
 <dt>commit</dt>
-<dd><span data-vi>lần lưu ghi chú lên trang web.</span><span data-en>a saved note on the website.</span></dd>
+<dd><span data-vi>lần lưu ghi chú lên trang GitHub.</span><span data-en>a saved note on the website.</span></dd>
 <dt>pull request</dt>
 <dd><span data-vi>yêu cầu duyệt trước khi đổi vào bản chính.</span><span data-en>a review request before changing the main copy.</span></dd>
 <dt>Base</dt>
@@ -180,7 +180,6 @@ h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;fo
 (function(){
 "use strict";
 var root=document.documentElement;
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setLang(lang){
 root.setAttribute("data-lang",lang);
 root.setAttribute("lang",lang);
@@ -197,7 +196,7 @@ nav.querySelectorAll("button[data-sec]").forEach(function(btn){
 btn.addEventListener("click",function(){
 var id=btn.getAttribute("data-sec");
 var el=document.getElementById(id);
-if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+if(el)el.scrollIntoView({behavior:"auto",block:"start"});
 nav.querySelectorAll("button[data-sec]").forEach(function(b){b.classList.toggle("on",b===btn);});
 if(window.innerWidth<720)nav.classList.remove("open");
 });
