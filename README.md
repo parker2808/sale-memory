@@ -25,6 +25,10 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Dàn ý pitch | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
 | Email theo dõi | [skills/follow-up-email/SKILL.md](skills/follow-up-email/SKILL.md) |
 | Lưu lên GitHub | [skills/save-to-github/SKILL.md](skills/save-to-github/SKILL.md) |
+| Bắt đầu đào tạo | [training/00-overview-and-mindset.md](training/00-overview-and-mindset.md) |
+| Trang đào tạo độc lập | [docs/index.html](docs/index.html) |
+| Khung repo khách | [templates/client-repo/README.md](templates/client-repo/README.md) |
+| Mô tả bản gửi khách | [templates/office/DELIVERABLE_SPECS.md](templates/office/DELIVERABLE_SPECS.md) |
 | Bản đồ này | [README.md](README.md) |
 
 ### EN
@@ -50,4 +54,8 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Pitch deck outline | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
 | Follow-up email | [skills/follow-up-email/SKILL.md](skills/follow-up-email/SKILL.md) |
 | Save to GitHub | [skills/save-to-github/SKILL.md](skills/save-to-github/SKILL.md) |
+| Training start | [training/00-overview-and-mindset.md](training/00-overview-and-mindset.md) |
+| Standalone training page | [docs/index.html](docs/index.html) |
+| Client-repo starter | [templates/client-repo/README.md](templates/client-repo/README.md) |
+| Office deliverable specs | [templates/office/DELIVERABLE_SPECS.md](templates/office/DELIVERABLE_SPECS.md) |
 | This map | [README.md](README.md) |
