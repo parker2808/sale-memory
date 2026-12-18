@@ -6,14 +6,14 @@ Last updated: 18 Dec 2026.
 
 - Repo nội dung riêng tư; không có package.json và không có CI.
 - Cổng cục bộ: `sh scripts/check.sh`.
-- Base tham chiếu: `37e5522c4d96c9ab802571106d73eb891c16e8d0`.
-- README.md, AGENTS.md, PROJECT_CONTEXT.md, docs/LESSONS.md, docs/connect-to-ai.md, rules/STYLE_GUIDE.md, rules/COMMON_RULES.md, rules/NEW_CLIENT.md, archive/README.md, company/PROFILE.md, company/PRODUCTS_AND_PRICING.md, skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, skills/save-to-github có trong tree.
+- Base tham chiếu: `8a6d478ec99f2e760ea0c072550d281f218a03e5`.
+- README.md, AGENTS.md, PROJECT_CONTEXT.md, docs/LESSONS.md, docs/connect-to-ai.md, docs/requirements.md, rules/STYLE_GUIDE.md, rules/COMMON_RULES.md, rules/NEW_CLIENT.md, archive/README.md, company/PROFILE.md, company/PRODUCTS_AND_PRICING.md, skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, skills/save-to-github có trong tree.
 - templates/client-repo/README.md, templates/office/DELIVERABLE_SPECS.md, training/00-overview-and-mindset.md đến training/07-appendix-glossary-and-cheatsheet.md, và docs/index.html có trong tree.
 
 ### EN
 
 - Private content repository; no package.json and no CI.
 - Local gate: `sh scripts/check.sh`.
-- Reference base: `37e5522c4d96c9ab802571106d73eb891c16e8d0`.
-- README.md, AGENTS.md, PROJECT_CONTEXT.md, docs/LESSONS.md, docs/connect-to-ai.md, rules/STYLE_GUIDE.md, rules/COMMON_RULES.md, rules/NEW_CLIENT.md, archive/README.md, company/PROFILE.md, company/PRODUCTS_AND_PRICING.md, skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, and skills/save-to-github are in the tree.
+- Reference base: `8a6d478ec99f2e760ea0c072550d281f218a03e5`.
+- README.md, AGENTS.md, PROJECT_CONTEXT.md, docs/LESSONS.md, docs/connect-to-ai.md, docs/requirements.md, rules/STYLE_GUIDE.md, rules/COMMON_RULES.md, rules/NEW_CLIENT.md, archive/README.md, company/PROFILE.md, company/PRODUCTS_AND_PRICING.md, skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, and skills/save-to-github are in the tree.
 - templates/client-repo/README.md, templates/office/DELIVERABLE_SPECS.md, training/00-overview-and-mindset.md through training/07-appendix-glossary-and-cheatsheet.md, and docs/index.html are in the tree.
