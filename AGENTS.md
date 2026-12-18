@@ -12,6 +12,8 @@ Chạy `sh scripts/check.sh` trước commit hoặc handoff.
 
 Công cụ cần có: [docs/requirements.md](docs/requirements.md).
 
+Cách agent làm việc: [docs/agent-work.md](docs/agent-work.md).
+
 **rules** — chính sách bán hàng và giới hạn nội dung; cập nhật khi chủ repo yêu cầu.
 
 **company** — bối cảnh công ty và sản phẩm; chỉ thông tin đã được phép chia sẻ nội bộ.
@@ -33,6 +35,8 @@ Operating rules: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 Run `sh scripts/check.sh` before commit or handoff.
 
 Tools you need: [docs/requirements.md](docs/requirements.md).
+
+How agents work: [docs/agent-work.md](docs/agent-work.md).
 
 **rules** — sales policy and content limits; update when the repo owner asks.
 
