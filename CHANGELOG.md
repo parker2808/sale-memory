@@ -3,6 +3,7 @@ What: local gate for sale-memory.
 Last updated: 18 Dec 2026.
 
 ### VN
+- 18 Dec 2026: thêm training module 4 đến 7.
 - 18 Dec 2026: thêm training module 0 đến 3.
 - 18 Dec 2026: thêm khung repo khách và spec file Office trong templates/.
 - 18 Dec 2026: thêm skill follow-up-email và save-to-github; cập nhật PROJECT_CONTEXT.
@@ -15,6 +16,7 @@ Last updated: 18 Dec 2026.
 - 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
 - 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
 ### EN
+- 18 Dec 2026: add training modules 4 through 7.
 - 18 Dec 2026: add training modules 0 through 3.
 - 18 Dec 2026: add a client-repo starter and Office deliverable specs under templates/.
 - 18 Dec 2026: add follow-up-email and save-to-github skills; update PROJECT_CONTEXT.
