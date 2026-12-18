@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đào tạo nội bộ</title>
+<style>
+:root{--paper:#f6f3ee;--ink:#1c1915;--accent:#0f6e6e;--border:#d4cfc6;--surface:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;font-weight:600;line-height:1.25}
+[data-lang="vi"] [data-en],[data-lang="en"] [data-vi]{display:none!important}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--border);background:var(--surface)}
+.top h1{margin:0;font-size:1.5rem}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{font:inherit;font-weight:600;padding:8px 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:24px}
+.hero{margin:0 0 20px;font-size:1.05rem;max-width:52rem}
+.pathcard{border:1px solid var(--border);background:var(--surface);padding:18px 20px;margin-bottom:24px}
+.pathcard h2{margin:0 0 10px;font-size:1.15rem}
+.pathcard p{margin:0}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side button{font:inherit;text-align:left;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;width:100%}
+.side button:focus-visible,.lang button:focus-visible,.copy-btn:focus-visible,.toc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side button.on{background:var(--ink);color:#fff}
+.main section{border:1px solid var(--border);background:var(--surface);padding:20px 22px;margin-bottom:18px;scroll-margin-top:16px}
+.main h2{margin:0 0 12px;font-size:1.2rem}
+.main p{margin:0 0 10px}
+.main p:last-child{margin-bottom:0}
+.card{border:1px solid var(--border);padding:14px 16px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0}
+.card .skill{font:600 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
+.copy-btn{align-self:flex-start;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:40px}
+.excl{margin:14px 0 10px;padding:0;list-style:none}
+.excl li{margin:6px 0}
+.checks{margin:12px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.gloss dt{font-weight:600;margin-top:10px}
+.gloss dd{margin:4px 0 0 0}
+.foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.95rem}
+.copy-status{min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:var(--accent)}
+.toc-btn{display:none;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);background:var(--surface);cursor:pointer;min-height:40px}
+@media (max-width:719px){
+.layout{grid-template-columns:1fr}
+.toc-btn{display:inline-block}
+.side nav{display:none}
+.side nav.open{display:flex}
+}
+@media (min-width:720px){
+.toc-btn{display:none!important}
+.side nav{display:flex!important}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1><span data-vi>Đào tạo nội bộ</span><span data-en>Internal training</span></h1>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" id="btn-vi" aria-pressed="true">VN</button>
+<button type="button" id="btn-en" aria-pressed="false">EN</button>
+</div>
+</header>
+<div class="wrap">
+<p class="hero"><span data-vi>Repo sale-memory là Base nội bộ cho nhân viên kinh doanh B2B không chuyên kỹ thuật, kể cả ngoài ngành IT.</span><span data-en>The sale-memory repo is an internal Base for non-technical B2B sales staff, including roles outside IT.</span></p>
+<div class="pathcard">
+<h2><span data-vi>30 phút</span><span data-en>30 minutes</span></h2>
+<p><span data-vi>Đọc luật chung. Học sửa bản trên trang GitHub. Tách Base và repo khách. Nối Claude.</span><span data-en>Read the shared rules. Learn to edit a file on the GitHub website. Separate the Base and a client repo. Connect Claude.</span></p>
+</div>
+<div class="layout">
+<aside class="side">
+<button type="button" class="toc-btn" id="toc-toggle"><span data-vi>Mục lục</span><span data-en>Contents</span></button>
+<nav id="side-nav" aria-label="Sections">
+<button type="button" data-sec="s00" class="on"><span data-vi>00 Tổng quan và cách nghĩ</span><span data-en>00 Overview and mindset</span></button>
+<button type="button" data-sec="s01"><span data-vi>01 GitHub cho người mới</span><span data-en>01 GitHub from zero</span></button>
+<button type="button" data-sec="s02"><span data-vi>02 Nền chung và repo từng khách</span><span data-en>02 Base and client repos</span></button>
+<button type="button" data-sec="s03"><span data-vi>03 Nối Claude và trợ lý khác</span><span data-en>03 Connect Claude and other assistants</span></button>
+<button type="button" data-sec="s04"><span data-vi>04 Việc trong ngày bán hàng</span><span data-en>04 Daily sales work</span></button>
+<button type="button" data-sec="s05"><span data-vi>05 Bản Word, PDF, PowerPoint, Excel</span><span data-en>05 Word, PDF, PowerPoint, Excel</span></button>
+<button type="button" data-sec="s06"><span data-vi>06 Riêng tư và kiểm tra trước khi gửi</span><span data-en>06 Privacy and the pre-send check</span></button>
+<button type="button" data-sec="s07"><span data-vi>07 Từ vựng và tờ tóm tắt</span><span data-en>07 Glossary and cheatsheet</span></button>
+</nav>
+</aside>
+<main class="main">
+<section id="s00">
+<h2><span data-vi>00 Tổng quan và cách nghĩ</span><span data-en>00 Overview and mindset</span></h2>
+<p><span data-vi>Base gom luật bán hàng, mẫu công ty, skill trong skills/, và hướng dẫn nối Claude.</span><span data-en>It holds sales rules, sample company material, skills under skills/, and AI connection guidance.</span></p>
+<p><span data-vi>Các mục dưới đây chỉ tóm tắt; chi tiết nằm trên repo sale-memory.</span><span data-en>Each section below restates the training facts in short form.</span></p>
+</section>
+<section id="s01">
+<h2><span data-vi>01 GitHub cho người mới</span><span data-en>01 GitHub from zero</span></h2>
+<p><span data-vi>GitHub lưu repo trên trang web. Trên trang web bạn mở repo, chọn branch, sửa bản văn bản, rồi gửi pull request để đồng nghiệp duyệt.</span><span data-en>GitHub stores a repo on the website. On the website you open the repo, choose a branch, edit a text file, then send a pull request for a colleague to review.</span></p>
+</section>
+<section id="s02">
+<h2><span data-vi>02 Nền chung và repo từng khách</span><span data-en>02 Base and client repos</span></h2>
+<p><span data-vi>Base là repo sale-memory giữ luật chung, mẫu công ty, skills/, và template. Repo khách là bản riêng; sự kiện khách chỉ nằm trong repo khách, không dán luật Base vào đó.</span><span data-en>The Base is the sale-memory repo with shared rules, company/, skills/, and templates/. A client repo is separate; client facts stay only in the client repo, not Base rules pasted in.</span></p>
+</section>
+<section id="s03">
+<h2><span data-vi>03 Nối Claude và trợ lý khác</span><span data-en>03 Connect Claude and other assistants</span></h2>
+<p><span data-vi>Claude là AI chính. Trợ lý khác dùng cùng ba lớp: luật Base, sự kiện repo khách, rồi skill trong skills/ khớp việc làm.</span><span data-en>Claude is the primary AI. Another agent uses the same three loads: Base rules, client repo facts, then the skill under skills/ that matches your task.</span></p>
+</section>
+<section id="s04">
+<h2><span data-vi>04 Việc trong ngày bán hàng</span><span data-en>04 Daily sales work</span></h2>
+<p><span data-vi>Mở đúng skill trong skills/ cho từng bước trong ngày bán hàng. Dưới đây là năm câu mẫu để thử với Claude.</span><span data-en>Open the right skill under skills/ for each step on a sales day. Below are five starter lines to try with Claude.</span></p>
+<div class="card">
+<span class="skill">account-research</span>
+<p class="copy-text" id="p-ar"><span data-vi>Tóm tắt đã biết gì và còn thiếu gì về khách, chỉ từ ghi chú đã có, không thêm tên người.</span><span data-en>Summarize what is known and what is missing about the account, using only the notes already on record, and add no person&apos;s name.</span></p>
+<button type="button" class="copy-btn" data-target="p-ar"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="card">
+<span class="skill">proposal-and-rfp</span>
+<p class="copy-text" id="p-pr"><span data-vi>Soạn đề xuất từ hồ sơ khách đã có, không thêm tên người.</span><span data-en>Draft a proposal from the client facts on record, and add no person&apos;s name.</span></p>
+<button type="button" class="copy-btn" data-target="p-pr"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="card">
+<span class="skill">pitch-deck</span>
+<p class="copy-text" id="p-pd"><span data-vi>Dựng dàn ý thuyết trình sáu dòng từ hồ sơ khách đã có.</span><span data-en>Build a six-line pitch outline from the client facts on record.</span></p>
+<button type="button" class="copy-btn" data-target="p-pd"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="card">
+<span class="skill">follow-up-email</span>
+<p class="copy-text" id="p-fe"><span data-vi>Viết thư theo dõi sau cuộc họp, không thêm tên người.</span><span data-en>Write a follow-up email after a meeting, and add no person&apos;s name.</span></p>
+<button type="button" class="copy-btn" data-target="p-fe"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="card">
+<span class="skill">save-to-github</span>
+<p class="copy-text" id="p-sg"><span data-vi>Nói bản viết nào đã được duyệt để lưu lên GitHub.</span><span data-en>Say which approved file to save.</span></p>
+<button type="button" class="copy-btn" data-target="p-sg"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+</section>
+<section id="s05">
+<h2><span data-vi>05 Bản Word, PDF, PowerPoint, Excel</span><span data-en>05 Word, PDF, PowerPoint, Excel</span></h2>
+<p><span data-vi>Bản viết trên GitHub là nguồn; từ đó xuất Word, PDF, PowerPoint hoặc Excel gửi khách.</span><span data-en>A draft in the repo is the source; from it you produce Word, PDF, PowerPoint, or Excel for the client.</span></p>
+<p><span data-vi>Đầu ra thường gặp là đề xuất, trình chiếu, bảng tính, và thư theo dõi sau họp.</span><span data-en>Typical outputs are a proposal, a pitch deck, a spreadsheet, and a follow-up email after a meeting.</span></p>
+</section>
+<section id="s06">
+<h2><span data-vi>06 Riêng tư và kiểm tra trước khi gửi</span><span data-en>06 Privacy and the pre-send check</span></h2>
+<p><span data-vi>Trước khi dán vào GitHub hoặc vào Claude, loại bỏ nội dung nhạy cảm.</span><span data-en>Before you paste into GitHub or into Claude, strip sensitive content.</span></p>
+<ul class="excl">
+<li><span data-vi>bí mật đăng nhập và mã truy cập</span><span data-en>login secrets and tokens</span></li>
+<li><span data-vi>thông tin liên hệ cá nhân</span><span data-en>personal contact details</span></li>
+<li><span data-vi>giá chưa được duyệt nội bộ</span><span data-en>prices not yet approved internally</span></li>
+<li><span data-vi>hai khách trong một bản</span><span data-en>two clients in one file</span></li>
+</ul>
+<div class="checks">
+<label><input type="checkbox"><span data-vi>không còn bí mật</span><span data-en>no secrets remain</span></label>
+<label><input type="checkbox"><span data-vi>không còn liên hệ cá nhân</span><span data-en>no personal contact remains</span></label>
+<label><input type="checkbox"><span data-vi>mỗi bản chỉ một khách</span><span data-en>one client per file only</span></label>
+</div>
+<p><span data-vi>Một người đọc trước khi khách nhận.</span><span data-en>A person reads it before the client receives it.</span></p>
+</section>
+<section id="s07">
+<h2><span data-vi>07 Từ vựng và tờ tóm tắt</span><span data-en>07 Glossary and cheatsheet</span></h2>
+<dl class="gloss">
+<dt>repo</dt>
+<dd><span data-vi>kho bản bán hàng trên GitHub.</span><span data-en>the sales file store on GitHub.</span></dd>
+<dt>branch</dt>
+<dd><span data-vi>nhánh làm việc tách khỏi bản chính.</span><span data-en>a working line split from main.</span></dd>
+<dt>commit</dt>
+<dd><span data-vi>lần lưu ghi chú lên trang web.</span><span data-en>a saved note on the website.</span></dd>
+<dt>pull request</dt>
+<dd><span data-vi>yêu cầu duyệt trước khi đổi vào bản chính.</span><span data-en>a review request before changing the main copy.</span></dd>
+<dt>Base</dt>
+<dd><span data-vi>Base là repo sale-memory, nơi giữ luật chung.</span><span data-en>Base is the sale-memory repo, where the shared rules live.</span></dd>
+<dt>skill</dt>
+<dd><span data-vi>thủ tục trong skills/ như account-research, proposal-and-rfp, pitch-deck, follow-up-email, save-to-github.</span><span data-en>procedures under skills/ such as account-research, proposal-and-rfp, pitch-deck, follow-up-email, and save-to-github.</span></dd>
+<dt>template</dt>
+<dd><span data-vi>khung bản gửi khách.</span><span data-en>ready frames for client deliverables.</span></dd>
+</dl>
+</section>
+</main>
+</div>
+<p class="foot"><span data-vi>Trang này là một bản, không gọi mạng. Mở được trên GitHub Pages và trong bản xem Gist.</span><span data-en>This page is one file and calls no network. It opens on GitHub Pages and in a Gist preview.</span></p>
+</div>
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setLang(lang){
+root.setAttribute("data-lang",lang);
+root.setAttribute("lang",lang);
+document.getElementById("btn-vi").setAttribute("aria-pressed",lang==="vi"?"true":"false");
+document.getElementById("btn-en").setAttribute("aria-pressed",lang==="en"?"true":"false");
+document.getElementById("copy-status").textContent="";
+}
+document.getElementById("btn-vi").addEventListener("click",function(){setLang("vi");});
+document.getElementById("btn-en").addEventListener("click",function(){setLang("en");});
+var nav=document.getElementById("side-nav");
+var toc=document.getElementById("toc-toggle");
+toc.addEventListener("click",function(){nav.classList.toggle("open");});
+nav.querySelectorAll("button[data-sec]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var id=btn.getAttribute("data-sec");
+var el=document.getElementById(id);
+if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+nav.querySelectorAll("button[data-sec]").forEach(function(b){b.classList.toggle("on",b===btn);});
+if(window.innerWidth<720)nav.classList.remove("open");
+});
+});
+var fallbackVi="Trình duyệt không sao chép được. Hãy chọn chữ và sao chép.";
+var fallbackEn="The browser did not copy. Select the text and copy it.";
+var copiedVi="Đã sao chép";
+var copiedEn="Copied";
+var copyLabelVi="Sao chép";
+var copyLabelEn="Copy";
+function visibleText(el){
+var lang=root.getAttribute("data-lang")||"vi";
+var span=el.querySelector(lang==="en"?"[data-en]":"[data-vi]");
+return span?span.textContent:el.textContent;
+}
+function selectNode(el){
+var range=document.createRange();
+range.selectNodeContents(el);
+var sel=window.getSelection();
+sel.removeAllRanges();
+sel.addRange(range);
+}
+document.querySelectorAll(".copy-btn").forEach(function(btn){
+btn.addEventListener("click",function(){
+var tid=btn.getAttribute("data-target");
+var block=document.getElementById(tid);
+if(!block)return;
+var text=visibleText(block);
+var lang=root.getAttribute("data-lang")||"vi";
+var status=document.getElementById("copy-status");
+function setLabels(copied){
+var labels=btn.querySelectorAll("[data-vi],[data-en]");
+if(copied){
+labels.forEach(function(n){
+if(n.hasAttribute("data-vi"))n.textContent=copiedVi;
+if(n.hasAttribute("data-en"))n.textContent=copiedEn;
+});
+}else{
+labels.forEach(function(n){
+if(n.hasAttribute("data-vi"))n.textContent=copyLabelVi;
+if(n.hasAttribute("data-en"))n.textContent=copyLabelEn;
+});
+}
+}
+function fail(){
+status.textContent=lang==="en"?fallbackEn:fallbackVi;
+selectNode(block);
+setLabels(false);
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){
+setLabels(true);
+status.textContent="";
+setTimeout(function(){setLabels(false);},2000);
+},fail);
+}else{fail();}
+});
+});
+})();
+</script>
+</body>
+</html>
