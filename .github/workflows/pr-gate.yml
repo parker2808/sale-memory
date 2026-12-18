@@ -1,0 +1,79 @@
+name: PR gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    name: content checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: "actions/checkout\x40v7"
+        with:
+          fetch-depth: 0
+      - name: Cache gitleaks 8.30.1
+        id: gitleaks-cache
+        uses: "actions/cache\x40v6"
+        with:
+          path: ~/.cache/gitleaks
+          key: gitleaks-8.30.1-${{ runner.os }}-${{ runner.arch }}
+      - name: Install pinned gitleaks 8.30.1
+        run: |
+          set -eu
+          mkdir -p "$HOME/.cache/gitleaks" "$HOME/.local/bin"
+          if [ ! -x "$HOME/.cache/gitleaks/gitleaks" ]; then
+            curl -fsSL -o "$RUNNER_TEMP/gitleaks.tgz" \
+              https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+            tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$HOME/.cache/gitleaks" gitleaks
+          fi
+          cp "$HOME/.cache/gitleaks/gitleaks" "$HOME/.local/bin/gitleaks"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/gitleaks" version
+      - name: Content checks (coverage runs in the parallel job)
+        run: |
+          set -eu
+          set -o pipefail
+          SALE_GATE_COVERAGE=1 sh scripts/check.sh | tee content.log
+          for id in required-files links skills-frontmatter secrets-gitleaks privacy bilingual; do
+            grep -q "^${id} RAN" content.log
+          done
+          if grep -q 'NOT-RUN' content.log; then exit 1; fi
+
+  coverage:
+    name: gate coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: "actions/checkout\x40v7"
+        with:
+          fetch-depth: 1
+      - name: Cache gitleaks 8.30.1
+        uses: "actions/cache\x40v6"
+        with:
+          path: ~/.cache/gitleaks
+          key: gitleaks-8.30.1-${{ runner.os }}-${{ runner.arch }}
+      - name: Install pinned gitleaks 8.30.1
+        run: |
+          set -eu
+          mkdir -p "$HOME/.cache/gitleaks" "$HOME/.local/bin"
+          if [ ! -x "$HOME/.cache/gitleaks/gitleaks" ]; then
+            curl -fsSL -o "$RUNNER_TEMP/gitleaks.tgz" \
+              https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+            tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$HOME/.cache/gitleaks" gitleaks
+          fi
+          cp "$HOME/.cache/gitleaks/gitleaks" "$HOME/.local/bin/gitleaks"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/gitleaks" version
+      - name: Gate coverage
+        run: sh tests/test-gate-coverage.sh

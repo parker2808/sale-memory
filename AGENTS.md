@@ -8,7 +8,7 @@ Last updated: 18 Dec 2026.
 
 Luật làm việc: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
-Chạy `sh scripts/check.sh` trước commit hoặc handoff.
+Cổng bắt buộc trước khi gộp là CI của pull request: [.github/workflows/pr-gate.yml](.github/workflows/pr-gate.yml). Hai việc chạy song song: `SALE_GATE_COVERAGE=1 sh scripts/check.sh` kiểm tra nội dung, và `sh tests/test-gate-coverage.sh` kiểm tra độ phủ của cổng. Cả hai phải đạt. `sh scripts/check.sh` vẫn chạy được trên máy để xem trước, và lệnh đó đã gồm phần độ phủ; lần chạy trên máy không thay CI.
 
 Công cụ cần có: [docs/requirements.md](docs/requirements.md).
 
@@ -34,7 +34,7 @@ Audience: non-tech B2B sales staff using this repo with Claude or another AI age
 
 Operating rules: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
-Run `sh scripts/check.sh` before commit or handoff.
+The required gate before merge is the pull request CI: [.github/workflows/pr-gate.yml](.github/workflows/pr-gate.yml). Two jobs run in parallel: `SALE_GATE_COVERAGE=1 sh scripts/check.sh` checks the content, and `sh tests/test-gate-coverage.sh` checks the gate coverage. Both must pass. `sh scripts/check.sh` still runs on your machine as a preview, and that command already includes coverage; a local run does not replace CI.
 
 Tools you need: [docs/requirements.md](docs/requirements.md).
 

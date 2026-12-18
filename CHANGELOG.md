@@ -1,8 +1,9 @@
 Who: sale-memory maintainers.
-What: local gate for sale-memory.
+What: change log for sale-memory.
 Last updated: 18 Dec 2026.
 
 ### VN
+- 18 Dec 2026: chuyển cổng bắt buộc sang CI của pull request, hai việc chạy song song; cập nhật README, AGENTS, PROJECT_CONTEXT và requirements.
 - 18 Dec 2026: thêm docs/token-habits.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm docs/agent-work.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm docs/requirements.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
@@ -21,6 +22,7 @@ Last updated: 18 Dec 2026.
 - 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
 - 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
 ### EN
+- 18 Dec 2026: move the required gate to pull request CI, with two jobs in parallel; update README, AGENTS, PROJECT_CONTEXT, and requirements.
 - 18 Dec 2026: add docs/token-habits.md; update README, AGENTS, and PROJECT_CONTEXT.
 - 18 Dec 2026: add docs/agent-work.md; update README, AGENTS, and PROJECT_CONTEXT.
 - 18 Dec 2026: add docs/requirements.md; update README, AGENTS, and PROJECT_CONTEXT.
