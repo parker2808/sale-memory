@@ -10,11 +10,13 @@ Luật làm việc: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
 Chạy `sh scripts/check.sh` trước commit hoặc handoff.
 
+Công cụ cần có: [docs/requirements.md](docs/requirements.md).
+
 **rules** — chính sách bán hàng và giới hạn nội dung; cập nhật khi chủ repo yêu cầu.
 
 **company** — bối cảnh công ty và sản phẩm; chỉ thông tin đã được phép chia sẻ nội bộ.
 
-**skills** — thủ tục cho agent (gate, docs, bí mật); thư mục skills có thể chưa có trong tree.
+**skills** — thủ tục cho agent (gate, docs, bí mật). Năm thư mục skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, và skills/save-to-github đã có.
 
 **templates** — khung email và đề xuất; luôn chỉnh tay trước khi gửi.
 
@@ -30,11 +32,13 @@ Operating rules: [rules/COMMON_RULES.md](rules/COMMON_RULES.md).
 
 Run `sh scripts/check.sh` before commit or handoff.
 
+Tools you need: [docs/requirements.md](docs/requirements.md).
+
 **rules** — sales policy and content limits; update when the repo owner asks.
 
 **company** — company and product context; internal-approved material only.
 
-**skills** — agent procedures (gate, docs, secrets); the skills folder may be absent from the tree.
+**skills** — agent procedures (gate, docs, secrets). The directories skills/account-research, skills/proposal-and-rfp, skills/pitch-deck, skills/follow-up-email, and skills/save-to-github are in the tree.
 
 **templates** — email and proposal shells; always edit by hand before sending.
 
