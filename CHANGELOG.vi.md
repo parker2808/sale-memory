@@ -4,6 +4,15 @@ Last updated: 18 Dec 2026.
 
 English source: [CHANGELOG.md](CHANGELOG.md)
 
+- 18 Dec 2026: thêm skill docx-proposal và xlsx-pricing-sheet.
+- 18 Dec 2026: thêm skill slide-design và markdown-to-office.
+- 18 Dec 2026: thêm skill market-research và rfp-compliance-matrix.
+- 18 Dec 2026: thêm skill crm-notes và competitive-research.
+- 18 Dec 2026: thêm skill objection-handling và presales-qualification.
+- 18 Dec 2026: thêm skill discovery-notes và stakeholder-map.
+- 18 Dec 2026: thêm skill meeting-prep và outreach-email.
+- 18 Dec 2026: liệt kê mười bốn skill mới trong README, AGENTS, PROJECT_CONTEXT, và training.
+- 18 Dec 2026: liệt kê đủ mười chín skill trong docs/connect-to-ai; ghi mười chín skill trong docs/LESSONS.
 - 18 Dec 2026: cập nhật docs/connect-to-ai và docs/LESSONS theo năm skill hiện có trong skills/; ghi nhãn hai liên kết tiếng Việt theo file .vi.md mà chúng mở.
 - 18 Dec 2026: cổng cuối: từ chối bố cục cũ dùng chung tiêu đề VN/EN; mọi file Markdown nguồn phải chỉ tiếng Anh và trỏ tới file .vi.md của nó.
 - 18 Dec 2026: cho liên kết trong các file .vi.md trỏ tới file .vi.md tương ứng.
