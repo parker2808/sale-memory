@@ -29,6 +29,20 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Pitch deck outline | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
 | Follow-up email | [skills/follow-up-email/SKILL.md](skills/follow-up-email/SKILL.md) |
 | Save to GitHub | [skills/save-to-github/SKILL.md](skills/save-to-github/SKILL.md) |
+| Prepare a meeting | [skills/meeting-prep/SKILL.md](skills/meeting-prep/SKILL.md) |
+| First outreach email | [skills/outreach-email/SKILL.md](skills/outreach-email/SKILL.md) |
+| Discovery notes | [skills/discovery-notes/SKILL.md](skills/discovery-notes/SKILL.md) |
+| Stakeholder map | [skills/stakeholder-map/SKILL.md](skills/stakeholder-map/SKILL.md) |
+| Objection handling | [skills/objection-handling/SKILL.md](skills/objection-handling/SKILL.md) |
+| Presales qualification | [skills/presales-qualification/SKILL.md](skills/presales-qualification/SKILL.md) |
+| CRM notes | [skills/crm-notes/SKILL.md](skills/crm-notes/SKILL.md) |
+| Competitive research | [skills/competitive-research/SKILL.md](skills/competitive-research/SKILL.md) |
+| Market research | [skills/market-research/SKILL.md](skills/market-research/SKILL.md) |
+| RFP compliance matrix | [skills/rfp-compliance-matrix/SKILL.md](skills/rfp-compliance-matrix/SKILL.md) |
+| Slide design | [skills/slide-design/SKILL.md](skills/slide-design/SKILL.md) |
+| Markdown to Office | [skills/markdown-to-office/SKILL.md](skills/markdown-to-office/SKILL.md) |
+| Word proposal | [skills/docx-proposal/SKILL.md](skills/docx-proposal/SKILL.md) |
+| Excel pricing sheet | [skills/xlsx-pricing-sheet/SKILL.md](skills/xlsx-pricing-sheet/SKILL.md) |
 | Training start | [training/00-overview-and-mindset.md](training/00-overview-and-mindset.md) |
 | Standalone training page | [docs/index.html](docs/index.html) |
 | Client-repo starter | [templates/client-repo/README.md](templates/client-repo/README.md) |
