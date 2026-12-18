@@ -22,6 +22,7 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Nối AI với repo | [docs/connect-to-ai.md](docs/connect-to-ai.md) |
 | Công cụ cần có | [docs/requirements.md](docs/requirements.md) |
 | Cách agent làm việc | [docs/agent-work.md](docs/agent-work.md) |
+| Tiết kiệm lượt chữ | [docs/token-habits.md](docs/token-habits.md) |
 | Nghiên cứu khách | [skills/account-research/SKILL.md](skills/account-research/SKILL.md) |
 | Đề xuất và RFP | [skills/proposal-and-rfp/SKILL.md](skills/proposal-and-rfp/SKILL.md) |
 | Dàn ý pitch | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
@@ -53,6 +54,7 @@ sale-memory is the shared base for general non-tech B2B sales staff, not only IT
 | Connect AI to the repo | [docs/connect-to-ai.md](docs/connect-to-ai.md) |
 | Tools you need | [docs/requirements.md](docs/requirements.md) |
 | How agents work | [docs/agent-work.md](docs/agent-work.md) |
+| Saving tokens | [docs/token-habits.md](docs/token-habits.md) |
 | Research an account | [skills/account-research/SKILL.md](skills/account-research/SKILL.md) |
 | Proposal and RFP | [skills/proposal-and-rfp/SKILL.md](skills/proposal-and-rfp/SKILL.md) |
 | Pitch deck outline | [skills/pitch-deck/SKILL.md](skills/pitch-deck/SKILL.md) |
