@@ -274,4 +274,90 @@ take
 echo "$OUT" | grep -qx 'links FAIL COMMON_RULES.md' || exit 1
 echo "$OUT" | grep 'links RAN' && exit 1
 
+
+# Language split: the transition gate accepts the old shared layout and the new
+# English source plus .vi.md layout. Later cases cover mixed content, a missing
+# Vietnamese reference, an orphan .vi.md, and links outside the old file list.
+split_pair() {
+  SP_DIR="$(dirname "$TD/$1")"
+  mkdir -p "$SP_DIR"
+  SP_BASE="$(basename "$1")"
+  SP_VI="${SP_BASE%.md}.vi.md"
+  SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${SP_B}${SP_P}${SP_VI})" \
+    '- gate stub en.' > "$TD/$1"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' "English source: [x${SP_B}${SP_P}${SP_BASE})" \
+    '- gate stub vn.' > "$TD/${1%.md}.vi.md"
+}
+
+newtd; cl
+for SP in README.md rules/COMMON_RULES.md training/00-overview-and-mindset.md; do split_pair "$SP"; done
+take
+[ "$RC" -eq 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual RAN' || exit 1
+
+newtd; cl
+split_pair README.md
+printf '%s\n' '- Tiếng Việt còn sót.' >> "$TD/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL README.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair rules/COMMON_RULES.md
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '- gate stub en.' > "$TD/rules/COMMON_RULES.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL rules/COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair rules/COMMON_RULES.md
+rm -f "$TD/rules/COMMON_RULES.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL rules/COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' "English source: [x${SP_B}${SP_P}GONE.md)" \
+  '- gate stub vn.' > "$TD/GONE.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL GONE.vi.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair CHANGELOG.md
+printf '%s\n' '- gate stub vn.' > "$TD/CHANGELOG.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL CHANGELOG.vi.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"
+mkdir -p "$TD/training"
+printf '%s\n' '### VN' '- vn.' '### EN' "- bad [x${LK_B}${LK_P}missing-training.md)" > "$TD/training/00-overview-and-mindset.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-training.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+mkdir -p "$TD/skills/pitch-deck"
+split_pair skills/pitch-deck/SKILL.md
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"
+printf '%s\n' "- bad [x${LK_B}${LK_P}missing-vi-target.md)" >> "$TD/skills/pitch-deck/SKILL.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-vi-target.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
 exit 0

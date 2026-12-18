@@ -17,26 +17,61 @@ required_files_check() {
   printf 'required-files RAN\n'
 }
 
+all_markdown_files() {
+  find "$ROOT" -path "$ROOT/.git" -prune -o -type f -name '*.md' -print | LC_ALL=C sort
+}
+
 bilingual_check() {
-  for BF in CHANGELOG.md README.md AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md \
-    rules/STYLE_GUIDE.md rules/COMMON_RULES.md rules/NEW_CLIENT.md archive/README.md; do
-    if ! grep -qx '### VN' "$ROOT/$BF" 2>/dev/null || ! grep -qx '### EN' "$ROOT/$BF" 2>/dev/null; then
-      printf 'bilingual FAIL %s\n' "$BF"; gate_bad; return
-    fi
-  done
+  VI_MARKS='àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ'
+  BL_LIST="$(d=${TMPDIR:-/tmp}; d=${d%/}; mktemp "$d/salebl.XXXXXX")"
+  all_markdown_files > "$BL_LIST"
+  while IFS= read -r BL_ABS; do
+    BF="${BL_ABS#"$ROOT"/}"
+    case "$BF" in
+      *.vi.md)
+        BL_SRC="${BF%.vi.md}.md"
+        if [ ! -f "$ROOT/$BL_SRC" ]; then
+          printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
+        fi
+        BL_SRC_BASE="$(basename "$BL_SRC")"
+        LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
+        if ! grep -qF "${LB}${LP}${BL_SRC_BASE})" "$ROOT/$BF"; then
+          printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
+        fi
+        ;;
+      *)
+        if grep -qx '### VN' "$ROOT/$BF" || grep -qx '### EN' "$ROOT/$BF"; then
+          # Transition only: the old shared layout stays valid until the content is split.
+          if ! grep -qx '### VN' "$ROOT/$BF" || ! grep -qx '### EN' "$ROOT/$BF"; then
+            printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
+          fi
+          continue
+        fi
+        if LC_ALL=C.UTF-8 grep -q "[${VI_MARKS}]" "$ROOT/$BF"; then
+          printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
+        fi
+        BL_VI="${BF%.md}.vi.md"
+        BL_VI_BASE="$(basename "$BL_VI")"
+        LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
+        if [ ! -f "$ROOT/$BL_VI" ] || ! grep -qF "${LB}${LP}${BL_VI_BASE})" "$ROOT/$BF"; then
+          printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
+        fi
+        ;;
+    esac
+  done < "$BL_LIST"
+  rm -f "$BL_LIST"
   printf 'bilingual RAN\n'
 }
 
 links_check() {
   LB="$(printf '%s' ']')"; LP="$(printf '%s' '(')"
-  for LF in scripts/check.sh tests/test-gate-coverage.sh CHANGELOG.md README.md \
-    AGENTS.md PROJECT_CONTEXT.md docs/LESSONS.md rules/STYLE_GUIDE.md rules/COMMON_RULES.md \
-    rules/NEW_CLIENT.md archive/README.md; do
-    [ -f "$ROOT/$LF" ] || continue
-    LR="$ROOT/$LF"
+  LK_LIST="$(d=${TMPDIR:-/tmp}; d=${d%/}; mktemp "$d/salelk.XXXXXX")"
+  all_markdown_files > "$LK_LIST"
+  while IFS= read -r LK_ABS; do
+    LF="${LK_ABS#"$ROOT"/}"
     LF_DIR="$(dirname "$LF")"
     [ "$LF_DIR" = . ] && LF_DIR=""
-    while read -r LN; do
+    while IFS= read -r LN || [ -n "$LN" ]; do
       REST="$LN"
       while [ -n "$REST" ]; do
         case "$REST" in
@@ -48,13 +83,14 @@ links_check() {
             case "$LT" in ''|http:*|https:*|mailto:*) continue ;; esac
             if [ -n "$LF_DIR" ]; then LPATH="$ROOT/$LF_DIR/$LT"
             else LPATH="$ROOT/$LT"; fi
-            [ -e "$LPATH" ] || { printf 'links FAIL %s\n' "$LT"; gate_bad; return; }
+            [ -e "$LPATH" ] || { printf 'links FAIL %s\n' "$LT"; gate_bad; rm -f "$LK_LIST"; return; }
             ;;
           *) break ;;
         esac
       done
-    done < "$LR"
-  done
+    done < "$LK_ABS"
+  done < "$LK_LIST"
+  rm -f "$LK_LIST"
   printf 'links RAN\n'
 }
 
