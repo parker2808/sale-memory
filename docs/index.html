@@ -22,7 +22,10 @@ h1,h2,h3,h4{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif
 .pathcard{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface);padding:16px 20px;margin-bottom:22px;border-radius:6px}
 .pathcard h2{margin:0 0 8px;font-size:1.15rem}
 .pathcard ol{margin:0;padding-left:1.3rem}
-.layout{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.layout>*{min-width:0}
+.main,.side{min-width:0;max-width:100%}
+.main{overflow-x:clip}
 .side{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto}
 .side nav{display:flex;flex-direction:column;gap:2px}
 .side button{font:inherit;font-size:.92rem;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--ink);cursor:pointer;width:100%}
@@ -40,7 +43,7 @@ h1,h2,h3,h4{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif
 .goals ul{margin:0;padding-left:2rem}
 .goals strong{display:block;padding-left:14px}
 code{font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efebe4;padding:1px 5px;border-radius:4px;word-break:break-word}
-.tbl{overflow-x:auto;margin:10px 0 14px}
+.tbl{overflow-x:auto;max-width:100%;margin:10px 0 14px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:#efebe4}
@@ -80,7 +83,7 @@ th{background:#efebe4}
 .copy-status{min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:var(--accent)}
 .toc-btn{display:none;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--surface);cursor:pointer;min-height:40px}
 @media (max-width:719px){
-.layout{grid-template-columns:1fr}
+.layout{grid-template-columns:minmax(0,1fr)}
 .side{position:static;max-height:none;overflow:visible}
 .toc-btn{display:inline-block;margin-bottom:12px}
 .side nav{display:none}
@@ -157,14 +160,14 @@ th{background:#efebe4}
 <div class="tbl"><table>
 <thead><tr><th><span data-vi>Phần</span><span data-en>Part</span></th><th><span data-vi>Chứa gì</span><span data-en>What it holds</span></th><th><span data-vi>Khi nào dùng</span><span data-en>When you use it</span></th></tr></thead>
 <tbody>
-<tr><td><code>AGENTS.md</code></td><td><span data-vi>Lời dặn mở đầu cho trợ lý AI: đối tượng dùng kho, và chỉ đường tới luật, công cụ, cách agent làm việc.</span><span data-en>Opening instructions for the AI assistant: who the store is for, and pointers to the rules, tools, and how agents work.</span></td><td><span data-vi>Đầu mỗi cuộc trò chuyện mới với trợ lý.</span><span data-en>At the start of each new chat with the assistant.</span></td></tr>
+<tr><td><code>AGENTS.md</code></td><td><span data-vi>Lời dặn mở đầu cho trợ lý AI: đối tượng dùng kho, và chỉ đường tới luật, công cụ, cách trợ lý AI làm việc.</span><span data-en>Opening instructions for the AI assistant: who the store is for, and pointers to the rules, tools, and how agents work.</span></td><td><span data-vi>Đầu mỗi cuộc trò chuyện mới với trợ lý.</span><span data-en>At the start of each new chat with the assistant.</span></td></tr>
 <tr><td><code>rules/COMMON_RULES.md</code></td><td><span data-vi>Bảy luật vận hành: bí mật, không bịa, nêu nguồn, người duyệt trước khi gửi khách, Markdown là bản gốc, kho khách không được nới luật, không chép luật vào kho khách.</span><span data-en>Seven operating rules: secrets, no invention, name a source, a person approves before a client send, Markdown is the source, a client store never relaxes rules, never copy rules into a client store.</span></td><td><span data-vi>Mọi lần soạn hoặc lưu.</span><span data-en>Every time you draft or save.</span></td></tr>
 <tr><td><code>rules/STYLE_GUIDE.md</code></td><td><span data-vi>Cách viết một bản trong kho: mỗi bản một mục đích, song ngữ, tách sự kiện với luật.</span><span data-en>How to write a file in the store: one purpose per file, bilingual, facts kept apart from rules.</span></td><td><span data-vi>Khi bạn hoặc trợ lý thêm, sửa một bản trong kho.</span><span data-en>When you or the assistant add or change a file in the store.</span></td></tr>
 <tr><td><code>rules/NEW_CLIENT.md</code></td><td><span data-vi>Năm bước mở một kho riêng cho khách mới.</span><span data-en>Five steps to open a separate store for a new client.</span></td><td><span data-vi>Khi bắt đầu làm việc với một khách mới.</span><span data-en>When you start working with a new client.</span></td></tr>
 <tr><td><code>company/</code></td><td><span data-vi>Hồ sơ công ty mẫu (<code>PROFILE.md</code>) và gói, giá mẫu (<code>PRODUCTS_AND_PRICING.md</code>). Đây là dữ liệu mẫu.</span><span data-en>Sample company profile (<code>PROFILE.md</code>) and sample packages and prices (<code>PRODUCTS_AND_PRICING.md</code>). This is sample data.</span></td><td><span data-vi>Khi soạn đề xuất, dàn ý trình bày, thư giới thiệu.</span><span data-en>When drafting a proposal, pitch outline, or introduction.</span></td></tr>
 <tr><td><code>skills/</code></td><td><span data-vi>Năm thủ tục: nghiên cứu khách, đề xuất và trả lời thầu, dàn ý trình bày, thư theo dõi, lưu lên GitHub.</span><span data-en>Five procedures: account research, proposal and tender reply, pitch outline, follow-up letter, saving to GitHub.</span></td><td><span data-vi>Mỗi khi làm một trong năm việc đó.</span><span data-en>Each time you do one of those five jobs.</span></td></tr>
 <tr><td><code>templates/</code></td><td><span data-vi>Ba bản khởi đầu cho kho khách (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) và mô tả bản gửi khách dạng Office.</span><span data-en>Three starter files for a client store (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) and a description of Office files sent to clients.</span></td><td><span data-vi>Khi mở kho khách mới; khi xuất bản gửi khách.</span><span data-en>When opening a new client store; when producing a client copy.</span></td></tr>
-<tr><td><code>docs/</code></td><td><span data-vi>Cách nối AI với kho, công cụ cần có, cách agent làm việc và duyệt, bốn thói quen tiết kiệm lượt chữ, và trang bạn đang đọc.</span><span data-en>How to connect AI to the store, the tools needed, how agents work and review, four habits for saving tokens, and this page.</span></td><td><span data-vi>Khi cài đặt, khi tổ chức việc cho trợ lý.</span><span data-en>When setting up, and when organising work for the assistant.</span></td></tr>
+<tr><td><code>docs/</code></td><td><span data-vi>Cách nối AI với kho, công cụ cần có, cách trợ lý AI làm việc và duyệt, bốn thói quen tiết kiệm lượt chữ, và trang bạn đang đọc.</span><span data-en>How to connect AI to the store, the tools needed, how agents work and review, four habits for saving tokens, and this page.</span></td><td><span data-vi>Khi cài đặt, khi tổ chức việc cho trợ lý.</span><span data-en>When setting up, and when organising work for the assistant.</span></td></tr>
 <tr><td><code>training/</code></td><td><span data-vi>Tám bài đào tạo ngắn, từ 00 đến 07.</span><span data-en>Eight short training lessons, 00 to 07.</span></td><td><span data-vi>Để tra nhanh một ý.</span><span data-en>To look up one point quickly.</span></td></tr>
 <tr><td><code>archive/</code></td><td><span data-vi>Nơi để bản đã cũ. Bản lưu trữ không còn là căn cứ để quyết định.</span><span data-en>Where outdated files go. An archived file is no longer a basis for decisions.</span></td><td><span data-vi>Khi một bản bị bản khác thay thế.</span><span data-en>When one file is replaced by another.</span></td></tr>
 </tbody></table></div>
@@ -193,6 +196,12 @@ th{background:#efebe4}
 </div>
 <div class="callout"><p><span data-vi><strong>Cách nghĩ gọn:</strong> hãy coi trợ lý AI như một đồng nghiệp mới rất nhanh tay nhưng chưa biết công ty. Bạn đưa luật, đưa thông tin, giao việc rõ ràng, rồi đọc lại kết quả như đọc bài của người mới.</span><span data-en><strong>A short way to think about it:</strong> treat the AI assistant like a very fast new colleague who does not know the company yet. You give it the rules, give it the facts, assign the job clearly, then read the result as you would read a newcomer's work.</span></p></div>
 
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Tin bản nháp đầu tiên của trợ lý AI mà không đọc lại.</span><span data-en>Trusting the AI assistant's first draft without reading it again.</span></li>
+<li><span data-vi>Hỏi trợ lý mà không đưa luật và thông tin công ty, rồi ngạc nhiên khi nó đoán.</span><span data-en>Asking the assistant without giving it the rules and company facts, then being surprised when it guesses.</span></li>
+<li><span data-vi>Coi trợ lý AI là người chịu trách nhiệm thay cho người gửi.</span><span data-en>Treating the AI assistant as responsible instead of the person who sends.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Vì sao trợ lý AI cần đọc kho sale-memory trước khi soạn?</span><span data-en>Why should the AI assistant read the sale-memory store before drafting?</span></li>
@@ -470,9 +479,15 @@ th{background:#efebe4}
 <li><span data-vi>Nhắc lại giới hạn nếu trợ lý quên, thay vì chỉ nói "viết lại".</span><span data-en>Repeat the limit if the assistant forgot it, instead of only saying "rewrite".</span></li>
 <li><span data-vi>Nếu sai nhiều lần vì yêu cầu ban đầu chưa rõ, sửa yêu cầu rồi bắt đầu lại.</span><span data-en>If it goes wrong several times because the first request was unclear, fix the request and start again.</span></li>
 </ul>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Giao việc bằng một câu ngắn như "viết thư cho khách", không nói mục tiêu, bối cảnh, kết quả.</span><span data-en>Assigning work with a short line like "write a letter to the client", without a goal, context, or output.</span></li>
+<li><span data-vi>Nhận ngay bản đầy đủ mà không xem dàn ý trước.</span><span data-en>Accepting the full draft without looking at an outline first.</span></li>
+<li><span data-vi>Chỉ nói "viết lại" mà không chỉ chỗ sai và giới hạn bị quên.</span><span data-en>Saying only "rewrite" without pointing out what is wrong and which limit was forgotten.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
-<li><span data-vi>Viết lại yêu cầu "làm slide cho khách" thành một yêu cầu có đủ mục tiêu, bối cảnh, kết quả.</span><span data-en>Rewrite the request "make slides for the client" as a request with a goal, context, and output.</span></li>
+<li><span data-vi>Viết lại yêu cầu "làm trang chiếu cho khách" thành một yêu cầu có đủ mục tiêu, bối cảnh, kết quả.</span><span data-en>Rewrite the request "make slides for the client" as a request with a goal, context, and output.</span></li>
 <li><span data-vi>Vì sao nên xin dàn ý trước khi xin bản đầy đủ?</span><span data-en>Why ask for an outline before the full draft?</span></li>
 </ul>
 <p class="src"><span data-vi>Nguồn trong kho: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
@@ -532,6 +547,12 @@ th{background:#efebe4}
 <button type="button" class="copy-btn" data-target="p-source"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
 
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Giữ một con số vì nó nghe hợp lý, dù không tìm được nguồn.</span><span data-en>Keeping a number because it sounds reasonable, even when no source can be found.</span></li>
+<li><span data-vi>Tin bảng nguồn do chính trợ lý lập mà không tự mở nguồn để đối chiếu.</span><span data-en>Trusting a source table made by the assistant itself without opening the sources to compare.</span></li>
+<li><span data-vi>Đưa mức giá mẫu vào báo giá như thể đó là giá đã duyệt.</span><span data-en>Putting a sample price level into a quote as if it were an approved price.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Một bản nháp ghi "khách có hơn 200 nhân viên". Bạn làm gì trước khi giữ câu đó?</span><span data-en>A draft says "the client has more than 200 staff". What do you do before keeping that sentence?</span></li>
@@ -600,6 +621,12 @@ th{background:#efebe4}
 <p class="copy-text" id="p-rule"><span data-vi>Tôi muốn đề xuất một luật mới cho chủ kho: mỗi bản nháp gửi khách phải ghi ngày soạn. Hãy viết luật đó theo dạng Luật — Khi nào — Làm gì — Ngoại lệ, dùng PHẢI, KHÔNG BAO GIỜ hoặc ĐƯỢC PHÉP, bằng tiếng Việt rồi tiếng Anh. Kiểm tra xem nó có trùng với luật nào trong rules/COMMON_RULES.md không. Chỉ đề xuất; không tự ghi vào kho.</span><span data-en>I want to propose a new rule to the store owner: every draft sent to a client must carry the date it was drafted. Write that rule in the form Rule — Trigger — Action — Exception, using MUST, NEVER, or MAY, in Vietnamese and then English. Check whether it overlaps any rule in rules/COMMON_RULES.md. Only propose it; do not write it into the store.</span></p>
 <button type="button" class="copy-btn" data-target="p-rule"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Viết một sự kiện, ví dụ một mức giá, vào trong luật.</span><span data-en>Writing a fact, for example a price level, inside a rule.</span></li>
+<li><span data-vi>Dùng chữ mơ hồ như "nên" hoặc "cố gắng" thay cho PHẢI, KHÔNG BAO GIỜ, ĐƯỢC PHÉP.</span><span data-en>Using vague words like "should" or "try to" instead of MUST, NEVER, MAY.</span></li>
+<li><span data-vi>Chép cùng một luật sang chỗ thứ hai thay vì trỏ tới nơi gốc.</span><span data-en>Copying the same rule to a second place instead of pointing to its home.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>"Harbor Plus hợp với phạm vi rộng" là sự kiện hay luật?</span><span data-en>Is "Harbor Plus fits a broad scope" a fact or a rule?</span></li>
@@ -703,6 +730,12 @@ th{background:#efebe4}
 <p class="copy-text" id="p-skill"><span data-vi>Tôi thường chuẩn bị danh sách câu hỏi trước buổi gặp khách mới, và lần nào cũng nhắc lại cùng các ý. Hãy phác thảo một thủ tục cho việc này gồm: Tên, Khi nào, Đầu vào, Các bước (bước đầu là đọc luật chung), Xong khi. Tuân theo rules/COMMON_RULES.md. Chỉ phác thảo; không ghi vào kho.</span><span data-en>I often prepare a question list before meeting a new client, and each time I repeat the same points. Draft a procedure for this with: Name, When, Inputs, Steps (the first step is to read the shared rules), Done when. Follow rules/COMMON_RULES.md. Only draft it; do not write it into the store.</span></p>
 <button type="button" class="copy-btn" data-target="p-skill"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Mỗi lần làm lại nhắc trợ lý từng bước thay vì chỉ tới thủ tục đã có.</span><span data-en>Repeating each step to the assistant every time instead of pointing to the existing procedure.</span></li>
+<li><span data-vi>Bỏ qua bước đầu là đọc luật chung.</span><span data-en>Skipping the first step of reading the shared rules.</span></li>
+<li><span data-vi>Coi là xong khi bản nháp đủ mục, dù người duyệt chưa xem.</span><span data-en>Calling it done when the draft has all parts, even though no reviewer has seen it.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Kể ba dấu hiệu cho thấy một việc nên thành thủ tục.</span><span data-en>Name three signs that a job should become a procedure.</span></li>
@@ -753,6 +786,12 @@ th{background:#efebe4}
 <ul>
 <li><span data-vi>Không đặt tên như "đề xuất cuối", "đề xuất cuối cùng thật", vì vài ngày sau không ai biết bản nào mới.</span><span data-en>Avoid names like "proposal final" or "proposal really final", because a few days later nobody knows which is newest.</span></li>
 <li><span data-vi>Bản cũ không còn dùng thì chuyển sang lưu trữ, để không có sự kiện cũ nằm cạnh sự kiện còn đúng.</span><span data-en>Move an old version that is no longer used to the archive, so an old fact does not sit beside a current one.</span></li>
+</ul>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Sửa nội dung trên bản Word hoặc PDF mà không sửa bản Markdown gốc.</span><span data-en>Editing content in the Word or PDF file without updating the Markdown source.</span></li>
+<li><span data-vi>Đặt tên bản là "cuối" hoặc "cuối cùng thật".</span><span data-en>Naming files "final" or "really final".</span></li>
+<li><span data-vi>Để bản cũ nằm cạnh bản mới thay vì chuyển bản cũ sang lưu trữ.</span><span data-en>Leaving an old version beside the new one instead of moving the old one to the archive.</span></li>
 </ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
@@ -807,6 +846,12 @@ th{background:#efebe4}
 <p class="copy-text" id="p-review"><span data-vi>Bạn là người duyệt độc lập, không phải người đã soạn bản này. Hãy đọc rules/COMMON_RULES.md, CLIENT_BRIEF.md, và bản nháp bên dưới. Kiểm tra: (1) có con số, tên, ngày hay cam kết nào không có nguồn mở được không; (2) có bí mật hay thông tin liên hệ cá nhân không; (3) có đủ các mục theo thủ tục không; (4) giá mẫu có được ghi rõ là minh họa không. Kết luận ĐẠT hoặc KHÔNG ĐẠT, và liệt kê mọi lỗi trong một lần, mỗi lỗi kèm chỗ cần sửa. Không tự sửa bản nháp.</span><span data-en>You are an independent reviewer, not the one who drafted this. Read rules/COMMON_RULES.md, CLIENT_BRIEF.md, and the draft below. Check: (1) any number, name, date, or commitment without a source that can be opened; (2) any secret or personal contact details; (3) whether all parts required by the procedure are present; (4) whether sample prices are clearly marked as illustrations. Conclude PASS or FAIL, and list every problem in one pass, each with what to fix. Do not edit the draft yourself.</span></p>
 <button type="button" class="copy-btn" data-target="p-review"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Tính việc trợ lý soạn tự đọc lại là một lượt duyệt độc lập.</span><span data-en>Counting the drafting assistant's own reread as an independent review.</span></li>
+<li><span data-vi>Gửi người dùng cuối trước khi một lượt duyệt độc lập đạt.</span><span data-en>Sending to the end user before an independent review has passed.</span></li>
+<li><span data-vi>Sau ba vòng thất bại vẫn tiếp tục sửa lặt vặt thay vì đổi kế hoạch.</span><span data-en>After three failed rounds, continuing to patch instead of changing the plan.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Trợ lý soạn nói "tôi đã đọc lại và không thấy lỗi". Đã đủ để gửi bạn chưa?</span><span data-en>The drafting assistant says "I reread it and found no errors". Is that enough to send it to you?</span></li>
@@ -852,6 +897,13 @@ th{background:#efebe4}
 <p class="copy-text" id="p-handoff"><span data-vi>Cuộc trò chuyện này đã dài. Hãy soạn bản bàn giao bốn dòng cho một cuộc trò chuyện mới: việc đã xong, quyết định, đường dẫn, việc còn lại. Không ghi bí mật, số điện thoại, địa chỉ thư hay tên riêng của ai.</span><span data-en>This chat has grown long. Write a four-line handoff for a new chat: work already done, decisions, paths, work still left. Include no secret, phone number, email address, or private name.</span></p>
 <button type="button" class="copy-btn" data-target="p-handoff"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Đính kèm cả kho cho một việc nhỏ.</span><span data-en>Attaching the whole store for a small job.</span></li>
+<li><span data-vi>Dán cả bản ghi chép dài vào cuộc trò chuyện thay vì ghi đường dẫn.</span><span data-en>Pasting a whole long transcript into the chat instead of naming its path.</span></li>
+<li><span data-vi>Đổi trợ lý hoặc đổi bản đính kèm giữa chừng một việc.</span><span data-en>Switching assistant or attached files in the middle of a job.</span></li>
+<li><span data-vi>Ghi tên riêng, số điện thoại hoặc địa chỉ thư vào bản bàn giao.</span><span data-en>Writing a private name, phone number, or email address in a handoff.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Vì sao phần luật và thông tin công ty nên nằm ở đầu yêu cầu?</span><span data-en>Why should the rules and company facts go at the start of a request?</span></li>
@@ -890,6 +942,12 @@ th{background:#efebe4}
 <p class="copy-text" id="p-req"><span data-vi>Trước khi làm việc với kho sale-memory, hãy đọc docs/requirements.md. Kiểm tra máy này đã có sh, git và gitleaks chưa. Liệt kê công cụ còn thiếu và cách cài cho hệ điều hành của máy này, nhưng hỏi tôi trước khi cài bất cứ thứ gì. Sau đó chạy sh scripts/check.sh và báo kết quả từng phần.</span><span data-en>Before working with the sale-memory store, read docs/requirements.md. Check whether this computer has sh, git, and gitleaks. List any missing tool and how to install it for this computer's system, but ask me before installing anything. Then run sh scripts/check.sh and report each part of the result.</span></p>
 <button type="button" class="copy-btn" data-target="p-req"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Bỏ qua bước kiểm tra vì nghĩ kho không có gì để kiểm.</span><span data-en>Skipping the check because the store seems to have nothing to check.</span></li>
+<li><span data-vi>Thấy kết quả báo phần dò bí mật chưa chạy mà vẫn coi là đạt.</span><span data-en>Seeing that the secret scan did not run and still treating the check as passed.</span></li>
+<li><span data-vi>Dùng lệnh cài mà không kiểm lại, dù các lệnh đó chưa được chạy lại khi viết hướng dẫn.</span><span data-en>Using an install command without re-checking it, although the commands were not run again when the guide was written.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Nếu bước kiểm tra báo phần dò bí mật chưa chạy, điều đó nghĩa là gì?</span><span data-en>If the check says the secret scan did not run, what does that mean?</span></li>
@@ -942,6 +1000,12 @@ th{background:#efebe4}
 <li><strong class="t"><span class="time">17:30</span><span data-vi>Lưu lên GitHub</span><span data-en>Save to GitHub</span></strong>
 <p><span data-vi>Lưu các bản Markdown đã duyệt vào kho riêng của khách theo <code>save-to-github</code>, mỗi lần lưu có ghi chú ngắn. Nếu thay đổi quan trọng, lưu vào nhánh mới và gửi yêu cầu duyệt (bài 01). Nếu cuộc trò chuyện đã dài, nhờ soạn bản bàn giao bốn dòng trước khi kết thúc ngày.</span><span data-en>Save the approved Markdown files to the client's private store following <code>save-to-github</code>, each save with a short note. For an important change, save to a new branch and open a review request (lesson 01). If the chat has grown long, ask for a four-line handoff before ending the day.</span></p></li>
 </ol>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Bỏ qua bước xin dàn ý đề xuất trước khi viết bản đầy đủ.</span><span data-en>Skipping the proposal outline before writing the full draft.</span></li>
+<li><span data-vi>Ghi tên người phía khách vào hồ sơ khách thay vì ghi vai trò.</span><span data-en>Writing the names of people on the client side in the client brief instead of roles.</span></li>
+<li><span data-vi>Lưu bản chưa qua duyệt độc lập lên kho khách.</span><span data-en>Saving a draft to the client store before it has passed independent review.</span></li>
+</ul>
 <h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
 <ul>
 <li><span data-vi>Trong ngày mẫu, bước nào diễn ra trước khi bạn đọc lần cuối với vai trò người dùng cuối?</span><span data-en>In the sample day, which step happens before you read the work as the end user?</span></li>
@@ -979,6 +1043,12 @@ th{background:#efebe4}
 </div>
 <h3><span data-vi>Nếu lỡ lưu thông tin nhạy cảm</span><span data-en>If sensitive information was saved by mistake</span></h3>
 <p><span data-vi>Báo ngay người phụ trách kho. Đừng tự viết lại lịch sử hay xóa kho. Nếu đó là mật khẩu hay mã truy cập, người phụ trách sẽ cho đổi mã đó, vì xóa bản không làm mã cũ an toàn trở lại.</span><span data-en>Tell the store owner at once. Do not rewrite history or delete the store yourself. If it was a password or access key, the owner will have it changed, because deleting the file does not make the old key safe again.</span></p>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Dán mật khẩu hoặc mã truy cập vào cuộc trò chuyện với trợ lý AI.</span><span data-en>Pasting a password or access key into a chat with the AI assistant.</span></li>
+<li><span data-vi>Ghi thông tin của hai khách vào cùng một bản.</span><span data-en>Putting two clients' information in the same file.</span></li>
+<li><span data-vi>Bỏ qua danh sách kiểm vì bản nháp trông đã sạch.</span><span data-en>Skipping the checklist because the draft already looks clean.</span></li>
+</ul>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span><span data-en>Sources in the store: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span></p>
 </section>
 
@@ -1046,6 +1116,11 @@ th{background:#efebe4}
 <h3><span data-vi>Cuộc trò chuyện đã rất dài và trợ lý bắt đầu quên ý trước. Làm gì?</span><span data-en>The chat is very long and the assistant starts forgetting earlier points. What should I do?</span></h3>
 <p><span data-vi>Nhờ soạn bản bàn giao bốn dòng, mở cuộc trò chuyện mới, và dán bản bàn giao vào đầu (bài 10).</span><span data-en>Ask for a four-line handoff, open a new chat, and paste the handoff at the start (lesson 10).</span></p>
 </div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Dùng câu mẫu nguyên văn mà không đổi theo việc và khách đang làm.</span><span data-en>Using a sample prompt word for word without adapting it to the job and client at hand.</span></li>
+<li><span data-vi>Đặt phần riêng của khách ở đầu câu mẫu, trước phần luật và thông tin công ty.</span><span data-en>Putting the client-specific part at the start of a prompt, before the rules and company facts.</span></li>
+</ul>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/07-appendix-glossary-and-cheatsheet.md</code> và các bản đã nêu ở từng bài.</span><span data-en>Sources in the store: <code>training/07-appendix-glossary-and-cheatsheet.md</code> and the files named in each lesson.</span></p>
 </section>
 
