@@ -21,7 +21,7 @@ grep -q "$HN" "$0" && exit 1
 TD=""
 newtd() {
   [ -n "$TD" ] && rm -rf "$TD"
-  TD="$(mktemp -d -t salecov)"
+  TD="$(d=${TMPDIR:-/tmp}; d=${d%/}; mktemp -d "$d/salecov.XXXXXX")"
   mkdir -p "$TD/scripts" "$TD/tests"
   cp "$CHECK_SRC" "$TD/scripts/check.sh"
   cp "$0" "$TD/tests/test-gate-coverage.sh"
