@@ -3,178 +3,1131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đào tạo nội bộ</title>
+<title>Đào tạo sale-memory · sale-memory training</title>
 <style>
-:root{--paper:#f6f3ee;--ink:#1c1915;--accent:#0f6e6e;--border:#d4cfc6;--surface:#fff}
+:root{--paper:#f6f3ee;--ink:#1c1915;--muted:#5b554c;--accent:#0f6e6e;--accent-soft:#e3f0ee;--warm:#8a5a12;--warm-soft:#fbf1df;--bad:#8c2f2f;--bad-soft:#f8e8e6;--border:#d4cfc6;--surface:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
-h1,h2,h3{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;font-weight:600;line-height:1.25}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,h4{font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;font-weight:600;line-height:1.25}
 [data-lang="vi"] [data-en],[data-lang="en"] [data-vi]{display:none!important}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--border);background:var(--surface)}
-.top h1{margin:0;font-size:1.5rem}
-.lang{display:inline-flex;border:1px solid var(--ink)}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+.top h1{margin:0;font-size:1.3rem}
+.top .sub{display:block;font:400 .85rem ui-sans-serif,system-ui,sans-serif;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
 .lang button{font:inherit;font-weight:600;padding:8px 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px}
 .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:24px}
-.hero{margin:0 0 20px;font-size:1.05rem;max-width:52rem}
-.pathcard{border:1px solid var(--border);background:var(--surface);padding:18px 20px;margin-bottom:24px}
-.pathcard h2{margin:0 0 10px;font-size:1.15rem}
-.pathcard p{margin:0}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
-.side nav{display:flex;flex-direction:column;gap:4px}
-.side button{font:inherit;text-align:left;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;width:100%}
-.side button:focus-visible,.lang button:focus-visible,.copy-btn:focus-visible,.toc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:22px 18px 40px}
+.hero{margin:0 0 16px;font-size:1.08rem;max-width:54rem}
+.pathcard{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface);padding:16px 20px;margin-bottom:22px;border-radius:6px}
+.pathcard h2{margin:0 0 8px;font-size:1.15rem}
+.pathcard ol{margin:0;padding-left:1.3rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.layout>*{min-width:0}
+.main,.side{min-width:0;max-width:100%}
+.main{overflow-x:clip}
+.side{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side button{font:inherit;font-size:.92rem;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--ink);cursor:pointer;width:100%}
+.side button:focus-visible,.lang button:focus-visible,.copy-btn:focus-visible,.toc-btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .side button.on{background:var(--ink);color:#fff}
-.main section{border:1px solid var(--border);background:var(--surface);padding:20px 22px;margin-bottom:18px;scroll-margin-top:16px}
-.main h2{margin:0 0 12px;font-size:1.2rem}
+.main section{border:1px solid var(--border);background:var(--surface);padding:22px 24px;margin-bottom:20px;border-radius:8px;scroll-margin-top:80px}
+.main h2{margin:0 0 6px;font-size:1.45rem;color:var(--accent)}
+.main h3{margin:22px 0 8px;font-size:1.15rem}
+.main h4{margin:16px 0 6px;font-size:1.02rem}
 .main p{margin:0 0 10px}
-.main p:last-child{margin-bottom:0}
-.card{border:1px solid var(--border);padding:14px 16px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
-.card p{margin:0}
+.lead{font-size:1.04rem;color:var(--muted);margin-bottom:14px!important}
+.main ul,.main ol{margin:0 0 12px;padding-left:1.35rem}
+.main li{margin:4px 0}
+.goals{background:var(--accent-soft);border-radius:6px;padding:10px 14px 10px 0;margin:10px 0 14px}
+.goals ul{margin:0;padding-left:2rem}
+.goals strong{display:block;padding-left:14px}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efebe4;padding:1px 5px;border-radius:4px;word-break:break-word}
+.tbl{overflow-x:auto;max-width:100%;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#efebe4}
+.analogies td:first-child{font-weight:600;white-space:nowrap}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.callout p:last-child{margin:0}
+.warn{border-left-color:var(--warm);background:var(--warm-soft)}
+.stop{border-left-color:var(--bad);background:var(--bad-soft)}
+.card{border:1px solid var(--border);padding:12px 16px;margin:12px 0;display:flex;flex-direction:column;gap:8px;border-radius:6px;background:#fcfbf9}
+.card p{margin:0;white-space:pre-wrap}
 .card .skill{font:600 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);letter-spacing:.02em}
-.copy-btn{align-self:flex-start;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:40px}
-.excl{margin:14px 0 10px;padding:0;list-style:none}
-.excl li{margin:6px 0}
+.copy-btn{align-self:flex-start;font:inherit;font-weight:600;padding:7px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:#fff;cursor:pointer;min-height:40px}
 .checks{margin:12px 0}
-.checks label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.checks label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;cursor:pointer}
+.checks input{margin-top:6px;width:18px;height:18px;flex:none}
 .gloss dt{font-weight:600;margin-top:10px}
-.gloss dd{margin:4px 0 0 0}
-.foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.95rem}
+.gloss dd{margin:2px 0 0 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 14px;padding:0;list-style:none}
+.flow li{background:var(--accent-soft);border:1px solid var(--accent);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.93rem}
+.flow li.arrow{background:none;border:0;padding:0 2px;color:var(--muted)}
+.steps{counter-reset:st;list-style:none;padding-left:0!important}
+.steps>li{position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--border)}
+.steps>li:last-child{border-bottom:0}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps>li strong.t{display:block}
+.day .time{display:inline-block;font-weight:700;color:var(--warm);margin-right:6px}
+.sample{border:1px dashed var(--border);background:#fcfbf9;padding:10px 14px;margin:10px 0;border-radius:6px}
+.sample,.card,.ba,.callout,.goals,.main p,.main li,.main dd,.main dt,.main h2,.main h3,.main h4,.side{overflow-wrap:anywhere}
+.sample .lbl{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.ba div{border:1px solid var(--border);border-radius:6px;padding:10px 14px}
+.ba .bad{background:var(--bad-soft)}
+.ba .good{background:var(--accent-soft)}
+.ba h4{margin-top:0}
+.faq h3{font-size:1.02rem;margin:16px 0 4px}
+.src{font-size:.86rem;color:var(--muted);margin-top:16px!important;border-top:1px dashed var(--border);padding-top:8px}
+.foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.95rem;color:var(--muted)}
 .copy-status{min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:var(--accent)}
-.toc-btn{display:none;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);background:var(--surface);cursor:pointer;min-height:40px}
+.toc-btn{display:none;font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--surface);cursor:pointer;min-height:40px}
 @media (max-width:719px){
-.layout{grid-template-columns:1fr}
-.toc-btn{display:inline-block}
+.layout{grid-template-columns:minmax(0,1fr)}
+.side{position:static;max-height:none;overflow:visible}
+.toc-btn{display:inline-block;margin-bottom:12px}
 .side nav{display:none}
 .side nav.open{display:flex}
+.main section{padding:18px 16px}
+.ba{grid-template-columns:1fr}
 }
 @media (min-width:720px){
 .toc-btn{display:none!important}
 .side nav{display:flex!important}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media print{.top{position:static}.side{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1><span data-vi>Đào tạo nội bộ</span><span data-en>Internal training</span></h1>
+<h1><span data-vi>Đào tạo sale-memory</span><span data-en>sale-memory training</span><span class="sub"><span data-vi>Dành cho nhân viên kinh doanh B2B không chuyên kỹ thuật</span><span data-en>For non-technical B2B sales staff</span></span></h1>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" id="btn-vi" aria-pressed="true">VN</button>
 <button type="button" id="btn-en" aria-pressed="false">EN</button>
 </div>
 </header>
 <div class="wrap">
-<p class="hero"><span data-vi>Repo sale-memory là Base nội bộ cho nhân viên kinh doanh B2B không chuyên kỹ thuật, kể cả ngoài ngành IT.</span><span data-en>The sale-memory repo is an internal Base for non-technical B2B sales staff, including roles outside IT.</span></p>
+<p class="hero"><span data-vi>Đây là trang để bạn tự học <strong>trước</strong> buổi hướng dẫn thực hành. Mỗi bài giải thích đủ ngay trên trang: vì sao làm, làm từng bước ra sao, một ví dụ mẫu, và lỗi hay gặp. Sau khi đọc xong, bạn dùng chính trang này để làm theo cùng người hướng dẫn.</span><span data-en>This is the page you study on your own <strong>before</strong> the hands-on session. Each lesson explains the topic fully on the page: why it matters, the steps, a worked example, and common mistakes. After reading, you use this same page to practise with your trainer.</span></p>
 <div class="pathcard">
-<h2><span data-vi>30 phút</span><span data-en>30 minutes</span></h2>
-<p><span data-vi>Đọc luật chung. Học sửa bản trên trang GitHub. Tách Base và repo khách. Nối Claude.</span><span data-en>Read the shared rules. Learn to edit a file on the GitHub website. Separate the Base and a client repo. Connect Claude.</span></p>
+<h2><span data-vi>Cách học trang này</span><span data-en>How to study this page</span></h2>
+<ol>
+<li><span data-vi>Bấm <strong>VN</strong> hoặc <strong>EN</strong> ở góc trên để chọn ngôn ngữ. Nội dung hai ngôn ngữ giống nhau.</span><span data-en>Tap <strong>VN</strong> or <strong>EN</strong> at the top to choose a language. Both languages carry the same content.</span></li>
+<li><span data-vi>Đọc lần lượt từ bài 00 đến bài 14. Trên điện thoại, bấm <strong>Mục lục</strong> để nhảy tới một bài; mọi bài đều luôn hiện ra khi cuộn.</span><span data-en>Read lessons 00 to 14 in order. On a phone, tap <strong>Contents</strong> to jump to a lesson; every lesson stays visible as you scroll.</span></li>
+<li><span data-vi>Ở mỗi bài, đọc phần <strong>Tự kiểm tra</strong> cuối bài và tự trả lời trước khi sang bài sau.</span><span data-en>At the end of each lesson, read the <strong>Check yourself</strong> box and answer it before moving on.</span></li>
+<li><span data-vi>Các câu mẫu có nút <strong>Sao chép</strong>. Bạn dán chúng vào Claude để thử.</span><span data-en>Sample prompts have a <strong>Copy</strong> button. Paste them into Claude to try them.</span></li>
+<li><span data-vi>Mọi tên công ty, gói dịch vụ và con số trong trang này là <strong>dữ liệu mẫu</strong>, không phải công ty thật hay giá đã được duyệt.</span><span data-en>Every company name, package, and figure on this page is <strong>sample data</strong>, not a real company or an approved price.</span></li>
+</ol>
 </div>
 <div class="layout">
 <aside class="side">
 <button type="button" class="toc-btn" id="toc-toggle"><span data-vi>Mục lục</span><span data-en>Contents</span></button>
 <nav id="side-nav" aria-label="Sections">
 <button type="button" data-sec="s00" class="on"><span data-vi>00 Tổng quan và cách nghĩ</span><span data-en>00 Overview and mindset</span></button>
-<button type="button" data-sec="s01"><span data-vi>01 GitHub cho người mới</span><span data-en>01 GitHub from zero</span></button>
-<button type="button" data-sec="s02"><span data-vi>02 Nền chung và repo từng khách</span><span data-en>02 Base and client repos</span></button>
-<button type="button" data-sec="s03"><span data-vi>03 Nối Claude và trợ lý khác</span><span data-en>03 Connect Claude and other assistants</span></button>
-<button type="button" data-sec="s04"><span data-vi>04 Việc trong ngày bán hàng</span><span data-en>04 Daily sales work</span></button>
-<button type="button" data-sec="s05"><span data-vi>05 Bản Word, PDF, PowerPoint, Excel</span><span data-en>05 Word, PDF, PowerPoint, Excel</span></button>
-<button type="button" data-sec="s06"><span data-vi>06 Riêng tư và kiểm tra trước khi gửi</span><span data-en>06 Privacy and the pre-send check</span></button>
-<button type="button" data-sec="s07"><span data-vi>07 Từ vựng và tờ tóm tắt</span><span data-en>07 Glossary and cheatsheet</span></button>
+<button type="button" data-sec="s01"><span data-vi>01 GitHub từ số không</span><span data-en>01 GitHub from zero</span></button>
+<button type="button" data-sec="s02"><span data-vi>02 Nền chung và kho từng khách</span><span data-en>02 Base and client repos</span></button>
+<button type="button" data-sec="s03"><span data-vi>03 Nối Claude và trợ lý AI khác</span><span data-en>03 Connect Claude and other AI assistants</span></button>
+<button type="button" data-sec="s04"><span data-vi>04 Giao việc cho trợ lý AI</span><span data-en>04 Briefing an AI assistant</span></button>
+<button type="button" data-sec="s05"><span data-vi>05 Kiểm chứng bản nháp của AI</span><span data-en>05 Checking an AI draft</span></button>
+<button type="button" data-sec="s06"><span data-vi>06 Sự kiện, luật, và cách viết luật</span><span data-en>06 Facts, rules, and writing a rule</span></button>
+<button type="button" data-sec="s07"><span data-vi>07 Thủ tục lặp lại</span><span data-en>07 Repeatable procedures</span></button>
+<button type="button" data-sec="s08"><span data-vi>08 Bản Markdown và bản Office</span><span data-en>08 Markdown source and Office copies</span></button>
+<button type="button" data-sec="s09"><span data-vi>09 Duyệt độc lập trước người dùng cuối</span><span data-en>09 Independent review before the end user</span></button>
+<button type="button" data-sec="s10"><span data-vi>10 Tiết kiệm lượt chữ và bàn giao</span><span data-en>10 Saving tokens and handing off</span></button>
+<button type="button" data-sec="s11"><span data-vi>11 Công cụ cần có trước khi áp dụng</span><span data-en>11 Tools needed before applying sale-memory</span></button>
+<button type="button" data-sec="s12"><span data-vi>12 Một ngày bán hàng mẫu</span><span data-en>12 A worked sales day</span></button>
+<button type="button" data-sec="s13"><span data-vi>13 Riêng tư và kiểm tra trước khi gửi</span><span data-en>13 Privacy and the pre-send check</span></button>
+<button type="button" data-sec="s14"><span data-vi>14 Từ vựng, câu mẫu, hỏi đáp</span><span data-en>14 Glossary, prompts, FAQ</span></button>
 </nav>
 </aside>
 <main class="main">
+
 <section id="s00">
-<h2><span data-vi>00 Tổng quan và cách nghĩ</span><span data-en>00 Overview and mindset</span></h2>
-<p><span data-vi>Base gom luật bán hàng, mẫu công ty, skill trong skills/, và hướng dẫn nối Claude.</span><span data-en>It holds sales rules, sample company material, skills under skills/, and AI connection guidance.</span></p>
-<p><span data-vi>Các mục dưới đây chỉ tóm tắt; chi tiết nằm trên repo sale-memory.</span><span data-en>Each section below restates the training facts in short form.</span></p>
-</section>
-<section id="s01">
-<h2><span data-vi>01 GitHub cho người mới</span><span data-en>01 GitHub from zero</span></h2>
-<p><span data-vi>GitHub lưu repo. Trên trang GitHub bạn mở repo, chọn branch, sửa bản văn bản, rồi gửi pull request để đồng nghiệp duyệt.</span><span data-en>GitHub stores a repo on the website. On the website you open the repo, choose a branch, edit a text file, then send a pull request for a colleague to review.</span></p>
-</section>
-<section id="s02">
-<h2><span data-vi>02 Nền chung và repo từng khách</span><span data-en>02 Base and client repos</span></h2>
-<p><span data-vi>Base là repo sale-memory giữ luật chung, mẫu công ty, skills/, và template. Repo khách là bản riêng; sự kiện khách chỉ nằm trong repo khách, không dán luật Base vào đó.</span><span data-en>The Base is the sale-memory repo with shared rules, company/, skills/, and templates/. A client repo is separate; client facts stay only in the client repo, not Base rules pasted in.</span></p>
-</section>
-<section id="s03">
-<h2><span data-vi>03 Nối Claude và trợ lý khác</span><span data-en>03 Connect Claude and other assistants</span></h2>
-<p><span data-vi>Claude là trợ lý chính. Trợ lý khác dùng cùng ba lớp: luật Base, sự kiện repo khách, rồi skill trong skills/ khớp việc làm.</span><span data-en>Claude is the primary AI. Another agent uses the same three loads: Base rules, client repo facts, then the skill under skills/ that matches your task.</span></p>
-</section>
-<section id="s04">
-<h2><span data-vi>04 Việc trong ngày bán hàng</span><span data-en>04 Daily sales work</span></h2>
-<p><span data-vi>Mở đúng skill trong skills/ cho từng bước trong ngày bán hàng. Dưới đây là năm câu mẫu để thử với Claude.</span><span data-en>Open the right skill under skills/ for each step on a sales day. Below are five starter lines to try with Claude.</span></p>
-<div class="card">
-<span class="skill">account-research</span>
-<p class="copy-text" id="p-ar"><span data-vi>Tóm tắt đã biết gì và còn thiếu gì về khách, chỉ từ ghi chú đã có, không thêm tên người.</span><span data-en>Summarize what is known and what is missing about the account, using only the notes already on record, and add no person&apos;s name.</span></p>
-<button type="button" class="copy-btn" data-target="p-ar"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+<h2><span data-vi>00 · Tổng quan và cách nghĩ</span><span data-en>00 · Overview and mindset</span></h2>
+<p class="lead"><span data-vi>sale-memory là gì, ai dùng, và ba nguyên tắc chi phối mọi việc bạn làm với trợ lý AI.</span><span data-en>What sale-memory is, who uses it, and the three principles behind everything you do with an AI assistant.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>giải thích được sale-memory là gì bằng một câu;</span><span data-en>be able to explain sale-memory in one sentence;</span></li>
+<li><span data-vi>biết trong kho có những phần nào và phần nào dùng khi nào;</span><span data-en>know which parts the repository holds and when each is used;</span></li>
+<li><span data-vi>nhớ ba nguyên tắc: AI soạn nháp, người duyệt; không bịa; mỗi khách một kho riêng tư.</span><span data-en>remember three principles: AI drafts, a person approves; never invent; one private store per client.</span></li>
+</ul></div>
+
+<h3><span data-vi>sale-memory là gì?</span><span data-en>What is sale-memory?</span></h3>
+<p><span data-vi><strong>sale-memory</strong> là một kho tài liệu nội bộ, để ở chế độ riêng tư trên GitHub, dành cho nhân viên kinh doanh B2B nói chung, không chỉ người bán công nghệ thông tin. Nó gom vào một chỗ: luật làm việc với khách, thông tin về công ty, các thủ tục làm việc lặp lại, và các khung bản nháp. Bạn và trợ lý AI cùng đọc kho này, nên AI làm việc theo đúng luật và đúng thông tin công ty thay vì tự đoán.</span><span data-en><strong>sale-memory</strong> is an internal document store, kept private on GitHub, for general B2B sales staff, not only people who sell information technology. It gathers in one place: the rules for working with clients, facts about the company, repeatable work procedures, and draft frames. You and the AI assistant both read this store, so the AI works by the right rules and the right company facts instead of guessing.</span></p>
+<p><span data-vi>Kho này được gọi là <strong>nền chung</strong> (Base). Mỗi khách hàng có một kho riêng của khách đó. Kho riêng của khách <em>kế thừa</em> nền chung, nghĩa là nó tuân theo luật của nền chung mà không cần chép lại luật. Bài 02 giải thích kỹ việc này.</span><span data-en>This store is called the <strong>Base</strong>. Each client has its own separate store. A client store <em>inherits</em> the Base, meaning it follows the Base rules without copying them. Lesson 02 explains this in detail.</span></p>
+<p><span data-vi><strong>Claude</strong> là trợ lý AI chính. Cách làm trong trang này áp dụng được cho mọi trợ lý AI khác, chẳng hạn ChatGPT, Gemini hoặc Copilot, vì điều quan trọng là <em>bạn đưa cho trợ lý những gì</em> và <em>bạn kiểm tra kết quả ra sao</em>, không phải tên của công cụ.</span><span data-en><strong>Claude</strong> is the primary AI assistant. The method on this page works with any other AI assistant, such as ChatGPT, Gemini, or Copilot, because what matters is <em>what you give the assistant</em> and <em>how you check the result</em>, not the name of the tool.</span></p>
+
+<h3><span data-vi>Trong kho có gì?</span><span data-en>What is inside the store?</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Phần</span><span data-en>Part</span></th><th><span data-vi>Chứa gì</span><span data-en>What it holds</span></th><th><span data-vi>Khi nào dùng</span><span data-en>When you use it</span></th></tr></thead>
+<tbody>
+<tr><td><code>AGENTS.md</code></td><td><span data-vi>Lời dặn mở đầu cho trợ lý AI: đối tượng dùng kho, và chỉ đường tới luật, công cụ, cách trợ lý AI làm việc.</span><span data-en>Opening instructions for the AI assistant: who the store is for, and pointers to the rules, tools, and how agents work.</span></td><td><span data-vi>Đầu mỗi cuộc trò chuyện mới với trợ lý.</span><span data-en>At the start of each new chat with the assistant.</span></td></tr>
+<tr><td><code>rules/COMMON_RULES.md</code></td><td><span data-vi>Bảy luật vận hành: bí mật, không bịa, nêu nguồn, người duyệt trước khi gửi khách, Markdown là bản gốc, kho khách không được nới luật, không chép luật vào kho khách.</span><span data-en>Seven operating rules: secrets, no invention, name a source, a person approves before a client send, Markdown is the source, a client store never relaxes rules, never copy rules into a client store.</span></td><td><span data-vi>Mọi lần soạn hoặc lưu.</span><span data-en>Every time you draft or save.</span></td></tr>
+<tr><td><code>rules/STYLE_GUIDE.md</code></td><td><span data-vi>Cách viết một bản trong kho: mỗi bản một mục đích, song ngữ, tách sự kiện với luật.</span><span data-en>How to write a file in the store: one purpose per file, bilingual, facts kept apart from rules.</span></td><td><span data-vi>Khi bạn hoặc trợ lý thêm, sửa một bản trong kho.</span><span data-en>When you or the assistant add or change a file in the store.</span></td></tr>
+<tr><td><code>rules/NEW_CLIENT.md</code></td><td><span data-vi>Năm bước mở một kho riêng cho khách mới.</span><span data-en>Five steps to open a separate store for a new client.</span></td><td><span data-vi>Khi bắt đầu làm việc với một khách mới.</span><span data-en>When you start working with a new client.</span></td></tr>
+<tr><td><code>company/</code></td><td><span data-vi>Hồ sơ công ty mẫu (<code>PROFILE.md</code>) và gói, giá mẫu (<code>PRODUCTS_AND_PRICING.md</code>). Đây là dữ liệu mẫu.</span><span data-en>Sample company profile (<code>PROFILE.md</code>) and sample packages and prices (<code>PRODUCTS_AND_PRICING.md</code>). This is sample data.</span></td><td><span data-vi>Khi soạn đề xuất, dàn ý trình bày, thư giới thiệu.</span><span data-en>When drafting a proposal, pitch outline, or introduction.</span></td></tr>
+<tr><td><code>skills/</code></td><td><span data-vi>Năm thủ tục: nghiên cứu khách, đề xuất và trả lời thầu, dàn ý trình bày, thư theo dõi, lưu lên GitHub.</span><span data-en>Five procedures: account research, proposal and tender reply, pitch outline, follow-up letter, saving to GitHub.</span></td><td><span data-vi>Mỗi khi làm một trong năm việc đó.</span><span data-en>Each time you do one of those five jobs.</span></td></tr>
+<tr><td><code>templates/</code></td><td><span data-vi>Ba bản khởi đầu cho kho khách (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) và mô tả bản gửi khách dạng Office.</span><span data-en>Three starter files for a client store (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) and a description of Office files sent to clients.</span></td><td><span data-vi>Khi mở kho khách mới; khi xuất bản gửi khách.</span><span data-en>When opening a new client store; when producing a client copy.</span></td></tr>
+<tr><td><code>docs/</code></td><td><span data-vi>Cách nối AI với kho, công cụ cần có, cách trợ lý AI làm việc và duyệt, bốn thói quen tiết kiệm lượt chữ, và trang bạn đang đọc.</span><span data-en>How to connect AI to the store, the tools needed, how agents work and review, four habits for saving tokens, and this page.</span></td><td><span data-vi>Khi cài đặt, khi tổ chức việc cho trợ lý.</span><span data-en>When setting up, and when organising work for the assistant.</span></td></tr>
+<tr><td><code>training/</code></td><td><span data-vi>Tám bài đào tạo ngắn, từ 00 đến 07.</span><span data-en>Eight short training lessons, 00 to 07.</span></td><td><span data-vi>Để tra nhanh một ý.</span><span data-en>To look up one point quickly.</span></td></tr>
+<tr><td><code>archive/</code></td><td><span data-vi>Nơi để bản đã cũ. Bản lưu trữ không còn là căn cứ để quyết định.</span><span data-en>Where outdated files go. An archived file is no longer a basis for decisions.</span></td><td><span data-vi>Khi một bản bị bản khác thay thế.</span><span data-en>When one file is replaced by another.</span></td></tr>
+</tbody></table></div>
+
+<h3><span data-vi>Ba nguyên tắc</span><span data-en>Three principles</span></h3>
+<ol>
+<li><span data-vi><strong>AI soạn nháp, người quyết định.</strong> Trợ lý AI viết nhanh, nhưng nó có thể viết sai hoặc bịa. Không có gì được gửi cho khách nếu chưa có một người đọc và duyệt. Đây là luật trong <code>rules/COMMON_RULES.md</code>, không có ngoại lệ.</span><span data-en><strong>AI drafts, a person decides.</strong> An AI assistant writes fast, but it can be wrong or invent things. Nothing goes to a client until a person has read and approved it. This is a rule in <code>rules/COMMON_RULES.md</code>, with no exception.</span></li>
+<li><span data-vi><strong>Không bịa.</strong> Không bịa dữ liệu khách, giá, hay cam kết. Mọi khẳng định về sản phẩm, giá, hoặc khách phải nêu tên một nguồn mà người đọc mở được.</span><span data-en><strong>Never invent.</strong> Never fabricate client data, prices, or commitments. Every claim about a product, a price, or a client must name a source the reader can open.</span></li>
+<li><span data-vi><strong>Riêng tư và tách từng khách.</strong> Kho luôn ở chế độ riêng tư. Không đưa bí mật hay thông tin liên hệ cá nhân của khách vào kho. Mỗi kho khách chỉ chứa một khách.</span><span data-en><strong>Private, and one client per store.</strong> A store always stays private. Never put secrets or a client's personal contact details in a store. Each client store holds only one client.</span></li>
+</ol>
+
+<h3><span data-vi>Trợ lý AI giỏi việc gì, yếu việc gì?</span><span data-en>What is an AI assistant good at, and where is it weak?</span></h3>
+<div class="ba">
+<div class="good"><h4><span data-vi>Giỏi</span><span data-en>Good at</span></h4><ul>
+<li><span data-vi>Tóm tắt ghi chú dài thành vài ý chính.</span><span data-en>Summarising long notes into a few main points.</span></li>
+<li><span data-vi>Sắp xếp thông tin theo một khung có sẵn, ví dụ năm mục của bản nghiên cứu khách.</span><span data-en>Arranging information into a ready frame, for example the five parts of an account brief.</span></li>
+<li><span data-vi>Viết lại một đoạn cho ngắn hơn, lịch sự hơn, hoặc sang ngôn ngữ khác.</span><span data-en>Rewriting a passage to be shorter, more polite, or in another language.</span></li>
+<li><span data-vi>Đề xuất câu hỏi còn thiếu để bạn hỏi khách.</span><span data-en>Suggesting missing questions for you to ask the client.</span></li>
+</ul></div>
+<div class="bad"><h4><span data-vi>Yếu</span><span data-en>Weak at</span></h4><ul>
+<li><span data-vi>Biết điều nó không được cho biết: nếu bạn không đưa luật hay hồ sơ khách, nó sẽ đoán.</span><span data-en>Knowing what you did not tell it: if you do not give it the rules or the client facts, it will guess.</span></li>
+<li><span data-vi>Phân biệt điều chắc chắn với điều nó tự điền vào cho đủ. Nó có thể viết một con số nghe rất thật.</span><span data-en>Separating what is certain from what it filled in to complete the answer. It can write a number that sounds very real.</span></li>
+<li><span data-vi>Biết giá hay điều khoản nào đã được nội bộ duyệt, trừ khi bạn nói rõ.</span><span data-en>Knowing which price or term is internally approved, unless you say so.</span></li>
+<li><span data-vi>Chịu trách nhiệm. Người gửi cho khách mới là người chịu trách nhiệm.</span><span data-en>Taking responsibility. The person who sends to the client is responsible.</span></li>
+</ul></div>
 </div>
-<div class="card">
-<span class="skill">proposal-and-rfp</span>
-<p class="copy-text" id="p-pr"><span data-vi>Soạn đề xuất từ hồ sơ khách đã có, không thêm tên người.</span><span data-en>Draft a proposal from the client facts on record, and add no person&apos;s name.</span></p>
-<button type="button" class="copy-btn" data-target="p-pr"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
-</div>
-<div class="card">
-<span class="skill">pitch-deck</span>
-<p class="copy-text" id="p-pd"><span data-vi>Dựng dàn ý thuyết trình sáu dòng từ hồ sơ khách đã có.</span><span data-en>Build a six-line pitch outline from the client facts on record.</span></p>
-<button type="button" class="copy-btn" data-target="p-pd"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
-</div>
-<div class="card">
-<span class="skill">follow-up-email</span>
-<p class="copy-text" id="p-fe"><span data-vi>Viết thư theo dõi sau cuộc họp, không thêm tên người.</span><span data-en>Write a follow-up email after a meeting, and add no person&apos;s name.</span></p>
-<button type="button" class="copy-btn" data-target="p-fe"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
-</div>
-<div class="card">
-<span class="skill">save-to-github</span>
-<p class="copy-text" id="p-sg"><span data-vi>Nói bản viết nào đã được duyệt để lưu lên GitHub.</span><span data-en>Say which approved file to save.</span></p>
-<button type="button" class="copy-btn" data-target="p-sg"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
-</div>
-<p class="copy-status" id="copy-status" aria-live="polite"></p>
-</section>
-<section id="s05">
-<h2><span data-vi>05 Bản Word, PDF, PowerPoint, Excel</span><span data-en>05 Word, PDF, PowerPoint, Excel</span></h2>
-<p><span data-vi>Bản viết trên GitHub là nguồn; từ đó xuất Word, PDF, PowerPoint hoặc Excel gửi khách.</span><span data-en>A draft in the repo is the source; from it you produce Word, PDF, PowerPoint, or Excel for the client.</span></p>
-<p><span data-vi>Đầu ra thường gặp là đề xuất, trình chiếu, bảng tính, và thư theo dõi sau họp.</span><span data-en>Typical outputs are a proposal, a pitch deck, a spreadsheet, and a follow-up email after a meeting.</span></p>
-</section>
-<section id="s06">
-<h2><span data-vi>06 Riêng tư và kiểm tra trước khi gửi</span><span data-en>06 Privacy and the pre-send check</span></h2>
-<p><span data-vi>Trước khi dán vào GitHub hoặc vào Claude, loại bỏ nội dung nhạy cảm.</span><span data-en>Before you paste into GitHub or into Claude, strip sensitive content.</span></p>
-<ul class="excl">
-<li><span data-vi>bí mật đăng nhập và mã truy cập</span><span data-en>login secrets and tokens</span></li>
-<li><span data-vi>thông tin liên hệ cá nhân</span><span data-en>personal contact details</span></li>
-<li><span data-vi>giá chưa được duyệt nội bộ</span><span data-en>prices not yet approved internally</span></li>
-<li><span data-vi>hai khách trong một bản</span><span data-en>two clients in one file</span></li>
+<div class="callout"><p><span data-vi><strong>Cách nghĩ gọn:</strong> hãy coi trợ lý AI như một đồng nghiệp mới rất nhanh tay nhưng chưa biết công ty. Bạn đưa luật, đưa thông tin, giao việc rõ ràng, rồi đọc lại kết quả như đọc bài của người mới.</span><span data-en><strong>A short way to think about it:</strong> treat the AI assistant like a very fast new colleague who does not know the company yet. You give it the rules, give it the facts, assign the job clearly, then read the result as you would read a newcomer's work.</span></p></div>
+
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Tin bản nháp đầu tiên của trợ lý AI mà không đọc lại.</span><span data-en>Trusting the AI assistant's first draft without reading it again.</span></li>
+<li><span data-vi>Hỏi trợ lý mà không đưa luật và thông tin công ty, rồi ngạc nhiên khi nó đoán.</span><span data-en>Asking the assistant without giving it the rules and company facts, then being surprised when it guesses.</span></li>
+<li><span data-vi>Coi trợ lý AI là người chịu trách nhiệm thay cho người gửi.</span><span data-en>Treating the AI assistant as responsible instead of the person who sends.</span></li>
 </ul>
-<div class="checks">
-<label><input type="checkbox"><span data-vi>không còn bí mật</span><span data-en>no secrets remain</span></label>
-<label><input type="checkbox"><span data-vi>không còn liên hệ cá nhân</span><span data-en>no personal contact remains</span></label>
-<label><input type="checkbox"><span data-vi>mỗi bản chỉ một khách</span><span data-en>one client per file only</span></label>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Vì sao trợ lý AI cần đọc kho sale-memory trước khi soạn?</span><span data-en>Why should the AI assistant read the sale-memory store before drafting?</span></li>
+<li><span data-vi>Một bản nháp của AI đã rất hay. Có được gửi thẳng cho khách không? Vì sao?</span><span data-en>An AI draft looks very good. May it go straight to the client? Why or why not?</span></li>
+</ul>
+</section>
+
+<section id="s01">
+<h2><span data-vi>01 · GitHub từ số không</span><span data-en>01 · GitHub from zero</span></h2>
+<p class="lead"><span data-vi>GitHub là nơi lưu kho tài liệu. Bài này dạy các khái niệm bằng hình ảnh đời thường và cách thao tác bằng chuột trên trang web hoặc ứng dụng, không cần gõ lệnh.</span><span data-en>GitHub is where the document store lives. This lesson teaches the ideas through everyday pictures and how to work with the mouse on the website or the app, with no typed commands.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>hiểu kho, thư mục, bản Markdown, lần lưu, lịch sử, nhánh và yêu cầu duyệt;</span><span data-en>understand a repository, folder, Markdown file, save, history, branch, and review request;</span></li>
+<li><span data-vi>sửa và lưu được một bản trên trang web GitHub;</span><span data-en>be able to edit and save a file on the GitHub website;</span></li>
+<li><span data-vi>biết giữ kho riêng tư, mời đồng nghiệp, và nhờ trợ lý AI lưu giúp.</span><span data-en>know how to keep a store private, invite a colleague, and ask the AI assistant to save for you.</span></li>
+</ul></div>
+
+<h3><span data-vi>Các khái niệm qua hình ảnh đời thường</span><span data-en>The ideas through everyday pictures</span></h3>
+<div class="tbl"><table class="analogies">
+<thead><tr><th><span data-vi>Từ</span><span data-en>Term</span></th><th><span data-vi>Hình ảnh</span><span data-en>Picture</span></th><th><span data-vi>Nghĩa trong công việc</span><span data-en>Meaning in your work</span></th></tr></thead>
+<tbody>
+<tr><td>repo</td><td><span data-vi>Một tủ hồ sơ</span><span data-en>A filing cabinet</span></td><td><span data-vi>Kho chứa toàn bộ tài liệu của một dự án hoặc một khách, lưu trên GitHub.</span><span data-en>The store holding all documents of one project or one client, kept on GitHub.</span></td></tr>
+<tr><td><span data-vi>thư mục</span><span data-en>folder</span></td><td><span data-vi>Một ngăn kéo trong tủ</span><span data-en>A drawer in the cabinet</span></td><td><span data-vi>Nhóm các bản cùng loại, ví dụ ngăn <code>rules/</code> chứa luật, ngăn <code>skills/</code> chứa thủ tục.</span><span data-en>A group of related files, for example the <code>rules/</code> drawer holds rules and the <code>skills/</code> drawer holds procedures.</span></td></tr>
+<tr><td><span data-vi>bản Markdown</span><span data-en>Markdown file</span></td><td><span data-vi>Một trang tài liệu</span><span data-en>One document page</span></td><td><span data-vi>Một bản văn bản thuần, tên kết thúc bằng <code>.md</code>. Dấu như <code>#</code> hay <code>**</code> chỉ để làm tiêu đề hoặc in đậm; bạn vẫn đọc được như văn bản thường.</span><span data-en>A plain-text file whose name ends in <code>.md</code>. Marks such as <code>#</code> or <code>**</code> only make a heading or bold text; you can still read it like normal text.</span></td></tr>
+<tr><td>commit</td><td><span data-vi>Lần lưu có ghi chú ai đổi gì, lúc nào</span><span data-en>A save with a note of who changed what and when</span></td><td><span data-vi>Mỗi lần lưu trên GitHub tạo một mốc có ghi chú ngắn, tên người lưu và thời điểm.</span><span data-en>Each save on GitHub creates a point with a short note, the name of the person who saved, and the time.</span></td></tr>
+<tr><td><span data-vi>lịch sử</span><span data-en>history</span></td><td><span data-vi>Chồng bản cũ trong ngăn kéo</span><span data-en>The stack of older copies in the drawer</span></td><td><span data-vi>Danh sách các lần lưu trước. Bạn xem lại được bản ở một thời điểm cũ và biết ai đã sửa.</span><span data-en>The list of earlier saves. You can look back at the file as it was at an earlier time and see who changed it.</span></td></tr>
+<tr><td><span data-vi>nhánh</span><span data-en>branch</span></td><td><span data-vi>Bản photocopy mang ra bàn riêng để sửa</span><span data-en>A photocopy taken to a separate desk to edit</span></td><td><span data-vi>Một dòng làm việc tách khỏi bản chính, để thử thay đổi mà chưa đụng bản chính.</span><span data-en>A working line split from the main copy, to try a change without touching the main copy.</span></td></tr>
+<tr><td>pull request</td><td><span data-vi>Gửi bản sửa cho người khác xem trước khi đưa vào hồ sơ gốc</span><span data-en>Sending an edit for someone to review before it joins the master file</span></td><td><span data-vi>Yêu cầu duyệt: đồng nghiệp xem thay đổi, góp ý, rồi mới cho vào bản chính.</span><span data-en>A review request: a colleague looks at the change, comments, and only then lets it into the main copy.</span></td></tr>
+<tr><td><span data-vi>riêng tư / công khai</span><span data-en>private / public</span></td><td><span data-vi>Tủ có khóa / tủ đặt ngoài hành lang</span><span data-en>A locked cabinet / a cabinet in the corridor</span></td><td><span data-vi>Kho riêng tư chỉ người được mời mới xem được. Kho công khai thì ai cũng xem được.</span><span data-en>Only invited people can see a private store. Anyone can see a public store.</span></td></tr>
+</tbody></table></div>
+
+<div class="warn callout"><p><span data-vi><strong>Về tên nút trên màn hình:</strong> tên các nút và mục trên GitHub chưa được kiểm lại vào ngày 18/12/2026, và giao diện có thể đổi theo thời gian. Vì vậy bài này mô tả <em>việc cần làm</em> thay vì bắt bạn tìm đúng một chữ. Nếu không thấy đúng chữ như mô tả, hãy tìm nút có ý nghĩa tương tự, hoặc hỏi người hướng dẫn.</span><span data-en><strong>About on-screen button names:</strong> the names of GitHub buttons and menu items were not re-checked on 18 Dec 2026, and the layout can change over time. So this lesson describes <em>what to do</em> instead of asking you to find one exact word. If you do not see the wording described, look for a button with the same meaning, or ask your trainer.</span></p></div>
+
+<h3><span data-vi>Việc 1 · Đăng nhập và mở kho</span><span data-en>Task 1 · Sign in and open a store</span></h3>
+<ol>
+<li><span data-vi>Mở trình duyệt, vào trang <code>github.com</code>, đăng nhập bằng tài khoản công ty.</span><span data-en>Open a browser, go to <code>github.com</code>, and sign in with the company account.</span></li>
+<li><span data-vi>Mở danh sách các kho bạn có quyền xem, rồi chọn kho <code>sale-memory</code>. Nếu không thấy, hỏi người phụ trách kho để được mời vào.</span><span data-en>Open the list of stores you can see, then choose <code>sale-memory</code>. If you do not see it, ask the store owner to invite you.</span></li>
+<li><span data-vi>Trang kho hiện danh sách thư mục và bản ở giữa, và bản giới thiệu của kho ở phía dưới. Bấm vào một thư mục để mở ngăn kéo đó; bấm vào một bản để đọc.</span><span data-en>The store page shows the list of folders and files in the middle, and the store's introduction below. Click a folder to open that drawer; click a file to read it.</span></li>
+</ol>
+
+<h3><span data-vi>Việc 2 · Sửa và lưu một bản trên trang web</span><span data-en>Task 2 · Edit and save a file on the website</span></h3>
+<ol class="steps">
+<li><strong class="t"><span data-vi>Mở bản cần sửa</span><span data-en>Open the file to edit</span></strong><span data-vi>Ví dụ mở <code>CLIENT_BRIEF.md</code> trong kho của khách. Bản hiện ra dưới dạng đã trình bày đẹp; muốn xem chữ gốc thì chuyển sang chế độ xem mã nguồn.</span><span data-en>For example open <code>CLIENT_BRIEF.md</code> in the client's store. The file appears nicely formatted; to see the raw text, switch to the source view.</span></li>
+<li><strong class="t"><span data-vi>Bấm biểu tượng sửa</span><span data-en>Click the edit icon</span></strong><span data-vi>Thường là biểu tượng cây bút ở góc trên bên phải của bản. Bản mở ra ở chế độ soạn thảo.</span><span data-en>Usually a pencil icon at the top right of the file. The file opens in editing mode.</span></li>
+<li><strong class="t"><span data-vi>Sửa nội dung</span><span data-en>Change the content</span></strong><span data-vi>Gõ như trong trình soạn thảo văn bản. Chỉ sửa phần bạn được giao, ví dụ điền mục "Vướng mắc" trong hồ sơ khách.</span><span data-en>Type as in a text editor. Change only the part you were asked to, for example fill in the "Pain points" part of the client brief.</span></li>
+<li><strong class="t"><span data-vi>Lưu kèm ghi chú</span><span data-en>Save with a note</span></strong><span data-vi>Bấm nút lưu thay đổi. GitHub hỏi một ghi chú ngắn. Viết điều đã đổi, ví dụ "Cập nhật vướng mắc sau buổi họp".</span><span data-en>Click the button that saves changes. GitHub asks for a short note. Write what changed, for example "Update pain points after the meeting".</span></li>
+<li><strong class="t"><span data-vi>Chọn nơi lưu</span><span data-en>Choose where to save</span></strong><span data-vi>GitHub cho chọn lưu thẳng vào nhánh đang mở, hoặc lưu vào một nhánh mới rồi tạo yêu cầu duyệt. Với thay đổi quan trọng, chọn nhánh mới để đồng nghiệp xem trước.</span><span data-en>GitHub lets you save straight to the open branch, or save to a new branch and open a review request. For an important change, choose a new branch so a colleague can look first.</span></li>
+</ol>
+
+<h3><span data-vi>Việc 3 · Gửi yêu cầu duyệt (pull request)</span><span data-en>Task 3 · Open a review request (pull request)</span></h3>
+<ol>
+<li><span data-vi>Nếu bạn đã lưu vào một nhánh mới, GitHub thường hiện lời mời tạo yêu cầu duyệt cho nhánh đó. Bấm vào đó.</span><span data-en>If you saved to a new branch, GitHub usually shows an invitation to open a review request for that branch. Click it.</span></li>
+<li><span data-vi>Viết tiêu đề ngắn và mô tả: đã đổi gì, vì sao, và ai cần xem.</span><span data-en>Write a short title and a description: what changed, why, and who should look.</span></li>
+<li><span data-vi>Nếu có thể, chọn đồng nghiệp làm người duyệt.</span><span data-en>If possible, choose a colleague as the reviewer.</span></li>
+<li><span data-vi>Người duyệt đọc phần thay đổi, góp ý. Bạn sửa theo góp ý trên cùng nhánh đó.</span><span data-en>The reviewer reads the change and comments. You fix according to the comments on the same branch.</span></li>
+<li><span data-vi>Khi người duyệt đồng ý, thay đổi được đưa vào bản chính (việc này gọi là gộp). Nếu được phép, người duyệt hoặc bạn bấm nút gộp.</span><span data-en>When the reviewer agrees, the change goes into the main copy (this is called merging). If allowed, the reviewer or you click the merge button.</span></li>
+</ol>
+
+<h3><span data-vi>Việc 4 · Xem lịch sử và bản cũ</span><span data-en>Task 4 · See the history and older versions</span></h3>
+<ol>
+<li><span data-vi>Mở bản cần xem, tìm mục lịch sử của bản đó (thường ghi số lần lưu hoặc chữ "History").</span><span data-en>Open the file, and find its history entry (usually showing the number of saves or the word "History").</span></li>
+<li><span data-vi>Danh sách hiện từng lần lưu: ghi chú, người lưu, thời điểm. Bấm vào một lần lưu để xem bản lúc đó khác bản hiện tại chỗ nào.</span><span data-en>The list shows each save: note, person, time. Click one save to see how the file then differed from now.</span></li>
+<li><span data-vi>Nếu cần quay lại bản cũ, báo người phụ trách kho trước; đừng tự xóa lịch sử.</span><span data-en>If you need to go back to an older version, tell the store owner first; do not delete history yourself.</span></li>
+</ol>
+
+<h3><span data-vi>Việc 5 · Dùng ứng dụng GitHub Desktop</span><span data-en>Task 5 · Use the GitHub Desktop app</span></h3>
+<p><span data-vi>GitHub Desktop là ứng dụng trên máy tính, tiện khi bạn sửa nhiều bản bằng trình soạn thảo quen thuộc. Các bước chung:</span><span data-en>GitHub Desktop is a computer app, handy when you edit several files in an editor you already know. The general steps:</span></p>
+<ol>
+<li><span data-vi>Cài và mở GitHub Desktop, đăng nhập tài khoản công ty.</span><span data-en>Install and open GitHub Desktop, and sign in with the company account.</span></li>
+<li><span data-vi>Tải kho về máy (gọi là nhân bản): chọn kho từ danh sách kho của bạn, chọn thư mục trên máy để lưu.</span><span data-en>Download the store to your computer (called cloning): pick the store from your list, and choose a folder on your computer to keep it.</span></li>
+<li><span data-vi>Mở thư mục đó, sửa bản bằng trình soạn thảo văn bản, rồi lưu bản trên máy.</span><span data-en>Open that folder, edit the file in a text editor, and save the file on your computer.</span></li>
+<li><span data-vi>Quay lại GitHub Desktop. Ứng dụng hiện những dòng đã đổi. Viết ghi chú ngắn ở ô tóm tắt, rồi bấm nút ghi lại thay đổi (commit).</span><span data-en>Return to GitHub Desktop. The app shows the lines that changed. Write a short note in the summary box, then click the button that records the change (commit).</span></li>
+<li><span data-vi>Bấm nút đẩy lên (thường ghi "Push") để gửi lần lưu đó lên GitHub. Trước khi đẩy, thay đổi chỉ nằm trên máy bạn.</span><span data-en>Click the upload button (usually labelled "Push") to send that save to GitHub. Until you push, the change lives only on your computer.</span></li>
+<li><span data-vi>Trước khi bắt đầu buổi làm việc, bấm nút lấy về (thường ghi "Fetch" hoặc "Pull") để có bản mới nhất mà đồng nghiệp đã lưu.</span><span data-en>Before you start a work session, click the download button (usually labelled "Fetch" or "Pull") to get the latest version your colleagues saved.</span></li>
+</ol>
+
+<h3><span data-vi>Việc 6 · Giữ kho riêng tư và mời đồng nghiệp</span><span data-en>Task 6 · Keep a store private and invite a colleague</span></h3>
+<ul>
+<li><span data-vi><strong>Khi tạo kho mới</strong>, chọn chế độ riêng tư (Private), không chọn công khai (Public). Kho khách luôn phải riêng tư.</span><span data-en><strong>When you create a new store</strong>, choose private, not public. A client store must always be private.</span></li>
+<li><span data-vi><strong>Kiểm tra một kho đang riêng tư hay không:</strong> mở trang kho; cạnh tên kho thường có nhãn cho biết chế độ. Nếu thấy kho khách đang công khai, báo ngay người phụ trách.</span><span data-en><strong>To check whether a store is private:</strong> open the store page; next to the store name there is usually a label showing the mode. If a client store is public, tell the owner at once.</span></li>
+<li><span data-vi><strong>Mời đồng nghiệp:</strong> mở phần cài đặt của kho, tìm mục quản lý quyền truy cập hoặc cộng tác viên, chọn mời người, nhập tên tài khoản GitHub của đồng nghiệp, rồi gửi lời mời. Đồng nghiệp phải chấp nhận lời mời thì mới vào được.</span><span data-en><strong>To invite a colleague:</strong> open the store settings, find the section for access or collaborators, choose to invite someone, enter the colleague's GitHub account name, and send the invitation. The colleague must accept before they can enter.</span></li>
+<li><span data-vi>Chỉ mời người cần làm việc với khách đó. Không gửi đường dẫn kho cho người ngoài công ty.</span><span data-en>Invite only people who need to work on that client. Do not send the store link to anyone outside the company.</span></li>
+</ul>
+
+<h3><span data-vi>Việc 7 · Nhờ trợ lý AI lưu giúp</span><span data-en>Task 7 · Ask the AI assistant to save for you</span></h3>
+<p><span data-vi>Nếu trợ lý AI của bạn được nối với kho (bài 03), bạn có thể nhờ nó lưu. Bạn vẫn là người quyết định lưu gì. Chỉ lưu bản đã được duyệt.</span><span data-en>If your AI assistant is connected to the store (lesson 03), you can ask it to save. You still decide what gets saved. Save only an approved file.</span></p>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ lưu</span><span data-en>Sample prompt · ask to save</span></span>
+<p class="copy-text" id="p-save"><span data-vi>Bản thư theo dõi trong cuộc trò chuyện này đã được người duyệt chấp nhận. Hãy lưu nó vào kho riêng của khách này, đúng vị trí theo cấu trúc kho, với ghi chú: "Thư theo dõi sau buổi họp, đã duyệt". Không lưu gì khác. Sau khi lưu, cho tôi biết tên bản và ghi chú đã dùng.</span><span data-en>The follow-up letter in this chat has been accepted by the reviewer. Save it to this client's private store, in the place that matches the store layout, with the note: "Follow-up after meeting, approved". Save nothing else. After saving, tell me the file name and the note you used.</span></p>
+<button type="button" class="copy-btn" data-target="p-save"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
 </div>
-<p><span data-vi>Một người đọc trước khi khách nhận.</span><span data-en>A person reads it before the client receives it.</span></p>
+
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Lưu mà không ghi chú, sau này không biết lần lưu đó đổi gì. Luôn viết một câu ghi chú.</span><span data-en>Saving without a note, so later nobody knows what that save changed. Always write a one-line note.</span></li>
+<li><span data-vi>Sửa thẳng bản chính trong khi thay đổi cần người khác xem. Hãy lưu vào nhánh mới và gửi yêu cầu duyệt.</span><span data-en>Editing the main copy directly when the change needs someone else to look. Save to a new branch and open a review request.</span></li>
+<li><span data-vi>Tạo kho khách ở chế độ công khai. Luôn chọn riêng tư.</span><span data-en>Creating a client store as public. Always choose private.</span></li>
+<li><span data-vi>Trong GitHub Desktop, đã ghi lại thay đổi nhưng quên đẩy lên, nên đồng nghiệp không thấy.</span><span data-en>In GitHub Desktop, recording the change but forgetting to push, so colleagues do not see it.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Nếu kho là tủ hồ sơ, thì thư mục, bản Markdown và lần lưu là gì?</span><span data-en>If a store is a filing cabinet, what are a folder, a Markdown file, and a save?</span></li>
+<li><span data-vi>Vì sao thay đổi quan trọng nên đi qua yêu cầu duyệt?</span><span data-en>Why should an important change go through a review request?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>training/01-github-from-zero.md</code>, <code>skills/save-to-github/SKILL.md</code>, <code>rules/NEW_CLIENT.md</code>.</span><span data-en>Sources in the store: <code>training/01-github-from-zero.md</code>, <code>skills/save-to-github/SKILL.md</code>, <code>rules/NEW_CLIENT.md</code>.</span></p>
 </section>
+
+<section id="s02">
+<h2><span data-vi>02 · Nền chung và kho từng khách</span><span data-en>02 · The Base and each client's store</span></h2>
+<p class="lead"><span data-vi>Vì sao tách nền chung với kho riêng của từng khách, trong mỗi nơi có gì, và cách mở một kho khách mới.</span><span data-en>Why the Base is kept apart from each client's own store, what lives in each, and how to open a new client store.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>phân biệt được nền chung và kho khách;</span><span data-en>tell the Base apart from a client store;</span></li>
+<li><span data-vi>biết ba bản khởi đầu của kho khách và cách điền hồ sơ khách;</span><span data-en>know the three starter files of a client store and how to fill in the client brief;</span></li>
+<li><span data-vi>mở được một kho khách mới theo năm bước.</span><span data-en>open a new client store in five steps.</span></li>
+</ul></div>
+
+<h3><span data-vi>Hai loại kho</span><span data-en>Two kinds of store</span></h3>
+<div class="tbl"><table>
+<thead><tr><th></th><th><span data-vi>Nền chung (Base): <code>sale-memory</code></span><span data-en>Base: <code>sale-memory</code></span></th><th><span data-vi>Kho riêng của một khách</span><span data-en>One client's own store</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi>Giống như</span><span data-en>Like</span></td><td><span data-vi>Sổ tay quy định chung của cả phòng kinh doanh.</span><span data-en>The shared rulebook of the whole sales team.</span></td><td><span data-vi>Một cặp hồ sơ riêng cho từng khách.</span><span data-en>A separate folder for each client.</span></td></tr>
+<tr><td><span data-vi>Chứa gì</span><span data-en>Holds</span></td><td><span data-vi>Luật chung, hồ sơ và giá mẫu của công ty, năm thủ tục, khung bản nháp, bài đào tạo.</span><span data-en>Shared rules, sample company profile and prices, five procedures, draft frames, training lessons.</span></td><td><span data-vi>Ba bản khởi đầu, hồ sơ khách, ghi chú buổi họp, bản nháp cho khách đó.</span><span data-en>Three starter files, the client brief, meeting notes, and drafts for that client.</span></td></tr>
+<tr><td><span data-vi>Không chứa</span><span data-en>Does not hold</span></td><td><span data-vi>Thông tin riêng của từng khách.</span><span data-en>Facts specific to one client.</span></td><td><span data-vi>Bản chép của luật nền chung; thông tin của khách khác.</span><span data-en>A copy of the Base rules; facts about another client.</span></td></tr>
+<tr><td><span data-vi>Chế độ</span><span data-en>Mode</span></td><td><span data-vi>Riêng tư.</span><span data-en>Private.</span></td><td><span data-vi>Riêng tư.</span><span data-en>Private.</span></td></tr>
+</tbody></table></div>
+<p><span data-vi><strong>Kế thừa</strong> nghĩa là: kho khách làm theo luật của nền chung, nhưng không chép luật vào. Trong kho khách chỉ có một dòng nói rằng kho kế thừa nền <code>sale-memory</code>, và một liên kết trỏ tới <code>rules/COMMON_RULES.md</code> trên nền chung. Lợi ích: khi luật chung được sửa, mọi kho khách tự động theo luật mới, không phải sửa từng kho.</span><span data-en><strong>Inheriting</strong> means: the client store follows the Base rules but does not copy them in. The client store holds only one line saying it inherits the <code>sale-memory</code> Base, and one link to <code>rules/COMMON_RULES.md</code> on the Base. The benefit: when a shared rule changes, every client store follows the new rule automatically, with no need to edit each store.</span></p>
+<div class="callout"><p><span data-vi>Kho khách được phép <strong>siết chặt hơn</strong> luật nền chung, ví dụ yêu cầu hai người duyệt thay vì một. Kho khách <strong>không bao giờ</strong> được nới lỏng một luật của nền chung.</span><span data-en>A client store may <strong>tighten</strong> a Base rule, for example require two approvers instead of one. A client store may <strong>never</strong> relax a Base rule.</span></p></div>
+
+<h3><span data-vi>Ba bản khởi đầu của kho khách</span><span data-en>The three starter files of a client store</span></h3>
+<ul>
+<li><span data-vi><code>README.md</code>: giới thiệu ngắn. Nói rằng đây là kho riêng cho một khách B2B, kế thừa nền chung và không nới luật; nhắc một người đọc trước khi khách nhận; chỉ tới hồ sơ khách.</span><span data-en><code>README.md</code>: a short introduction. It says this is a private store for one B2B client, inheriting the Base and not relaxing its rules; reminds that a person reads before the client receives anything; and points to the client brief.</span></li>
+<li><span data-vi><code>AGENTS.md</code>: lời dặn cho trợ lý AI trong kho khách. Đọc luật và phần công ty của nền chung trước, sau đó đọc hồ sơ khách và ghi chú đã có trong kho khách. Không dán toàn bộ luật nền chung vào kho khách.</span><span data-en><code>AGENTS.md</code>: instructions for the AI assistant in the client store. Read the Base rules and company material first, then the client brief and notes already in the client store. Do not paste the whole Base rules into the client store.</span></li>
+<li><span data-vi><code>CLIENT_BRIEF.md</code>: hồ sơ khách còn trống để điền.</span><span data-en><code>CLIENT_BRIEF.md</code>: a blank client brief to fill in.</span></li>
+</ul>
+
+<h3><span data-vi>Điền hồ sơ khách <code>CLIENT_BRIEF.md</code></span><span data-en>Filling in the client brief <code>CLIENT_BRIEF.md</code></span></h3>
+<p><span data-vi>Hồ sơ khách có bảy mục. Với mỗi mục, ghi điều đã biết và ghi rõ điều chưa biết là "chưa rõ", đừng để trống mà cũng đừng đoán.</span><span data-en>The client brief has seven parts. For each part, write what is known and mark what is unknown as "not yet known"; do not leave it blank and do not guess.</span></p>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Mục</span><span data-en>Part</span></th><th><span data-vi>Ghi gì</span><span data-en>What to write</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi>Tổng quan công ty</span><span data-en>Company overview</span></td><td><span data-vi>Tên tổ chức, ngành, quy mô nếu biết, khu vực hoạt động.</span><span data-en>Organisation name, sector, size if known, area of operation.</span></td></tr>
+<tr><td><span data-vi>Giai đoạn thương thảo</span><span data-en>Deal stage</span></td><td><span data-vi>Ví dụ: mới tìm hiểu, đã họp khám phá, đang chờ đề xuất.</span><span data-en>For example: early interest, discovery meeting held, waiting for a proposal.</span></td></tr>
+<tr><td><span data-vi>Người liên quan theo vai trò</span><span data-en>Stakeholders by role</span></td><td><span data-vi>Ghi <strong>vai trò</strong>, ví dụ người mua, tài chính, vận hành. Không ghi tên riêng, số điện thoại hay địa chỉ thư của cá nhân.</span><span data-en>Write the <strong>role</strong>, for example buyer, finance, operations. Do not write a person's name, phone number, or email address.</span></td></tr>
+<tr><td><span data-vi>Vướng mắc</span><span data-en>Pain points</span></td><td><span data-vi>Khó khăn khách đã nói hoặc đã thể hiện công khai.</span><span data-en>Difficulties the client stated or showed publicly.</span></td></tr>
+<tr><td><span data-vi>Mốc thời gian</span><span data-en>Timeline</span></td><td><span data-vi>Ngày họp, hạn khách cần quyết định, nếu có.</span><span data-en>Meeting dates and any decision deadline the client has.</span></td></tr>
+<tr><td><span data-vi>Ghi chú buổi họp</span><span data-en>Meeting notes</span></td><td><span data-vi>Tóm tắt từng buổi, ghi ngày.</span><span data-en>A summary of each meeting, with its date.</span></td></tr>
+<tr><td><span data-vi>Câu hỏi còn mở</span><span data-en>Open questions</span></td><td><span data-vi>Điều cần hỏi thêm hoặc cần làm rõ.</span><span data-en>Things still to ask or clarify.</span></td></tr>
+</tbody></table></div>
+
+<h3><span data-vi>Mở một kho khách mới: năm bước</span><span data-en>Opening a new client store: five steps</span></h3>
+<ol class="steps">
+<li><span data-vi>Đăng nhập GitHub bằng tài khoản công ty, trên trang web hoặc trong GitHub Desktop.</span><span data-en>Sign in to GitHub with the company account, on the website or in GitHub Desktop.</span></li>
+<li><span data-vi>Tạo kho mới, đặt tên theo khách hàng, và giữ kho ở chế độ <strong>riêng tư</strong>.</span><span data-en>Create a new store, name it after the client, and keep it <strong>private</strong>.</span></li>
+<li><span data-vi>Trong <code>README.md</code> hoặc <code>AGENTS.md</code> của kho khách, ghi một dòng nói rằng kho kế thừa nền <code>sale-memory</code>.</span><span data-en>In the client store's <code>README.md</code> or <code>AGENTS.md</code>, write one line saying the store inherits the <code>sale-memory</code> Base.</span></li>
+<li><span data-vi>Thêm một liên kết trỏ tới <code>rules/COMMON_RULES.md</code> trên bản GitHub của nền chung. Không chép bản luật vào.</span><span data-en>Add one link to <code>rules/COMMON_RULES.md</code> on the Base's GitHub copy. Do not copy the rules file in.</span></li>
+<li><span data-vi>Chỉ thêm nội dung về khách sau khi có người duyệt mọi thứ sẽ gửi ra ngoài.</span><span data-en>Add client content only after a person approves anything that will be sent outside.</span></li>
+</ol>
+<p><span data-vi>Sau đó thêm ba bản khởi đầu từ <code>templates/client-repo/</code> của nền chung vào kho khách, rồi điền hồ sơ khách.</span><span data-en>Then add the three starter files from <code>templates/client-repo/</code> on the Base into the client store, and fill in the client brief.</span></p>
+
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Chép luật nền chung vào kho khách "cho tiện". Khi luật chung đổi, bản chép thành luật cũ.</span><span data-en>Copying the Base rules into the client store "for convenience". When the shared rule changes, the copy becomes an outdated rule.</span></li>
+<li><span data-vi>Ghi thông tin của hai khách vào một kho hoặc một bản.</span><span data-en>Putting two clients' facts in one store or one file.</span></li>
+<li><span data-vi>Ghi tên và số điện thoại của người liên hệ vào mục "Người liên quan". Chỉ ghi vai trò.</span><span data-en>Writing a contact's name and phone number under "Stakeholders". Write roles only.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Vì sao kho khách chỉ liên kết tới luật nền chung mà không chép luật?</span><span data-en>Why does a client store only link to the Base rules instead of copying them?</span></li>
+<li><span data-vi>Kho khách có được yêu cầu chặt hơn nền chung không? Có được bỏ bớt một luật không?</span><span data-en>May a client store be stricter than the Base? May it drop a rule?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>training/02-base-and-client-repos.md</code>, <code>rules/NEW_CLIENT.md</code>, <code>templates/client-repo/</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>training/02-base-and-client-repos.md</code>, <code>rules/NEW_CLIENT.md</code>, <code>templates/client-repo/</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
+</section>
+
+<section id="s03">
+<h2><span data-vi>03 · Nối Claude và trợ lý AI khác</span><span data-en>03 · Connecting Claude and other AI assistants</span></h2>
+<p class="lead"><span data-vi>Làm sao để trợ lý AI đọc được luật nền chung và hồ sơ khách, và ba nguồn thông tin mọi trợ lý cần.</span><span data-en>How to let the AI assistant read the Base rules and the client brief, and the three sources every assistant needs.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>biết ba cách đưa nội dung kho vào Claude;</span><span data-en>know three ways to bring store content into Claude;</span></li>
+<li><span data-vi>biết ba nguồn mọi trợ lý AI cần: luật nền chung, sự kiện kho khách, thủ tục theo việc;</span><span data-en>know the three sources every AI assistant needs: Base rules, client store facts, and the procedure for the job;</span></li>
+<li><span data-vi>bắt đầu một cuộc trò chuyện đúng cách.</span><span data-en>start a chat the right way.</span></li>
+</ul></div>
+
+<h3><span data-vi>Vì sao phải "nối"?</span><span data-en>Why "connect" at all?</span></h3>
+<p><span data-vi>Trợ lý AI không tự biết kho của bạn. Nếu bạn chỉ hỏi "viết đề xuất cho khách", nó sẽ viết theo những gì nó đoán về một công ty chung chung. Khi trợ lý đọc được luật và hồ sơ khách, nó viết theo đúng giới hạn và đúng sự kiện đã ghi.</span><span data-en>The AI assistant does not know your store by itself. If you only ask "write a proposal for the client", it will write from what it guesses about a generic company. When the assistant can read the rules and the client brief, it writes within the right limits and from the facts on record.</span></p>
+
+<h3><span data-vi>Ba cách đưa nội dung kho vào Claude</span><span data-en>Three ways to bring store content into Claude</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Cách</span><span data-en>Way</span></th><th><span data-vi>Làm gì</span><span data-en>What you do</span></th><th><span data-vi>Hợp khi</span><span data-en>Fits when</span></th></tr></thead>
+<tbody>
+<tr><td>Claude Projects</td><td><span data-vi>Mở không gian làm việc trên <code>claude.ai</code>, thêm tài liệu từ nền chung và từ kho khách (một bản sao hoặc nội dung bạn đã xuất), rồi trò chuyện trong cùng một chủ đề cho khách đó hoặc cho việc nội bộ.</span><span data-en>Open a workspace on <code>claude.ai</code>, add material from the Base and from the client store (a copy or content you exported), then chat in one thread for that client or for internal work.</span></td><td><span data-vi>Bạn làm nhiều buổi với cùng một khách và muốn dùng lại cùng tài liệu.</span><span data-en>You work several sessions with the same client and want to reuse the same material.</span></td></tr>
+<tr><td>Claude Desktop</td><td><span data-vi>Trong ứng dụng Claude trên máy tính, đính kèm bản hoặc thư mục từ nền chung và từ kho khách vào cuộc trò chuyện.</span><span data-en>In the Claude app on your computer, attach files or folders from the Base and from the client store to the chat.</span></td><td><span data-vi>Bạn làm việc hằng ngày trên một máy.</span><span data-en>You work day to day on one computer.</span></td></tr>
+<tr><td><span data-vi>Claude và kho GitHub riêng tư</span><span data-en>Claude and a private GitHub store</span></td><td><span data-vi>Khi kho khách nằm trên GitHub ở chế độ riêng tư, cấp quyền đọc cho Claude theo hướng dẫn tích hợp GitHub của Anthropic, để Claude đọc được các bản trong kho đó cùng với nội dung nền chung.</span><span data-en>When the client store is on private GitHub, grant Claude read access following Anthropic's GitHub integration guide, so Claude can read files in that store together with the Base content.</span></td><td><span data-vi>Kho khách được cập nhật thường xuyên và bạn muốn trợ lý đọc bản mới nhất.</span><span data-en>The client store changes often and you want the assistant to read the latest version.</span></td></tr>
+</tbody></table></div>
+<div class="warn callout"><p><span data-vi>Tên các mục trên màn hình của Claude chưa được kiểm lại vào ngày 18/12/2026. Nếu giao diện khác mô tả, hỏi người hướng dẫn cách đính kèm tài liệu trong phiên bản bạn đang dùng. Không bao giờ lưu mật khẩu hay mã truy cập vào kho.</span><span data-en>The names of items on Claude's screens were not re-checked on 18 Dec 2026. If the layout differs from this description, ask your trainer how to attach material in the version you use. Never store a password or access key in a store.</span></p></div>
+
+<h3><span data-vi>Ba nguồn cho mọi trợ lý AI</span><span data-en>Three sources for every AI assistant</span></h3>
+<p><span data-vi>Dù dùng Claude hay trợ lý khác, hãy bảo đảm trợ lý có đủ ba nguồn sau:</span><span data-en>Whether you use Claude or another assistant, make sure the assistant has these three sources:</span></p>
+<ol class="steps">
+<li><strong class="t"><span data-vi>Luật nền chung</span><span data-en>Base rules</span></strong><span data-vi><code>rules/COMMON_RULES.md</code>, cùng phần công ty mẫu: <code>company/PROFILE.md</code> và <code>company/PRODUCTS_AND_PRICING.md</code>.</span><span data-en><code>rules/COMMON_RULES.md</code>, together with the sample company material: <code>company/PROFILE.md</code> and <code>company/PRODUCTS_AND_PRICING.md</code>.</span></li>
+<li><strong class="t"><span data-vi>Sự kiện trong kho khách</span><span data-en>Client store facts</span></strong><span data-vi><code>CLIENT_BRIEF.md</code> trong kho khách, và các ghi chú đã có sẵn trong kho khách đó.</span><span data-en><code>CLIENT_BRIEF.md</code> in the client store, and the notes already kept in that client store.</span></li>
+<li><strong class="t"><span data-vi>Thủ tục theo việc</span><span data-en>Procedure for the job</span></strong><span data-vi>Thủ tục trong <code>skills/</code> khớp với việc bạn đang làm, ví dụ <code>skills/follow-up-email/SKILL.md</code> khi viết thư theo dõi. Đính kèm bản thủ tục đó, hoặc mô tả nó bằng lời.</span><span data-en>The procedure under <code>skills/</code> that matches your job, for example <code>skills/follow-up-email/SKILL.md</code> when writing a follow-up. Attach that procedure file, or describe it in words.</span></li>
+</ol>
+
+<h3><span data-vi>Bắt đầu một cuộc trò chuyện</span><span data-en>Starting a chat</span></h3>
+<p><span data-vi>Ở đầu cuộc trò chuyện, hãy để trợ lý đọc <code>AGENTS.md</code> và hồ sơ khách trước khi giao việc. Như vậy luật và sự kiện nằm ở đầu, và phần thay đổi theo từng việc nằm ở cuối (xem bài 10).</span><span data-en>At the start of a chat, have the assistant read <code>AGENTS.md</code> and the client brief before you assign work. That puts the rules and facts at the start, and the part that changes per job at the end (see lesson 10).</span></p>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · mở đầu cuộc trò chuyện</span><span data-en>Sample prompt · start a chat</span></span>
+<p class="copy-text" id="p-start"><span data-vi>Hãy đọc AGENTS.md và rules/COMMON_RULES.md của nền sale-memory, phần công ty trong company/, rồi đọc CLIENT_BRIEF.md và ghi chú trong kho của khách này. Sau đó trả lời ngắn: (1) ba luật quan trọng nhất cho việc gửi tài liệu cho khách, (2) những gì đã biết về khách, (3) những gì còn chưa rõ. Chưa soạn gì cả. Không thêm tên người hay thông tin liên hệ.</span><span data-en>Read AGENTS.md and rules/COMMON_RULES.md of the sale-memory Base, the company material in company/, then CLIENT_BRIEF.md and the notes in this client's store. Then answer briefly: (1) the three most important rules for sending material to a client, (2) what is known about the client, (3) what is still unclear. Do not draft anything yet. Add no person's name or contact details.</span></p>
+<button type="button" class="copy-btn" data-target="p-start"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · thử lần đầu</span><span data-en>Sample prompt · first try</span></span>
+<p class="copy-text" id="p-try"><span data-vi>Đọc luật nền chung và hồ sơ khách mẫu, soạn ba gạch đầu dòng cho thư chào B2B, không dùng tên khách thật.</span><span data-en>Read the Base rules and the sample client brief, draft three bullet lines for a B2B hello letter, without a real client name.</span></p>
+<button type="button" class="copy-btn" data-target="p-try"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Giao việc ngay mà chưa cho trợ lý đọc luật và hồ sơ khách.</span><span data-en>Assigning work before the assistant has read the rules and the client brief.</span></li>
+<li><span data-vi>Dùng hồ sơ khách của lần trước đã cũ, trong khi kho khách đã có ghi chú mới.</span><span data-en>Using an old copy of the client brief when the client store already has newer notes.</span></li>
+<li><span data-vi>Dán mật khẩu hoặc mã truy cập vào cuộc trò chuyện để "cho trợ lý vào kho".</span><span data-en>Pasting a password or access key into the chat to "let the assistant into the store".</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Kể ba nguồn mà mọi trợ lý AI cần trước khi soạn cho một khách.</span><span data-en>Name the three sources every AI assistant needs before drafting for a client.</span></li>
+<li><span data-vi>Đầu cuộc trò chuyện, trợ lý nên đọc bản nào trước?</span><span data-en>At the start of a chat, which files should the assistant read first?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>docs/connect-to-ai.md</code>, <code>training/03-connect-claude-and-ai.md</code>, <code>templates/client-repo/AGENTS.md</code>.</span><span data-en>Sources in the store: <code>docs/connect-to-ai.md</code>, <code>training/03-connect-claude-and-ai.md</code>, <code>templates/client-repo/AGENTS.md</code>.</span></p>
+</section>
+
+<section id="s04">
+<h2><span data-vi>04 · Giao việc cho trợ lý AI</span><span data-en>04 · Briefing an AI assistant</span></h2>
+<p class="lead"><span data-vi>Một yêu cầu tốt gồm mục tiêu, bối cảnh và kết quả mong muốn. Sau đó công việc đi theo một vòng lặp: đọc, lập dàn ý, viết, kiểm tra, lưu.</span><span data-en>A good request has a goal, context, and the expected output. The work then follows a loop: read, outline, write, check, save.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>viết được một yêu cầu có đủ mục tiêu, bối cảnh, kết quả;</span><span data-en>write a request with a goal, context, and output;</span></li>
+<li><span data-vi>đi theo vòng lặp năm bước thay vì nhận bản nháp đầu tiên;</span><span data-en>follow the five-step loop instead of accepting the first draft;</span></li>
+<li><span data-vi>nhận ra yêu cầu mơ hồ và sửa lại.</span><span data-en>spot a vague request and fix it.</span></li>
+</ul></div>
+
+<h3><span data-vi>Ba phần của một yêu cầu tốt</span><span data-en>The three parts of a good request</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Phần</span><span data-en>Part</span></th><th><span data-vi>Trả lời câu hỏi</span><span data-en>Answers the question</span></th><th><span data-vi>Ví dụ</span><span data-en>Example</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi><strong>Mục tiêu</strong></span><span data-en><strong>Goal</strong></span></td><td><span data-vi>Bạn cần việc gì?</span><span data-en>What do you need done?</span></td><td><span data-vi>Soạn thư theo dõi sau buổi họp hôm nay.</span><span data-en>Draft a follow-up letter after today's meeting.</span></td></tr>
+<tr><td><span data-vi><strong>Bối cảnh</strong></span><span data-en><strong>Context</strong></span></td><td><span data-vi>Trợ lý cần đọc gì, và giới hạn nào áp dụng?</span><span data-en>What should the assistant read, and which limits apply?</span></td><td><span data-vi>Đọc luật nền chung, hồ sơ khách, ghi chú buổi họp; theo thủ tục thư theo dõi; chỉ ghi vai trò, không ghi tên người.</span><span data-en>Read the Base rules, the client brief, and the meeting notes; follow the follow-up procedure; write roles only, no person's name.</span></td></tr>
+<tr><td><span data-vi><strong>Kết quả</strong></span><span data-en><strong>Output</strong></span></td><td><span data-vi>Bản trả về trông thế nào?</span><span data-en>What should the answer look like?</span></td><td><span data-vi>Bản Markdown gồm bốn mục: Chủ đề, Tóm tắt, Việc đã thống nhất, Câu hỏi còn mở.</span><span data-en>A Markdown draft with four parts: Subject, Recap, Agreed next steps, Open questions.</span></td></tr>
+</tbody></table></div>
+
+<div class="ba">
+<div class="bad"><h4><span data-vi>Yêu cầu mơ hồ</span><span data-en>Vague request</span></h4><p><span data-vi>"Viết thư cho khách đi."</span><span data-en>"Write a letter to the client."</span></p><p><span data-vi>Trợ lý không biết thư gì, cho ai đọc, dựa trên thông tin nào, dài bao nhiêu. Nó sẽ tự đoán và dễ thêm điều chưa có.</span><span data-en>The assistant does not know what kind of letter, who reads it, which facts to use, or how long. It will guess and easily add things that are not on record.</span></p></div>
+<div class="good"><h4><span data-vi>Yêu cầu rõ</span><span data-en>Clear request</span></h4><p><span data-vi>"Soạn thư theo dõi sau buổi họp hôm nay với khách này. Đọc luật nền chung, hồ sơ khách và ghi chú buổi họp. Theo thủ tục skills/follow-up-email. Trả về Markdown gồm Chủ đề, Tóm tắt, Việc đã thống nhất, Câu hỏi còn mở. Không thêm giá, cam kết, hay tên người. Đánh dấu [cần xác nhận] ở chỗ thiếu thông tin."</span><span data-en>"Draft a follow-up letter after today's meeting with this client. Read the Base rules, the client brief, and the meeting notes. Follow skills/follow-up-email. Return Markdown with Subject, Recap, Agreed next steps, Open questions. Add no price, commitment, or person's name. Mark [to confirm] wherever information is missing."</span></p></div>
+</div>
+
+<h3><span data-vi>Vòng lặp năm bước</span><span data-en>The five-step loop</span></h3>
+<ul class="flow"><li><span data-vi>Đọc</span><span data-en>Read</span></li><li class="arrow">→</li><li><span data-vi>Lập dàn ý</span><span data-en>Outline</span></li><li class="arrow">→</li><li><span data-vi>Viết</span><span data-en>Write</span></li><li class="arrow">→</li><li><span data-vi>Kiểm tra</span><span data-en>Check</span></li><li class="arrow">→</li><li><span data-vi>Lưu</span><span data-en>Save</span></li></ul>
+<ol class="steps">
+<li><strong class="t"><span data-vi>Đọc</span><span data-en>Read</span></strong><span data-vi>Trợ lý đọc luật, phần công ty, hồ sơ khách và thủ tục của việc. Bạn có thể hỏi lại nó đã hiểu gì, như câu mẫu mở đầu ở bài 03.</span><span data-en>The assistant reads the rules, company material, client brief, and the procedure for the job. You can ask it what it understood, as in the opening prompt in lesson 03.</span></li>
+<li><strong class="t"><span data-vi>Lập dàn ý</span><span data-en>Outline</span></strong><span data-vi>Nhờ trợ lý đưa dàn ý trước: các mục sẽ có, và thông tin nào còn thiếu. Sửa dàn ý lúc này dễ hơn sửa cả bản viết xong.</span><span data-en>Ask the assistant for an outline first: which parts it will include, and which information is missing. Fixing an outline now is easier than fixing a finished draft.</span></li>
+<li><strong class="t"><span data-vi>Viết</span><span data-en>Write</span></strong><span data-vi>Khi dàn ý đúng, nhờ viết bản đầy đủ bằng Markdown theo dàn ý đó.</span><span data-en>When the outline is right, ask for the full draft in Markdown following that outline.</span></li>
+<li><strong class="t"><span data-vi>Kiểm tra</span><span data-en>Check</span></strong><span data-vi>Bạn đọc bản nháp theo bài 05: tìm số bịa, nguồn thiếu, thông tin nhạy cảm. Sau đó bản nháp qua lượt duyệt độc lập (bài 09), rồi mới tới người dùng cuối.</span><span data-en>You read the draft as in lesson 05: look for invented numbers, missing sources, sensitive information. The draft then goes through an independent review (lesson 09) before it reaches the end user.</span></li>
+<li><strong class="t"><span data-vi>Lưu</span><span data-en>Save</span></strong><span data-vi>Chỉ khi bản đã được duyệt, lưu vào kho khách kèm ghi chú (bài 01, việc 7).</span><span data-en>Only when the draft is approved, save it to the client store with a note (lesson 01, task 7).</span></li>
+</ol>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · xin dàn ý trước</span><span data-en>Sample prompt · ask for an outline first</span></span>
+<p class="copy-text" id="p-outline"><span data-vi>Trước khi viết, hãy đưa dàn ý cho đề xuất gửi khách này theo skills/proposal-and-rfp: liệt kê sáu mục sẽ có, và với mỗi mục ghi thông tin lấy từ đâu (tên bản trong kho). Mục nào thiếu thông tin thì ghi "chưa rõ". Chưa viết nội dung.</span><span data-en>Before writing, give an outline for the proposal to this client following skills/proposal-and-rfp: list the six parts it will have, and for each part say where the information comes from (the file name in the store). Where information is missing, write "not yet known". Do not write the content yet.</span></p>
+<button type="button" class="copy-btn" data-target="p-outline"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+
+<h3><span data-vi>Khi bản nháp chưa đúng</span><span data-en>When the draft is not right</span></h3>
+<ul>
+<li><span data-vi>Nói rõ chỗ sai và vì sao, ví dụ: "Mục Việc đã thống nhất có một ngày không có trong ghi chú. Bỏ ngày đó và ghi [cần xác nhận]."</span><span data-en>Say exactly what is wrong and why, for example: "Agreed next steps has a date that is not in the notes. Remove that date and write [to confirm]."</span></li>
+<li><span data-vi>Nhắc lại giới hạn nếu trợ lý quên, thay vì chỉ nói "viết lại".</span><span data-en>Repeat the limit if the assistant forgot it, instead of only saying "rewrite".</span></li>
+<li><span data-vi>Nếu sai nhiều lần vì yêu cầu ban đầu chưa rõ, sửa yêu cầu rồi bắt đầu lại.</span><span data-en>If it goes wrong several times because the first request was unclear, fix the request and start again.</span></li>
+</ul>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Giao việc bằng một câu ngắn như "viết thư cho khách", không nói mục tiêu, bối cảnh, kết quả.</span><span data-en>Assigning work with a short line like "write a letter to the client", without a goal, context, or output.</span></li>
+<li><span data-vi>Nhận ngay bản đầy đủ mà không xem dàn ý trước.</span><span data-en>Accepting the full draft without looking at an outline first.</span></li>
+<li><span data-vi>Chỉ nói "viết lại" mà không chỉ chỗ sai và giới hạn bị quên.</span><span data-en>Saying only "rewrite" without pointing out what is wrong and which limit was forgotten.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Viết lại yêu cầu "làm trang chiếu cho khách" thành một yêu cầu có đủ mục tiêu, bối cảnh, kết quả.</span><span data-en>Rewrite the request "make slides for the client" as a request with a goal, context, and output.</span></li>
+<li><span data-vi>Vì sao nên xin dàn ý trước khi xin bản đầy đủ?</span><span data-en>Why ask for an outline before the full draft?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
+</section>
+
+<section id="s05">
+<h2><span data-vi>05 · Kiểm chứng bản nháp của AI</span><span data-en>05 · Checking an AI draft</span></h2>
+<p class="lead"><span data-vi>Trợ lý AI có thể viết ra con số, tên, hay cam kết không có thật mà nghe rất hợp lý. Bài này dạy cách bắt những chỗ đó.</span><span data-en>An AI assistant can write numbers, names, or commitments that are not real but sound very reasonable. This lesson teaches how to catch them.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>nhận ra các dấu hiệu của thông tin bịa;</span><span data-en>recognise the signs of invented information;</span></li>
+<li><span data-vi>kiểm từng khẳng định với một nguồn mở được;</span><span data-en>check each claim against a source you can open;</span></li>
+<li><span data-vi>phân biệt giá mẫu với giá đã được duyệt.</span><span data-en>tell sample prices apart from approved prices.</span></li>
+</ul></div>
+
+<h3><span data-vi>Luật liên quan</span><span data-en>The rules that apply</span></h3>
+<ul>
+<li><span data-vi><strong>Dữ liệu khách:</strong> khi soạn giá, cam kết, hoặc hồ sơ khách, không bao giờ bịa dữ liệu khách, giá, hoặc cam kết.</span><span data-en><strong>Client data:</strong> when drafting prices, commitments, or client records, never fabricate client data, pricing, or commitments.</span></li>
+<li><span data-vi><strong>Nguồn khẳng định:</strong> mọi khẳng định về sản phẩm, giá, hoặc khách phải nêu tên một nguồn người đọc mở được.</span><span data-en><strong>Claim sources:</strong> every claim about a product, a price, or a client must name one source the reader can open.</span></li>
+</ul>
+
+<h3><span data-vi>Dấu hiệu cần chú ý</span><span data-en>Warning signs</span></h3>
+<ul>
+<li><span data-vi>Một con số cụ thể (phần trăm, số tiền, số nhân viên, thời hạn) mà bạn không nhớ đã thấy trong nguồn nào.</span><span data-en>A specific number (a percentage, an amount, a headcount, a deadline) that you do not remember seeing in any source.</span></li>
+<li><span data-vi>Một câu như "theo báo cáo của khách" nhưng không nói báo cáo nào.</span><span data-en>A phrase like "according to the client's report" that does not say which report.</span></li>
+<li><span data-vi>Một cam kết về thời gian triển khai, mức dịch vụ, hay chiết khấu mà chưa ai duyệt.</span><span data-en>A commitment on delivery time, service level, or discount that nobody approved.</span></li>
+<li><span data-vi>Thông tin về khách nghe rất chi tiết nhưng không có trong hồ sơ khách hay ghi chú buổi họp.</span><span data-en>Very detailed client information that is not in the client brief or the meeting notes.</span></li>
+<li><span data-vi>Tên người, chức danh, hoặc thông tin liên hệ xuất hiện mà bạn không đưa vào.</span><span data-en>A person's name, job title, or contact details appearing that you did not provide.</span></li>
+</ul>
+
+<h3><span data-vi>Cách kiểm từng khẳng định</span><span data-en>How to check each claim</span></h3>
+<ol class="steps">
+<li><span data-vi>Đọc bản nháp một lượt, gạch dưới mọi con số, tên, ngày, và lời hứa.</span><span data-en>Read the draft once and underline every number, name, date, and promise.</span></li>
+<li><span data-vi>Với từng chỗ đã gạch, hỏi: <em>điều này lấy từ đâu?</em> Mở nguồn đó: hồ sơ khách, ghi chú buổi họp, phần công ty, hoặc trang công khai.</span><span data-en>For each underlined spot, ask: <em>where does this come from?</em> Open that source: the client brief, meeting notes, company material, or a public page.</span></li>
+<li><span data-vi>Nếu nguồn khớp, giữ lại và bảo đảm bản nháp nêu tên nguồn.</span><span data-en>If the source matches, keep it and make sure the draft names the source.</span></li>
+<li><span data-vi>Nếu không tìm được nguồn, hoặc nguồn nói khác, bỏ câu đó hoặc đổi thành [cần xác nhận].</span><span data-en>If you cannot find a source, or the source says something different, remove the sentence or change it to [to confirm].</span></li>
+<li><span data-vi>Hỏi chính trợ lý: "Liệt kê từng khẳng định trong bản nháp và nguồn của nó." Nếu trợ lý không nêu được nguồn, coi đó là chưa kiểm chứng.</span><span data-en>Ask the assistant itself: "List every claim in the draft and its source." If the assistant cannot name a source, treat the claim as unverified.</span></li>
+</ol>
+
+<h3><span data-vi>Ví dụ: bắt một con số bịa</span><span data-en>Example: catching an invented number</span></h3>
+<div class="sample"><span class="lbl"><span data-vi>Tình huống mẫu</span><span data-en>Sample situation</span></span>
+<p><span data-vi>Ghi chú buổi họp trong hồ sơ khách chỉ ghi: "Khách muốn có báo cáo định kỳ về tồn kho." Bản nháp đề xuất của trợ lý viết: "Khách hiện mất khoảng 15% hàng tồn do thiếu báo cáo."</span><span data-en>The meeting note in the client brief only says: "The client wants periodic stock reports." The assistant's proposal draft says: "The client currently loses about 15% of stock because of missing reports."</span></p></div>
+<div class="ba">
+<div class="bad"><h4><span data-vi>Vì sao sai</span><span data-en>Why it is wrong</span></h4><p><span data-vi>Con số 15% không có trong ghi chú hay nguồn nào. Đó là dữ liệu khách bị bịa, và là một khẳng định không có nguồn.</span><span data-en>The 15% figure is not in the notes or any source. It is fabricated client data, and a claim with no source.</span></p></div>
+<div class="good"><h4><span data-vi>Sửa lại</span><span data-en>Fixed</span></h4><p><span data-vi>"Khách muốn có báo cáo định kỳ về tồn kho (nguồn: ghi chú buổi họp trong CLIENT_BRIEF.md)." Nếu cần nói về mức thất thoát, ghi: "Mức thất thoát hiện tại: [cần xác nhận với khách]."</span><span data-en>"The client wants periodic stock reports (source: meeting notes in CLIENT_BRIEF.md)." If the loss level matters, write: "Current loss level: [to confirm with the client]."</span></p></div>
+</div>
+
+<h3><span data-vi>Giá mẫu không phải giá đã duyệt</span><span data-en>Sample prices are not approved prices</span></h3>
+<p><span data-vi>Phần <code>company/</code> trong nền chung là <strong>dữ liệu mẫu</strong> của một công ty giả định tên Example Harbor Co. Bảng giá mẫu có ba gói: Harbor Starter, Harbor Standard và Harbor Plus, với mức tham chiếu mẫu tính bằng USD mỗi năm. Bản thân bảng đó ghi rõ: đây là minh họa, không phải báo giá và không phải bảng giá đang áp dụng. Chiết khấu, điều khoản mức dịch vụ và giá tùy biến không nằm trong bộ mẫu.</span><span data-en>The <code>company/</code> area of the Base is <strong>sample data</strong> for a fictional company called Example Harbor Co. The sample price table has three packages: Harbor Starter, Harbor Standard, and Harbor Plus, with sample reference levels in USD per year. The table itself says clearly: these are illustrations, not a quote and not a live price list. Discounts, service-level terms, and custom prices are not in the sample set.</span></p>
+<ul>
+<li><span data-vi>Khi bản nháp dùng con số mẫu, nó phải nói rõ đó là minh họa, không phải báo giá chốt.</span><span data-en>When a draft uses sample figures, it must say they are illustrations, not a firm quote.</span></li>
+<li><span data-vi>Trước khi gửi khách, đối chiếu luật chung và chỉ dùng số liệu đã được nội bộ duyệt.</span><span data-en>Before sending to a client, cross-check the shared rules and use only internally approved figures.</span></li>
+</ul>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ liệt kê nguồn</span><span data-en>Sample prompt · ask for sources</span></span>
+<p class="copy-text" id="p-source"><span data-vi>Với bản nháp vừa rồi, lập một bảng ba cột: khẳng định (mọi con số, tên, ngày, lời hứa), nguồn (tên bản hoặc trang mở được), và kết quả (khớp / không tìm thấy / nguồn nói khác). Không sửa bản nháp. Không đoán nguồn.</span><span data-en>For the draft above, make a three-column table: claim (every number, name, date, promise), source (a file or page that can be opened), and result (matches / not found / source says otherwise). Do not edit the draft. Do not guess a source.</span></p>
+<button type="button" class="copy-btn" data-target="p-source"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Giữ một con số vì nó nghe hợp lý, dù không tìm được nguồn.</span><span data-en>Keeping a number because it sounds reasonable, even when no source can be found.</span></li>
+<li><span data-vi>Tin bảng nguồn do chính trợ lý lập mà không tự mở nguồn để đối chiếu.</span><span data-en>Trusting a source table made by the assistant itself without opening the sources to compare.</span></li>
+<li><span data-vi>Đưa mức giá mẫu vào báo giá như thể đó là giá đã duyệt.</span><span data-en>Putting a sample price level into a quote as if it were an approved price.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Một bản nháp ghi "khách có hơn 200 nhân viên". Bạn làm gì trước khi giữ câu đó?</span><span data-en>A draft says "the client has more than 200 staff". What do you do before keeping that sentence?</span></li>
+<li><span data-vi>Có được đưa mức giá Harbor Standard trong bảng mẫu vào báo giá gửi khách không?</span><span data-en>May the Harbor Standard sample level go into a quote sent to a client?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>company/PROFILE.md</code>, <code>company/PRODUCTS_AND_PRICING.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>company/PROFILE.md</code>, <code>company/PRODUCTS_AND_PRICING.md</code>.</span></p>
+</section>
+
+<section id="s06">
+<h2><span data-vi>06 · Sự kiện, luật, và cách viết luật</span><span data-en>06 · Facts, rules, and writing a rule</span></h2>
+<p class="lead"><span data-vi>Kho tách riêng sự kiện, luật, thủ tục và lịch sử. Bài này giải thích từng loại và dạy cách viết một luật rõ ràng.</span><span data-en>The store keeps facts, rules, procedures, and history separate. This lesson explains each kind and teaches how to write a clear rule.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>phân biệt sự kiện, luật, thủ tục;</span><span data-en>tell facts, rules, and procedures apart;</span></li>
+<li><span data-vi>đọc được một luật viết theo bốn phần;</span><span data-en>read a rule written in four parts;</span></li>
+<li><span data-vi>viết được một luật mới đúng dạng, và biết các bẫy cần tránh.</span><span data-en>write a new rule in the right form, and know the traps to avoid.</span></li>
+</ul></div>
+
+<h3><span data-vi>Bốn loại nội dung</span><span data-en>Four kinds of content</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Loại</span><span data-en>Kind</span></th><th><span data-vi>Trả lời câu hỏi</span><span data-en>Answers</span></th><th><span data-vi>Ví dụ</span><span data-en>Example</span></th><th><span data-vi>Nằm ở</span><span data-en>Lives in</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi><strong>Sự kiện</strong></span><span data-en><strong>Fact</strong></span></td><td><span data-vi>Điều gì đang đúng?</span><span data-en>What is true?</span></td><td><span data-vi>"Example Harbor Co. phục vụ khách ở Việt Nam và Đông Nam Á." (dữ liệu mẫu)</span><span data-en>"Example Harbor Co. serves clients in Vietnam and Southeast Asia." (sample data)</span></td><td><span data-vi><code>company/</code>, hồ sơ khách, <code>PROJECT_CONTEXT.md</code></span><span data-en><code>company/</code>, the client brief, <code>PROJECT_CONTEXT.md</code></span></td></tr>
+<tr><td><span data-vi><strong>Luật</strong></span><span data-en><strong>Rule</strong></span></td><td><span data-vi>Được làm gì, không được làm gì?</span><span data-en>What must or must not be done?</span></td><td><span data-vi>"Không bao giờ gửi cho khách nếu chưa có người duyệt."</span><span data-en>"Never send to a client without human approval."</span></td><td><span data-vi><code>rules/</code></span><span data-en><code>rules/</code></span></td></tr>
+<tr><td><span data-vi><strong>Thủ tục</strong></span><span data-en><strong>Procedure</strong></span></td><td><span data-vi>Làm việc này theo các bước nào?</span><span data-en>Which steps does this job follow?</span></td><td><span data-vi>Các bước viết thư theo dõi.</span><span data-en>The steps for writing a follow-up letter.</span></td><td><span data-vi><code>skills/</code></span><span data-en><code>skills/</code></span></td></tr>
+<tr><td><span data-vi><strong>Lịch sử</strong></span><span data-en><strong>History</strong></span></td><td><span data-vi>Điều gì đã thay đổi, khi nào?</span><span data-en>What changed, and when?</span></td><td><span data-vi>"18/12/2026: thêm trang đào tạo."</span><span data-en>"18 Dec 2026: add the training page."</span></td><td><span data-vi><code>CHANGELOG.md</code></span><span data-en><code>CHANGELOG.md</code></span></td></tr>
+</tbody></table></div>
+<p><span data-vi>Vì sao tách? Nếu một sự kiện, ví dụ một mức giá, bị viết lẫn vào luật, thì khi giá đổi người ta dễ quên sửa luật, và hai chỗ nói khác nhau. Mỗi luật chỉ có <strong>một nơi gốc</strong>; chỗ khác chỉ trỏ tới nơi đó.</span><span data-en>Why separate them? If a fact, for example a price level, is written inside a rule, then when the price changes people easily forget to update the rule, and two places disagree. Each rule has only <strong>one home</strong>; elsewhere you only point to it.</span></p>
+
+<h3><span data-vi>Bảy luật vận hành</span><span data-en>The seven operating rules</span></h3>
+<p><span data-vi>Đây là toàn bộ luật trong <code>rules/COMMON_RULES.md</code>, viết lại bằng lời dễ đọc. Mỗi luật có bốn phần: <strong>Luật</strong> (tên), <strong>Khi nào</strong> (lúc luật áp dụng), <strong>Làm gì</strong> (điều phải làm), <strong>Ngoại lệ</strong>.</span><span data-en>These are all the rules in <code>rules/COMMON_RULES.md</code>, restated in plain words. Each rule has four parts: <strong>Rule</strong> (its name), <strong>Trigger</strong> (when it applies), <strong>Action</strong> (what to do), <strong>Exception</strong>.</span></p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th><span data-vi>Luật</span><span data-en>Rule</span></th><th><span data-vi>Khi nào</span><span data-en>Trigger</span></th><th><span data-vi>Làm gì</span><span data-en>Action</span></th><th><span data-vi>Ngoại lệ</span><span data-en>Exception</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span data-vi>Bí mật và liên hệ</span><span data-en>Secrets and contacts</span></td><td><span data-vi>Mọi lần lưu hoặc soạn trong kho</span><span data-en>Any save or draft in the store</span></td><td><span data-vi>Không bao giờ đưa bí mật hoặc dữ liệu liên hệ cá nhân của khách vào kho.</span><span data-en>Never put secrets or personal client contact data in the store.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>2</td><td><span data-vi>Dữ liệu khách</span><span data-en>Client data</span></td><td><span data-vi>Soạn giá, cam kết, hoặc hồ sơ khách</span><span data-en>Drafting prices, commitments, or client records</span></td><td><span data-vi>Không bao giờ bịa dữ liệu khách, giá, hoặc cam kết.</span><span data-en>Never fabricate client data, pricing, or commitments.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>3</td><td><span data-vi>Nguồn khẳng định</span><span data-en>Claim sources</span></td><td><span data-vi>Mọi khẳng định về sản phẩm, giá, hoặc khách</span><span data-en>Any claim about a product, price, or a client</span></td><td><span data-vi>Phải nêu tên một nguồn người đọc mở được.</span><span data-en>Must name one source the reader can open.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>4</td><td><span data-vi>Gửi cho khách</span><span data-en>Client send</span></td><td><span data-vi>Trước khi khách nhận thư, bản gửi, hoặc tin nhắn</span><span data-en>Before a client receives a letter, a file, or a message</span></td><td><span data-vi>Không bao giờ gửi cho khách nếu chưa có người duyệt.</span><span data-en>Never send to a client without human approval.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>5</td><td><span data-vi>Markdown và Office</span><span data-en>Markdown and Office</span></td><td><span data-vi>Tạo hoặc cập nhật tài liệu</span><span data-en>Creating or updating documents</span></td><td><span data-vi>Markdown phải là nguồn chuẩn; bản Office là đầu ra.</span><span data-en>Markdown must be the source of truth; Office files are output.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>6</td><td><span data-vi>Kho khách</span><span data-en>Client store</span></td><td><span data-vi>Thiết lập hoặc sửa kho khách kế thừa nền chung</span><span data-en>Setting up or editing a client store that inherits the Base</span></td><td><span data-vi>Không bao giờ nới lỏng luật của nền chung; được siết chặt hơn.</span><span data-en>Never relax a Base rule; tightening is allowed.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+<tr><td>7</td><td><span data-vi>Sao chép luật</span><span data-en>Copying rules</span></td><td><span data-vi>Mở kho khách mới</span><span data-en>Opening a new client store</span></td><td><span data-vi>Không bao giờ dán toàn bộ luật vào kho khách; chỉ trỏ liên kết tới nền chung.</span><span data-en>Never paste the rules into a client store; point to the Base instead.</span></td><td><span data-vi>Không có</span><span data-en>None</span></td></tr>
+</tbody></table></div>
+
+<h3><span data-vi>Cách viết một luật</span><span data-en>How to write a rule</span></h3>
+<p><span data-vi>Khi chủ kho yêu cầu thêm hoặc sửa luật, viết theo dạng sau:</span><span data-en>When the store owner asks to add or change a rule, write it in this form:</span></p>
+<div class="sample"><span class="lbl"><span data-vi>Khung</span><span data-en>Frame</span></span>
+<p><span data-vi>Luật: (tên ngắn) — Khi nào: (lúc nào luật áp dụng) — Làm gì: (PHẢI / KHÔNG BAO GIỜ / ĐƯỢC PHÉP + việc cụ thể) — Ngoại lệ: (khi nào không áp dụng, hoặc "không có")</span><span data-en>Rule: (short name) — Trigger: (when it applies) — Action: (MUST / NEVER / MAY + the specific act) — Exception: (when it does not apply, or "none")</span></p></div>
+<p><span data-vi>Dùng đúng ba từ chỉ mức bắt buộc: <strong>PHẢI</strong> (bắt buộc làm), <strong>KHÔNG BAO GIỜ</strong> (cấm), <strong>ĐƯỢC PHÉP</strong> (có thể làm, không bắt buộc). Tránh chữ mơ hồ như "nên", "cố gắng", "thường thì".</span><span data-en>Use exactly three words for the level of obligation: <strong>MUST</strong> (required), <strong>NEVER</strong> (forbidden), <strong>MAY</strong> (allowed, not required). Avoid vague words like "should", "try to", or "usually".</span></p>
+<div class="ba">
+<div class="bad"><h4><span data-vi>Luật mơ hồ</span><span data-en>Vague rule</span></h4><p><span data-vi>"Cố gắng không để lộ thông tin khách, trừ khi cần."</span><span data-en>"Try not to expose client information, unless needed."</span></p><p><span data-vi>Không rõ khi nào áp dụng, "cố gắng" không phải bắt buộc, và "khi cần" mở cửa cho mọi ngoại lệ.</span><span data-en>It is unclear when it applies, "try" is not required, and "unless needed" opens the door to any exception.</span></p></div>
+<div class="good"><h4><span data-vi>Luật rõ</span><span data-en>Clear rule</span></h4><p><span data-vi>"Luật: Bí mật và liên hệ — Khi nào: mọi lần lưu hoặc soạn trong kho — Làm gì: KHÔNG BAO GIỜ đưa bí mật hoặc dữ liệu liên hệ cá nhân của khách vào kho — Ngoại lệ: không có."</span><span data-en>"Rule: Secrets and contacts — Trigger: any save or draft in the store — Action: NEVER put secrets or personal client contact data in the store — Exception: none."</span></p></div>
+</div>
+<p><span data-vi>Các quy ước khác khi viết bản trong kho: mỗi bản một mục đích rõ, luôn có ba dòng đầu "What", "Who", "Last updated"; viết phần tiếng Việt trước, phần tiếng Anh sau; tên bản và thư mục viết chữ thường, nối bằng dấu gạch ngang, ví dụ <code>follow-up-email</code>.</span><span data-en>Other conventions for writing files in the store: one clear purpose per file, always with the three header lines "What", "Who", "Last updated"; Vietnamese part first, English part second; file and folder names in lower case joined by hyphens, for example <code>follow-up-email</code>.</span></p>
+
+<h3><span data-vi>Sáu cái bẫy</span><span data-en>Six traps</span></h3>
+<ul>
+<li><span data-vi><strong>Sự kiện cũ nằm cạnh sự kiện còn đúng.</strong> Người đọc không biết tin cái nào. Chuyển bản cũ sang lưu trữ.</span><span data-en><strong>An old fact next to a current one.</strong> The reader cannot tell which to trust. Move the old file to the archive.</span></li>
+<li><span data-vi><strong>Cùng một luật ở hai chỗ.</strong> Khi sửa, dễ chỉ sửa một chỗ. Giữ một nơi gốc, chỗ khác trỏ tới.</span><span data-en><strong>The same rule in two places.</strong> When it changes, only one copy tends to get updated. Keep one home and point to it elsewhere.</span></li>
+<li><span data-vi><strong>Hướng dẫn chỉ nằm trong ảnh chụp.</strong> Trợ lý AI và người khiếm thị không đọc được ảnh. Viết các bước bằng chữ.</span><span data-en><strong>Instructions only in a screenshot.</strong> An AI assistant and a visually impaired reader cannot read an image. Write the steps in words.</span></li>
+<li><span data-vi><strong>Trỏ mơ hồ</strong>, ví dụ "xem tài liệu liên quan". Ghi đúng tên bản.</span><span data-en><strong>A vague pointer</strong>, for example "see the related document". Name the exact file.</span></li>
+<li><span data-vi><strong>Ghi chú tạm nằm trong luật</strong>, ví dụ "tạm thời bỏ qua tuần này". Luật sẽ bị hiểu sai về sau.</span><span data-en><strong>A temporary note inside a rule</strong>, for example "skip this week for now". The rule will be misread later.</span></li>
+<li><span data-vi><strong>Nội dung chính chỉ nằm trong bản Office.</strong> Markdown mới là nguồn; sửa bản Office mà không sửa nguồn thì lần sau sẽ mất thay đổi.</span><span data-en><strong>Key content only in an Office file.</strong> Markdown is the source; editing the Office file without the source loses the change next time.</span></li>
+</ul>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ viết luật</span><span data-en>Sample prompt · ask for a rule draft</span></span>
+<p class="copy-text" id="p-rule"><span data-vi>Tôi muốn đề xuất một luật mới cho chủ kho: mỗi bản nháp gửi khách phải ghi ngày soạn. Hãy viết luật đó theo dạng Luật — Khi nào — Làm gì — Ngoại lệ, dùng PHẢI, KHÔNG BAO GIỜ hoặc ĐƯỢC PHÉP, bằng tiếng Việt rồi tiếng Anh. Kiểm tra xem nó có trùng với luật nào trong rules/COMMON_RULES.md không. Chỉ đề xuất; không tự ghi vào kho.</span><span data-en>I want to propose a new rule to the store owner: every draft sent to a client must carry the date it was drafted. Write that rule in the form Rule — Trigger — Action — Exception, using MUST, NEVER, or MAY, in Vietnamese and then English. Check whether it overlaps any rule in rules/COMMON_RULES.md. Only propose it; do not write it into the store.</span></p>
+<button type="button" class="copy-btn" data-target="p-rule"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Viết một sự kiện, ví dụ một mức giá, vào trong luật.</span><span data-en>Writing a fact, for example a price level, inside a rule.</span></li>
+<li><span data-vi>Dùng chữ mơ hồ như "nên" hoặc "cố gắng" thay cho PHẢI, KHÔNG BAO GIỜ, ĐƯỢC PHÉP.</span><span data-en>Using vague words like "should" or "try to" instead of MUST, NEVER, MAY.</span></li>
+<li><span data-vi>Chép cùng một luật sang chỗ thứ hai thay vì trỏ tới nơi gốc.</span><span data-en>Copying the same rule to a second place instead of pointing to its home.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>"Harbor Plus hợp với phạm vi rộng" là sự kiện hay luật?</span><span data-en>Is "Harbor Plus fits a broad scope" a fact or a rule?</span></li>
+<li><span data-vi>Viết lại "nên kiểm tra kỹ trước khi gửi" thành một luật có bốn phần.</span><span data-en>Rewrite "check carefully before sending" as a rule with four parts.</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>rules/STYLE_GUIDE.md</code>, <code>archive/README.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>rules/STYLE_GUIDE.md</code>, <code>archive/README.md</code>.</span></p>
+</section>
+
 <section id="s07">
-<h2><span data-vi>07 Từ vựng và tờ tóm tắt</span><span data-en>07 Glossary and cheatsheet</span></h2>
-<dl class="gloss">
-<dt>repo</dt>
-<dd><span data-vi>kho bản bán hàng trên GitHub.</span><span data-en>the sales file store on GitHub.</span></dd>
-<dt>branch</dt>
-<dd><span data-vi>nhánh làm việc tách khỏi bản chính.</span><span data-en>a working line split from main.</span></dd>
-<dt>commit</dt>
-<dd><span data-vi>lần lưu ghi chú lên trang GitHub.</span><span data-en>a saved note on the website.</span></dd>
-<dt>pull request</dt>
-<dd><span data-vi>yêu cầu duyệt trước khi đổi vào bản chính.</span><span data-en>a review request before changing the main copy.</span></dd>
-<dt>Base</dt>
-<dd><span data-vi>Base là repo sale-memory, nơi giữ luật chung.</span><span data-en>Base is the sale-memory repo, where the shared rules live.</span></dd>
-<dt>skill</dt>
-<dd><span data-vi>thủ tục trong skills/ như account-research, proposal-and-rfp, pitch-deck, follow-up-email, save-to-github.</span><span data-en>procedures under skills/ such as account-research, proposal-and-rfp, pitch-deck, follow-up-email, and save-to-github.</span></dd>
-<dt>template</dt>
-<dd><span data-vi>khung bản gửi khách.</span><span data-en>ready frames for client deliverables.</span></dd>
-</dl>
+<h2><span data-vi>07 · Thủ tục lặp lại</span><span data-en>07 · Repeatable procedures</span></h2>
+<p class="lead"><span data-vi>Khi một việc lặp lại nhiều lần, ta ghi các bước thành một thủ tục để lần sau ai cũng làm giống nhau. Trong kho, mỗi thủ tục là một bản trong <code>skills/</code>.</span><span data-en>When a job repeats many times, we write its steps down as a procedure so everyone does it the same way next time. In the store, each procedure is a file under <code>skills/</code>.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>biết khi nào một việc nên thành thủ tục;</span><span data-en>know when a job should become a procedure;</span></li>
+<li><span data-vi>biết hình dạng của một thủ tục;</span><span data-en>know the shape of a procedure;</span></li>
+<li><span data-vi>biết năm thủ tục có sẵn và nội dung từng bước.</span><span data-en>know the five existing procedures and their steps.</span></li>
+</ul></div>
+
+<h3><span data-vi>Khi nào một việc thành thủ tục?</span><span data-en>When does a job become a procedure?</span></h3>
+<ul>
+<li><span data-vi>Việc đó lặp lại, ví dụ mỗi tuần bạn đều viết thư theo dõi sau buổi họp.</span><span data-en>The job repeats, for example every week you write a follow-up letter after a meeting.</span></li>
+<li><span data-vi>Bạn thấy mình phải nhắc trợ lý cùng một điều nhiều lần, ví dụ "chia thành bốn mục", "đừng thêm tên người".</span><span data-en>You notice you keep reminding the assistant of the same thing, for example "split it into four parts" or "add no person's name".</span></li>
+<li><span data-vi>Nhiều người làm cùng việc đó nhưng kết quả mỗi người một khác.</span><span data-en>Several people do the same job but each result looks different.</span></li>
+</ul>
+<p><span data-vi>Khi đó, ghi các bước lại một lần. Lần sau chỉ cần nói "theo thủ tục thư theo dõi" thay vì nhắc lại từng ý. Việc thêm thủ tục mới vào kho vẫn cần chủ kho đồng ý và qua duyệt như mọi thay đổi khác.</span><span data-en>Then write the steps down once. Next time you only say "follow the follow-up procedure" instead of repeating each point. Adding a new procedure to the store still needs the owner's agreement and goes through review like any other change.</span></p>
+
+<h3><span data-vi>Hình dạng một thủ tục</span><span data-en>The shape of a procedure</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Phần</span><span data-en>Part</span></th><th><span data-vi>Nói gì</span><span data-en>What it says</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi>Tên</span><span data-en>Name</span></td><td><span data-vi>Tên ngắn, trùng tên thư mục, ví dụ <code>account-research</code>.</span><span data-en>A short name, the same as the folder name, for example <code>account-research</code>.</span></td></tr>
+<tr><td><span data-vi>Khi nào</span><span data-en>When</span></td><td><span data-vi>Lúc nào dùng thủ tục này.</span><span data-en>When to use this procedure.</span></td></tr>
+<tr><td><span data-vi>Đầu vào / Nguồn</span><span data-en>Inputs / Source</span></td><td><span data-vi>Thông tin cần có, và bản gốc là Markdown.</span><span data-en>The information needed, and that the source is Markdown.</span></td></tr>
+<tr><td><span data-vi>Các bước</span><span data-en>Steps</span></td><td><span data-vi>Bước đầu thường là đọc luật chung; sau đó là từng mục phải viết.</span><span data-en>The first step is usually to read the shared rules; then each part that must be written.</span></td></tr>
+<tr><td><span data-vi>Xong khi</span><span data-en>Done when</span></td><td><span data-vi>Điều kiện để coi là hoàn thành, thường gồm việc người duyệt đã xem.</span><span data-en>The condition for calling it finished, usually including that a reviewer has seen it.</span></td></tr>
+</tbody></table></div>
+
+<h3><span data-vi>Năm thủ tục có sẵn</span><span data-en>The five existing procedures</span></h3>
+
+<h4>1. <code>account-research</code> · <span data-vi>Nghiên cứu khách</span><span data-en>Account research</span></h4>
+<p><span data-vi><strong>Khi nào:</strong> trước khi liên hệ lần đầu hoặc trước buổi tìm hiểu nhu cầu với một khách B2B. <strong>Đầu vào:</strong> sự kiện công khai bạn đã có, và ghi chú đã lưu trong kho khách nếu có.</span><span data-en><strong>When:</strong> before first contact or before a discovery conversation with a B2B account. <strong>Inputs:</strong> public facts you already have, and notes stored in the client store when one exists.</span></p>
+<ol>
+<li><span data-vi>Đọc luật chung để giữ giới hạn nội dung và việc người duyệt.</span><span data-en>Read the shared rules for content limits and human approval.</span></li>
+<li><span data-vi><strong>Tài khoản</strong>: tên tổ chức, ngành, quy mô ước lượng nếu biết.</span><span data-en><strong>Account</strong>: organisation name, sector, rough size when known.</span></li>
+<li><span data-vi><strong>Họ làm gì</strong>: sản phẩm hoặc dịch vụ chính, khách hàng của họ, khu vực nếu có.</span><span data-en><strong>What they do</strong>: main offer, who they serve, geography when relevant.</span></li>
+<li><span data-vi><strong>Vì sao đáng nói chuyện</strong>: vài lý do kinh doanh ngắn, không hứa điều chưa được duyệt.</span><span data-en><strong>Why they might buy</strong>: a few short business reasons, without unapproved promises.</span></li>
+<li><span data-vi><strong>Câu hỏi còn mở</strong>: những điều cần hỏi trong buổi tìm hiểu.</span><span data-en><strong>Open questions</strong>: things to ask in discovery.</span></li>
+<li><span data-vi><strong>Nguồn</strong>: từng nguồn công khai hoặc nội bộ mà người đọc mở được, ví dụ trang công ty, báo cáo công bố, hồ sơ trong kho khách.</span><span data-en><strong>Sources</strong>: each public or internal source the reader can open, for example the company site, published reports, or notes in the client store.</span></li>
+</ol>
+<p><span data-vi><strong>Xong khi:</strong> đủ năm mục trên trong Markdown, và người duyệt đã xem trước khi dùng ra ngoài.</span><span data-en><strong>Done when:</strong> all five parts exist in Markdown and a reviewer has seen the draft before external use.</span></p>
+
+<h4>2. <code>proposal-and-rfp</code> · <span data-vi>Đề xuất và trả lời mời thầu</span><span data-en>Proposal and tender reply</span></h4>
+<p><span data-vi><strong>Khi nào:</strong> khách yêu cầu đề xuất, hoặc bạn trả lời một hồ sơ mời thầu (RFP) B2B. <strong>Nguồn:</strong> bản Markdown trong kho là bản gốc; sau đó một người làm bản Word hoặc PDF.</span><span data-en><strong>When:</strong> a client asks for a proposal, or you answer a B2B request for proposal (RFP). <strong>Source:</strong> the Markdown draft in the store is the master; a person later makes the Word or PDF file.</span></p>
+<ol>
+<li><span data-vi>Đọc luật chung và bảng giá mẫu.</span><span data-en>Read the shared rules and the sample price table.</span></li>
+<li><span data-vi><strong>Người đọc</strong>: vai trò, bối cảnh quyết định, tiêu chí họ quan tâm.</span><span data-en><strong>Reader</strong>: role, decision context, and the criteria they care about.</span></li>
+<li><span data-vi><strong>Nhu cầu</strong>: nhu cầu đã xác nhận; ghi riêng các giả định chưa kiểm chứng.</span><span data-en><strong>Need</strong>: confirmed needs; label unverified assumptions separately.</span></li>
+<li><span data-vi><strong>Gói đề xuất</strong>: chỉ một trong ba gói Harbor Starter, Harbor Standard, Harbor Plus như trong bảng mẫu; mô tả phạm vi bằng lời.</span><span data-en><strong>Offer</strong>: only one of Harbor Starter, Harbor Standard, or Harbor Plus as named in the sample table; describe the scope in words.</span></li>
+<li><span data-vi><strong>Ghi chú giá</strong>: dùng con số mẫu và nêu rõ đó là minh họa, không phải báo giá chốt.</span><span data-en><strong>Price note</strong>: use the sample figures and state they are illustrations, not a firm quote.</span></li>
+<li><span data-vi><strong>Bước tiếp</strong>: lịch trình và ai duyệt trước khi gửi khách.</span><span data-en><strong>Next step</strong>: timeline and who approves before the client send.</span></li>
+<li><span data-vi><strong>Chưa gồm</strong>: phạm vi ngoài gói, tùy biến, hoặc điều khoản mức dịch vụ chưa được duyệt.</span><span data-en><strong>Not included</strong>: out-of-scope work, custom items, or service-level terms not yet approved.</span></li>
+</ol>
+<p><span data-vi><strong>Xong khi:</strong> bản Markdown đủ sáu mục, người duyệt đã xem, và bản Word hoặc PDF (nếu có) khớp nội dung đã duyệt.</span><span data-en><strong>Done when:</strong> the Markdown draft has all six parts, a reviewer has approved it, and any Word or PDF matches the approved text.</span></p>
+
+<h4>3. <code>pitch-deck</code> · <span data-vi>Dàn ý trình bày</span><span data-en>Pitch outline</span></h4>
+<p><span data-vi><strong>Khi nào:</strong> buổi trình bày B2B đầu tiên; cần dàn ý trước khi làm trang chiếu. <strong>Nguồn:</strong> Markdown, mỗi dòng đánh số là một trang chiếu. Sau khi duyệt, một người chuyển sang công cụ làm trang chiếu.</span><span data-en><strong>When:</strong> a first B2B pitch; an outline is needed before building slides. <strong>Source:</strong> Markdown, one numbered line per slide. After approval, a person moves it into a slide tool.</span></p>
+<ol>
+<li><span data-vi><strong>Chúng ta là ai</strong>: một câu về công ty và lý do khách nên tin tưởng.</span><span data-en><strong>Who we are</strong>: one sentence on the company and why the buyer can trust the team.</span></li>
+<li><span data-vi><strong>Tình hình của họ</strong>: một câu về bối cảnh khách đã chia sẻ hoặc công khai.</span><span data-en><strong>Their situation</strong>: one sentence on business context the client shared or that is public.</span></li>
+<li><span data-vi><strong>Gói</strong>: một câu về gói Harbor phù hợp.</span><span data-en><strong>Offer</strong>: one sentence on the fitting Harbor package.</span></li>
+<li><span data-vi><strong>Cách làm việc</strong>: một câu về nhịp triển khai và các điểm liên hệ với khách.</span><span data-en><strong>How we work</strong>: one sentence on delivery rhythm and customer touchpoints.</span></li>
+<li><span data-vi><strong>Số mẫu</strong>: một câu trỏ tới bảng giá mẫu; nhắc rằng con số là minh họa.</span><span data-en><strong>Sample figures</strong>: one sentence pointing to the sample price table; note the figures are illustrations.</span></li>
+<li><span data-vi><strong>Điều cần quyết</strong>: một câu nêu quyết định hoặc bước tiếp theo mong muốn.</span><span data-en><strong>Ask</strong>: one sentence stating the decision or next step you want.</span></li>
+</ol>
+<p><span data-vi><strong>Xong khi:</strong> sáu dòng đánh số đều có tiêu đề in đậm, và người duyệt đã xem dàn ý.</span><span data-en><strong>Done when:</strong> six numbered lines each have a bold title, and a reviewer has approved the outline.</span></p>
+
+<h4>4. <code>follow-up-email</code> · <span data-vi>Thư theo dõi</span><span data-en>Follow-up letter</span></h4>
+<p><span data-vi><strong>Khi nào:</strong> sau một cuộc gọi hoặc buổi họp B2B.</span><span data-en><strong>When:</strong> after a B2B call or meeting.</span></p>
+<ol>
+<li><span data-vi>Đọc luật chung.</span><span data-en>Read the shared rules.</span></li>
+<li><span data-vi><strong>Chủ đề</strong>: một dòng ngắn phản ánh nội dung cuộc trao đổi.</span><span data-en><strong>Subject</strong>: one short line reflecting the conversation.</span></li>
+<li><span data-vi><strong>Tóm tắt</strong>: vài câu nhắc lại điểm chính đã nói.</span><span data-en><strong>Recap</strong>: a few sentences on the main points discussed.</span></li>
+<li><span data-vi><strong>Việc đã thống nhất</strong>: từng bước hoặc cam kết rõ ràng trong phạm vi đã duyệt.</span><span data-en><strong>Agreed next steps</strong>: clear actions or commitments within approved scope.</span></li>
+<li><span data-vi><strong>Câu hỏi còn mở</strong>: những điều cần làm rõ sau buổi họp.</span><span data-en><strong>Open questions</strong>: things to clarify after the meeting.</span></li>
+</ol>
+<p><span data-vi><strong>Xong khi:</strong> đủ bốn mục in đậm trong Markdown. Một người đọc bản nháp trước khi khách nhận.</span><span data-en><strong>Done when:</strong> all four bold parts exist in Markdown. A person reads the draft before the client receives it.</span></p>
+
+<h4>5. <code>save-to-github</code> · <span data-vi>Lưu lên GitHub</span><span data-en>Save to GitHub</span></h4>
+<p><span data-vi><strong>Khi nào:</strong> sau khi người duyệt chấp nhận bản Markdown cho một khách.</span><span data-en><strong>When:</strong> after a reviewer accepts the Markdown draft for a client.</span></p>
+<ol>
+<li><span data-vi>Đọc luật chung và hướng dẫn mở kho khách trước khi ghi vào kho khách.</span><span data-en>Read the shared rules and the new-client guide before writing to the client store.</span></li>
+<li><span data-vi>Mở kho riêng của khách trên trang web GitHub hoặc trong GitHub Desktop.</span><span data-en>Open the client's private store on the GitHub website or in GitHub Desktop.</span></li>
+<li><span data-vi>Thêm bản Markdown đã duyệt vào đúng vị trí theo cấu trúc kho đó.</span><span data-en>Add the approved Markdown file in the place that matches that store's layout.</span></li>
+<li><span data-vi>Viết ghi chú ngắn về nội dung thay đổi.</span><span data-en>Write a short note describing what changed.</span></li>
+<li><span data-vi>Lưu cùng các bản khác của kho.</span><span data-en>Save it with the store's other files.</span></li>
+</ol>
+<p><span data-vi><strong>Xong khi:</strong> bản đã duyệt nằm trong kho khách kèm ghi chú thay đổi.</span><span data-en><strong>Done when:</strong> the approved file is in the client store with a change note.</span></p>
+
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ phác thảo một thủ tục mới</span><span data-en>Sample prompt · draft a new procedure</span></span>
+<p class="copy-text" id="p-skill"><span data-vi>Tôi thường chuẩn bị danh sách câu hỏi trước buổi gặp khách mới, và lần nào cũng nhắc lại cùng các ý. Hãy phác thảo một thủ tục cho việc này gồm: Tên, Khi nào, Đầu vào, Các bước (bước đầu là đọc luật chung), Xong khi. Tuân theo rules/COMMON_RULES.md. Chỉ phác thảo; không ghi vào kho.</span><span data-en>I often prepare a question list before meeting a new client, and each time I repeat the same points. Draft a procedure for this with: Name, When, Inputs, Steps (the first step is to read the shared rules), Done when. Follow rules/COMMON_RULES.md. Only draft it; do not write it into the store.</span></p>
+<button type="button" class="copy-btn" data-target="p-skill"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Mỗi lần làm lại nhắc trợ lý từng bước thay vì chỉ tới thủ tục đã có.</span><span data-en>Repeating each step to the assistant every time instead of pointing to the existing procedure.</span></li>
+<li><span data-vi>Bỏ qua bước đầu là đọc luật chung.</span><span data-en>Skipping the first step of reading the shared rules.</span></li>
+<li><span data-vi>Coi là xong khi bản nháp đủ mục, dù người duyệt chưa xem.</span><span data-en>Calling it done when the draft has all parts, even though no reviewer has seen it.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Kể ba dấu hiệu cho thấy một việc nên thành thủ tục.</span><span data-en>Name three signs that a job should become a procedure.</span></li>
+<li><span data-vi>Thư theo dõi cần có bốn mục nào?</span><span data-en>Which four parts must a follow-up letter have?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>skills/account-research/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>skills/pitch-deck/SKILL.md</code>, <code>skills/follow-up-email/SKILL.md</code>, <code>skills/save-to-github/SKILL.md</code>.</span><span data-en>Sources in the store: <code>skills/account-research/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>skills/pitch-deck/SKILL.md</code>, <code>skills/follow-up-email/SKILL.md</code>, <code>skills/save-to-github/SKILL.md</code>.</span></p>
 </section>
+
+<section id="s08">
+<h2><span data-vi>08 · Bản Markdown là nguồn, bản Office là bản gửi khách</span><span data-en>08 · Markdown is the source, Office files are client copies</span></h2>
+<p class="lead"><span data-vi>Mọi nội dung được soạn và duyệt ở dạng Markdown. Bản Word, PDF, PowerPoint hay Excel gửi khách được làm ra từ bản Markdown đã duyệt.</span><span data-en>All content is drafted and approved as Markdown. The Word, PDF, PowerPoint, or Excel file sent to a client is produced from the approved Markdown.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>hiểu vì sao Markdown là nguồn chuẩn;</span><span data-en>understand why Markdown is the source of truth;</span></li>
+<li><span data-vi>biết loại bản Office nào dùng cho việc nào;</span><span data-en>know which Office format fits which job;</span></li>
+<li><span data-vi>đặt tên bản có phiên bản để không nhầm bản cũ với bản mới.</span><span data-en>use versioned file names so old and new copies are not mixed up.</span></li>
+</ul></div>
+
+<h3><span data-vi>Vì sao Markdown là nguồn?</span><span data-en>Why is Markdown the source?</span></h3>
+<ul>
+<li><span data-vi>Markdown là văn bản thuần, nên GitHub hiện được lịch sử từng dòng đã đổi. Bản Word hay PowerPoint thì khó so sánh như vậy.</span><span data-en>Markdown is plain text, so GitHub can show the history of each changed line. Word or PowerPoint files are hard to compare that way.</span></li>
+<li><span data-vi>Trợ lý AI đọc và viết Markdown dễ và chính xác hơn bản Office.</span><span data-en>An AI assistant reads and writes Markdown more easily and accurately than Office files.</span></li>
+<li><span data-vi>Từ một bản nguồn, bạn làm được nhiều bản gửi khác nhau mà nội dung vẫn khớp nhau.</span><span data-en>From one source you can produce several different client copies whose content still matches.</span></li>
+</ul>
+<p><span data-vi>Luật nói: Markdown phải là nguồn chuẩn; bản Office là đầu ra. Nếu khách góp ý trên bản Word, hãy chép góp ý đó về bản Markdown, duyệt lại, rồi mới xuất bản Word mới.</span><span data-en>The rule says: Markdown must be the source of truth; Office files are output. If a client comments on the Word file, carry that comment back into the Markdown, get it approved again, and only then export a new Word file.</span></p>
+
+<h3><span data-vi>Từ nguồn tới bản gửi khách</span><span data-en>From source to client copy</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Nội dung đã duyệt (Markdown)</span><span data-en>Approved content (Markdown)</span></th><th><span data-vi>Bản gửi khách</span><span data-en>Client copy</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi>Đề xuất hoặc trả lời mời thầu</span><span data-en>Proposal or tender reply</span></td><td><span data-vi>Word hoặc PDF</span><span data-en>Word or PDF</span></td></tr>
+<tr><td><span data-vi>Dàn ý trình bày sáu dòng</span><span data-en>Six-line pitch outline</span></td><td><span data-vi>PowerPoint hoặc Slides</span><span data-en>PowerPoint or Slides</span></td></tr>
+<tr><td><span data-vi>Bảng so sánh gói hoặc phạm vi</span><span data-en>Package or scope comparison table</span></td><td><span data-vi>Excel hoặc Sheets</span><span data-en>Excel or Sheets</span></td></tr>
+<tr><td><span data-vi>Thư theo dõi</span><span data-en>Follow-up letter</span></td><td><span data-vi>Thư điện tử</span><span data-en>Email</span></td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><span data-vi>Soạn và duyệt bản Markdown trong kho khách.</span><span data-en>Draft and approve the Markdown in the client store.</span></li>
+<li><span data-vi>Một người làm bản Office từ bản đã duyệt, giữ nguyên nội dung, chỉ trình bày lại.</span><span data-en>A person makes the Office file from the approved draft, keeping the content and only changing the layout.</span></li>
+<li><span data-vi>So lại bản Office với bản Markdown đã duyệt: đủ mục, đúng số liệu, không thêm lời hứa.</span><span data-en>Compare the Office file with the approved Markdown: all parts present, figures correct, no added promise.</span></li>
+<li><span data-vi>Người duyệt xem bản Office lần cuối trước khi gửi (bài 13).</span><span data-en>The approver checks the Office file one last time before sending (lesson 13).</span></li>
+</ol>
+<div class="warn callout"><p><span data-vi>Tên các mục trên màn hình của Word, PowerPoint, Excel chưa được kiểm lại vào ngày 18/12/2026. Bài này không hướng dẫn từng nút xuất bản; người hướng dẫn sẽ làm mẫu trong buổi thực hành.</span><span data-en>The names of items on Word, PowerPoint, and Excel screens were not re-checked on 18 Dec 2026. This lesson does not give button-by-button export steps; your trainer will demonstrate them in the hands-on session.</span></p></div>
+
+<h3><span data-vi>Tên bản có phiên bản</span><span data-en>Versioned file names</span></h3>
+<p><span data-vi>Khi một bản qua nhiều lần sửa, đặt tên có số phiên bản hoặc ngày để biết bản nào mới nhất. Đây là thói quen làm việc được đề xuất; kho không đặt luật riêng về cách đặt tên này, ngoài quy ước tên viết chữ thường nối bằng dấu gạch ngang.</span><span data-en>When a file goes through several revisions, give it a version number or date so you know which is newest. This is a suggested working habit; the store sets no separate rule for it, apart from the convention of lower-case names joined by hyphens.</span></p>
+<div class="sample"><span class="lbl"><span data-vi>Ví dụ tên bản</span><span data-en>Example file names</span></span>
+<p><code>de-xuat-v1.md</code> → <code>de-xuat-v2.md</code> → <code>de-xuat-v3.md</code><br><span data-vi>(v1 là bản đầu, v3 là bản mới nhất; bản Word xuất từ v3 có thể đặt <code>de-xuat-v3.docx</code>)</span><span data-en>(v1 is the first draft, v3 the newest; a Word file exported from v3 can be named <code>de-xuat-v3.docx</code>)</span></p></div>
+<ul>
+<li><span data-vi>Không đặt tên như "đề xuất cuối", "đề xuất cuối cùng thật", vì vài ngày sau không ai biết bản nào mới.</span><span data-en>Avoid names like "proposal final" or "proposal really final", because a few days later nobody knows which is newest.</span></li>
+<li><span data-vi>Bản cũ không còn dùng thì chuyển sang lưu trữ, để không có sự kiện cũ nằm cạnh sự kiện còn đúng.</span><span data-en>Move an old version that is no longer used to the archive, so an old fact does not sit beside a current one.</span></li>
+</ul>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Sửa nội dung trên bản Word hoặc PDF mà không sửa bản Markdown gốc.</span><span data-en>Editing content in the Word or PDF file without updating the Markdown source.</span></li>
+<li><span data-vi>Đặt tên bản là "cuối" hoặc "cuối cùng thật".</span><span data-en>Naming files "final" or "really final".</span></li>
+<li><span data-vi>Để bản cũ nằm cạnh bản mới thay vì chuyển bản cũ sang lưu trữ.</span><span data-en>Leaving an old version beside the new one instead of moving the old one to the archive.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Khách sửa một câu trên bản PDF. Bạn sửa ở đâu trước?</span><span data-en>A client changes a sentence on the PDF. Where do you make the change first?</span></li>
+<li><span data-vi>Dàn ý trình bày đã duyệt sẽ thành bản gửi khách dạng nào?</span><span data-en>An approved pitch outline becomes which kind of client copy?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>templates/office/DELIVERABLE_SPECS.md</code>, <code>training/05-office-deliverables.md</code>, <code>rules/STYLE_GUIDE.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>templates/office/DELIVERABLE_SPECS.md</code>, <code>training/05-office-deliverables.md</code>, <code>rules/STYLE_GUIDE.md</code>.</span></p>
+</section>
+
+<section id="s09">
+<h2><span data-vi>09 · Duyệt độc lập trước khi tới người dùng cuối</span><span data-en>09 · Independent review before the end user</span></h2>
+<p class="lead"><span data-vi>Người dùng cuối chỉ là người duyệt sau cùng. Trước đó, mọi bản làm của trợ lý phải qua một lượt duyệt độc lập, sửa, tối đa ba vòng; nếu vẫn không đạt thì đổi kế hoạch và làm lại.</span><span data-en>The end user is only the final reviewer. Before that, all assistant work must pass an independent review, be fixed, for at most three rounds; if it still fails, change the plan and redo it.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>hiểu người điều phối và trợ lý làm phần việc khác nhau thế nào;</span><span data-en>understand how a coordinator and assistants split the work;</span></li>
+<li><span data-vi>biết "duyệt độc lập" nghĩa là gì;</span><span data-en>know what "independent review" means;</span></li>
+<li><span data-vi>biết quy tắc ba vòng và khi nào phải đổi kế hoạch.</span><span data-en>know the three-round rule and when to change the plan.</span></li>
+</ul></div>
+
+<h3><span data-vi>Người điều phối và trợ lý làm phần việc</span><span data-en>The coordinator and the assistants</span></h3>
+<p><span data-vi>Khi một việc lớn, ví dụ chuẩn bị đề xuất và dàn ý trình bày cho cùng một khách, một trợ lý đóng vai <strong>người điều phối</strong>: chia việc, giao từng phần cho các trợ lý khác, rồi gom kết quả. Giống như trưởng nhóm chia việc cho các thành viên. Người điều phối <strong>không tự duyệt</strong> bản nháp của chính mình, vì người làm thường khó thấy lỗi của mình.</span><span data-en>When a job is large, for example preparing a proposal and a pitch outline for the same client, one assistant acts as the <strong>coordinator</strong>: it splits the work, gives each part to other assistants, and gathers the results. Like a team lead dividing tasks among members. The coordinator does <strong>not review</strong> its own draft, because the person who did the work often cannot see their own mistakes.</span></p>
+
+<h3><span data-vi>"Duyệt độc lập" nghĩa là gì?</span><span data-en>What does "independent review" mean?</span></h3>
+<p><span data-vi>Duyệt độc lập là một <strong>cuộc trò chuyện mới</strong> với cùng loại trợ lý, không phải trợ lý đã soạn bản nháp. Cuộc trò chuyện mới không "nhớ" lý do người soạn đã chọn, nên nó đọc bản nháp như một người ngoài và dễ thấy chỗ thiếu nguồn, chỗ bịa, chỗ trái luật.</span><span data-en>An independent review is a <strong>fresh chat</strong> with the same kind of assistant, not the assistant that drafted the work. The fresh chat does not "remember" why the drafter made its choices, so it reads the draft like an outsider and more easily spots a missing source, an invention, or a broken rule.</span></p>
+<div class="callout stop"><p><span data-vi>Việc chính trợ lý đã soạn đọc lại bài của mình <strong>không được tính</strong> là lượt duyệt độc lập, kể cả khi nó nói "đã kiểm tra xong".</span><span data-en>The drafting assistant rereading its own work <strong>does not count</strong> as the independent review, even if it says "checked and done".</span></p></div>
+
+<h3><span data-vi>Vòng duyệt</span><span data-en>The review loop</span></h3>
+<ol class="steps">
+<li><span data-vi>Trợ lý soạn bản nháp.</span><span data-en>An assistant drafts.</span></li>
+<li><span data-vi>Mở một cuộc trò chuyện mới, đưa bản nháp cùng luật và hồ sơ khách, nhờ duyệt.</span><span data-en>Open a fresh chat, give it the draft together with the rules and the client brief, and ask for a review.</span></li>
+<li><span data-vi>Nếu <strong>đạt</strong>: chuyển cho người dùng cuối, là người duyệt sau cùng.</span><span data-en>If it <strong>passes</strong>: send it to the end user, who is the final reviewer.</span></li>
+<li><span data-vi>Nếu <strong>không đạt</strong>: sửa theo góp ý, rồi nhờ một lượt duyệt độc lập đọc lại.</span><span data-en>If it <strong>fails</strong>: fix it according to the comments, then have an independent review read it again.</span></li>
+<li><span data-vi>Tối đa <strong>ba vòng thất bại</strong>. Sau vòng thứ ba, dừng sửa lặt vặt: đổi kế hoạch (ví dụ chia nhỏ việc, làm rõ nguồn, đổi dàn ý) và làm lại từ đầu.</span><span data-en>At most <strong>three failed rounds</strong>. After the third failure, stop patching: change the plan (for example split the job, clarify sources, change the outline) and redo it from the start.</span></li>
+<li><span data-vi>Lặp lại đến khi một lượt duyệt độc lập đạt. Chỉ sau đó mới gửi cho người dùng cuối.</span><span data-en>Repeat until an independent review passes. Only then send it to the end user.</span></li>
+</ol>
+<div class="callout"><p><span data-vi>Vòng lặp này áp dụng cho cả việc <strong>bảo trì kho</strong> (sửa luật, thêm thủ tục, sửa trang này) lẫn <strong>bản nháp cho một ngày bán hàng</strong> (nghiên cứu, đề xuất, trình bày, thư theo dõi). Luật "một người đọc nội dung gửi khách trước khi khách nhận" vẫn giữ nguyên; vòng duyệt này diễn ra trước bước đó.</span><span data-en>This loop applies both to <strong>maintaining the store</strong> (changing rules, adding procedures, editing this page) and to a <strong>draft for a sales day</strong> (research, proposal, pitch, follow-up). The rule that a person reads client-facing work before the client receives it still holds; this review loop happens before that step.</span></p></div>
+
+<h3><span data-vi>Ai làm gì, theo thứ tự</span><span data-en>Who does what, in order</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Bước</span><span data-en>Step</span></th><th><span data-vi>Ai</span><span data-en>Who</span></th><th><span data-vi>Làm gì</span><span data-en>Does what</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span data-vi>Người điều phối</span><span data-en>Coordinator</span></td><td><span data-vi>Chia việc, giao phần việc.</span><span data-en>Splits the work and assigns parts.</span></td></tr>
+<tr><td>2</td><td><span data-vi>Trợ lý soạn</span><span data-en>Drafting assistant</span></td><td><span data-vi>Đọc, lập dàn ý, viết bản nháp.</span><span data-en>Reads, outlines, writes the draft.</span></td></tr>
+<tr><td>3</td><td><span data-vi>Cuộc trò chuyện mới (độc lập)</span><span data-en>Fresh chat (independent)</span></td><td><span data-vi>Duyệt; trả về đạt hoặc danh sách lỗi.</span><span data-en>Reviews; returns pass or a list of problems.</span></td></tr>
+<tr><td>4</td><td><span data-vi>Trợ lý soạn</span><span data-en>Drafting assistant</span></td><td><span data-vi>Sửa; tối đa ba vòng thất bại, sau đó đổi kế hoạch.</span><span data-en>Fixes; at most three failed rounds, then change the plan.</span></td></tr>
+<tr><td>5</td><td><span data-vi>Người dùng cuối (bạn)</span><span data-en>End user (you)</span></td><td><span data-vi>Duyệt sau cùng.</span><span data-en>Final review.</span></td></tr>
+<tr><td>6</td><td><span data-vi>Người duyệt gửi khách</span><span data-en>Approver for client send</span></td><td><span data-vi>Đọc trước khi khách nhận, theo luật gửi cho khách.</span><span data-en>Reads before the client receives it, under the client-send rule.</span></td></tr>
+</tbody></table></div>
+
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ duyệt độc lập</span><span data-en>Sample prompt · ask for an independent review</span></span>
+<p class="copy-text" id="p-review"><span data-vi>Bạn là người duyệt độc lập, không phải người đã soạn bản này. Hãy đọc rules/COMMON_RULES.md, CLIENT_BRIEF.md, và bản nháp bên dưới. Kiểm tra: (1) có con số, tên, ngày hay cam kết nào không có nguồn mở được không; (2) có bí mật hay thông tin liên hệ cá nhân không; (3) có đủ các mục theo thủ tục không; (4) giá mẫu có được ghi rõ là minh họa không. Kết luận ĐẠT hoặc KHÔNG ĐẠT, và liệt kê mọi lỗi trong một lần, mỗi lỗi kèm chỗ cần sửa. Không tự sửa bản nháp.</span><span data-en>You are an independent reviewer, not the one who drafted this. Read rules/COMMON_RULES.md, CLIENT_BRIEF.md, and the draft below. Check: (1) any number, name, date, or commitment without a source that can be opened; (2) any secret or personal contact details; (3) whether all parts required by the procedure are present; (4) whether sample prices are clearly marked as illustrations. Conclude PASS or FAIL, and list every problem in one pass, each with what to fix. Do not edit the draft yourself.</span></p>
+<button type="button" class="copy-btn" data-target="p-review"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Tính việc trợ lý soạn tự đọc lại là một lượt duyệt độc lập.</span><span data-en>Counting the drafting assistant's own reread as an independent review.</span></li>
+<li><span data-vi>Gửi người dùng cuối trước khi một lượt duyệt độc lập đạt.</span><span data-en>Sending to the end user before an independent review has passed.</span></li>
+<li><span data-vi>Sau ba vòng thất bại vẫn tiếp tục sửa lặt vặt thay vì đổi kế hoạch.</span><span data-en>After three failed rounds, continuing to patch instead of changing the plan.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Trợ lý soạn nói "tôi đã đọc lại và không thấy lỗi". Đã đủ để gửi bạn chưa?</span><span data-en>The drafting assistant says "I reread it and found no errors". Is that enough to send it to you?</span></li>
+<li><span data-vi>Sau ba vòng duyệt không đạt, bước tiếp theo là gì?</span><span data-en>After three failed review rounds, what is the next step?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>docs/agent-work.md</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>docs/agent-work.md</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
+</section>
+
+<section id="s10">
+<h2><span data-vi>10 · Tiết kiệm lượt chữ và bàn giao sang cuộc trò chuyện mới</span><span data-en>10 · Saving tokens and handing off to a new chat</span></h2>
+<p class="lead"><span data-vi>Trợ lý AI đọc lại toàn bộ cuộc trò chuyện mỗi lần bạn hỏi. Cuộc trò chuyện càng dài thì càng tốn. Bài này dạy bốn thói quen và cách bàn giao khi cần mở cuộc trò chuyện mới.</span><span data-en>An AI assistant rereads the whole chat each time you ask. The longer the chat, the more it costs. This lesson teaches four habits and how to hand off when you need a new chat.</span></p>
+<div class="goals"><strong><span data-vi>Sau bài này bạn sẽ:</span><span data-en>After this lesson you will:</span></strong>
+<ul>
+<li><span data-vi>hiểu "lượt chữ" là gì;</span><span data-en>understand what a token is;</span></li>
+<li><span data-vi>áp dụng bốn thói quen tiết kiệm;</span><span data-en>apply the four saving habits;</span></li>
+<li><span data-vi>viết được bản bàn giao bốn dòng.</span><span data-en>write a four-line handoff.</span></li>
+</ul></div>
+
+<h3><span data-vi>Lượt chữ là gì?</span><span data-en>What is a token?</span></h3>
+<p><span data-vi>Trợ lý AI đo lượng chữ bằng đơn vị nhỏ gọi là <strong>lượt chữ</strong> (token), gần bằng một từ hoặc một phần của từ. Mỗi lần trả lời, trợ lý xử lý cả phần chỉ dẫn, tài liệu đã đính kèm, và các câu hỏi đáp trước đó. Vì vậy gửi thừa tài liệu hoặc kéo dài một cuộc trò chuyện làm tốn thêm lượt chữ mà không làm kết quả tốt hơn.</span><span data-en>An AI assistant measures text in small units called <strong>tokens</strong>, roughly a word or part of a word. For each reply, the assistant processes the instructions, the attached material, and the earlier questions and answers. So sending extra material or stretching one chat spends more tokens without making the result better.</span></p>
+
+<h3><span data-vi>Bốn thói quen</span><span data-en>Four habits</span></h3>
+<ol class="steps">
+<li><strong class="t"><span data-vi>Phần cố định ở đầu, phần thay đổi ở cuối</span><span data-en>Fixed part first, changing part last</span></strong><span data-vi>Giữ phần chỉ dẫn cố định bằng cùng từ ngữ ở đầu mỗi yêu cầu tương tự. Khối cố định đó là luật và thông tin công ty. Phần đổi theo từng khách, gồm ngày và nội dung thay đổi, đặt ở cuối. Nếu phần đầu đổi, trợ lý phải đọc lại toàn bộ.</span><span data-en>Keep the standing instructions in the same words at the start of each similar request. That standing block is the rules and the company facts. Put the part that changes per client, including the date and what changed, at the end. If the start changes, the assistant has to reread everything.</span></li>
+<li><strong class="t"><span data-vi>Chỉ đọc bản cần cho việc hiện tại</span><span data-en>Read only what the current job needs</span></strong><span data-vi>Chỉ đọc các đường dẫn việc hiện tại cần. Không nạp cả kho. Ví dụ viết thư theo dõi thì cần luật chung, hồ sơ khách, ghi chú buổi họp và thủ tục thư theo dõi; không cần bài đào tạo hay bảng giá nếu thư không nói về giá.</span><span data-en>Read only the paths the current job needs. Do not load the whole store. For example a follow-up letter needs the shared rules, the client brief, the meeting notes, and the follow-up procedure; it does not need the training lessons or the price table if the letter is not about price.</span></li>
+<li><strong class="t"><span data-vi>Không dán khối dài</span><span data-en>Do not paste long blocks</span></strong><span data-vi>Đừng dán một khối dài vào cuộc trò chuyện, ví dụ cả bản ghi chép một buổi họp dài hay một nhật ký dài. Ghi rõ đường dẫn của bản đó để trợ lý tự mở khi cần.</span><span data-en>Do not paste a long block into the chat, for example a whole long meeting transcript or a long log. Name the path of that file so the assistant can open it when needed.</span></li>
+<li><strong class="t"><span data-vi>Không đổi giữa chừng một việc</span><span data-en>Do not switch in the middle of a job</span></strong><span data-vi>Đổi tập bản đính kèm giữa các cuộc trò chuyện, không đổi giữa một việc. Giữ cùng một trợ lý cho một việc.</span><span data-en>Change which files are attached between chats, not in the middle of one job. Keep the same assistant for one job.</span></li>
+</ol>
+
+<h3><span data-vi>Cuộc trò chuyện dài: viết bản bàn giao</span><span data-en>A long chat: write a handoff</span></h3>
+<p><span data-vi>Khi cuộc trò chuyện đã dài, hoặc bạn chuyển sang việc khác, hãy mở cuộc trò chuyện mới và bắt đầu bằng bản bàn giao <strong>bốn dòng</strong>:</span><span data-en>When a chat has grown long, or you move to another job, open a new chat and start it with a <strong>four-line</strong> handoff:</span></p>
+<ol>
+<li><span data-vi><strong>Việc đã xong</strong></span><span data-en><strong>Work already done</strong></span></li>
+<li><span data-vi><strong>Quyết định</strong> đã chốt</span><span data-en><strong>Decisions</strong> already made</span></li>
+<li><span data-vi><strong>Đường dẫn</strong> các bản liên quan</span><span data-en><strong>Paths</strong> of the related files</span></li>
+<li><span data-vi><strong>Việc còn lại</strong></span><span data-en><strong>Work still left</strong></span></li>
+</ol>
+<p><span data-vi>Không ghi bí mật. Không ghi số điện thoại, địa chỉ thư, hay tên riêng của ai.</span><span data-en>No secrets. No person's phone number, email address, or private name.</span></p>
+<div class="sample"><span class="lbl"><span data-vi>Ví dụ bàn giao</span><span data-en>Example handoff</span></span>
+<p><span data-vi>1. Việc đã xong: bản nghiên cứu khách và dàn ý đề xuất đã được duyệt độc lập.<br>2. Quyết định: đề xuất gói Harbor Standard; giá chỉ ghi là số mẫu.<br>3. Đường dẫn: CLIENT_BRIEF.md, de-xuat-v2.md trong kho khách.<br>4. Việc còn lại: viết đủ sáu mục đề xuất, rồi gửi duyệt độc lập.</span><span data-en>1. Done: the account brief and the proposal outline passed independent review.<br>2. Decisions: propose Harbor Standard; prices stated as sample figures only.<br>3. Paths: CLIENT_BRIEF.md, de-xuat-v2.md in the client store.<br>4. Left: write all six proposal parts, then send for independent review.</span></p></div>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ soạn bản bàn giao</span><span data-en>Sample prompt · ask for a handoff</span></span>
+<p class="copy-text" id="p-handoff"><span data-vi>Cuộc trò chuyện này đã dài. Hãy soạn bản bàn giao bốn dòng cho một cuộc trò chuyện mới: việc đã xong, quyết định, đường dẫn, việc còn lại. Không ghi bí mật, số điện thoại, địa chỉ thư hay tên riêng của ai.</span><span data-en>This chat has grown long. Write a four-line handoff for a new chat: work already done, decisions, paths, work still left. Include no secret, phone number, email address, or private name.</span></p>
+<button type="button" class="copy-btn" data-target="p-handoff"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Đính kèm cả kho cho một việc nhỏ.</span><span data-en>Attaching the whole store for a small job.</span></li>
+<li><span data-vi>Dán cả bản ghi chép dài vào cuộc trò chuyện thay vì ghi đường dẫn.</span><span data-en>Pasting a whole long transcript into the chat instead of naming its path.</span></li>
+<li><span data-vi>Đổi trợ lý hoặc đổi bản đính kèm giữa chừng một việc.</span><span data-en>Switching assistant or attached files in the middle of a job.</span></li>
+<li><span data-vi>Ghi tên riêng, số điện thoại hoặc địa chỉ thư vào bản bàn giao.</span><span data-en>Writing a private name, phone number, or email address in a handoff.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Vì sao phần luật và thông tin công ty nên nằm ở đầu yêu cầu?</span><span data-en>Why should the rules and company facts go at the start of a request?</span></li>
+<li><span data-vi>Bản bàn giao có bốn dòng nào?</span><span data-en>Which four lines does a handoff have?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>docs/token-habits.md</code>, <code>docs/agent-work.md</code>.</span><span data-en>Sources in the store: <code>docs/token-habits.md</code>, <code>docs/agent-work.md</code>.</span></p>
+</section>
+
+<section id="s11">
+<h2><span data-vi>11 · Công cụ cần có trước khi áp dụng</span><span data-en>11 · Tools needed before applying sale-memory</span></h2>
+<p class="lead"><span data-vi>Khi một trợ lý AI làm việc trên máy tính với kho, nó cần vài công cụ để chạy bước kiểm tra của kho. Bài này giải thích bằng lời thường; bạn không cần tự gõ lệnh, nhưng nên hiểu trợ lý đang làm gì.</span><span data-en>When an AI assistant works with the store on a computer, it needs a few tools to run the store's check. This lesson explains it in plain words; you do not need to type commands yourself, but you should understand what the assistant is doing.</span></p>
+
+<h3><span data-vi>Bước kiểm tra của kho là gì?</span><span data-en>What is the store's check?</span></h3>
+<p><span data-vi>Kho có một bước kiểm tra tự động, chạy bằng lệnh <code>sh scripts/check.sh</code>. Nó soát xem các bản bắt buộc có còn đủ không, các liên kết giữa các bản có trỏ đúng không, các bản chính có đủ hai phần tiếng Việt và tiếng Anh không, và có lỡ lưu bí mật hay địa chỉ thư thật không. Nếu có lỗi, nó báo để sửa trước khi lưu.</span><span data-en>The store has an automatic check, run with the command <code>sh scripts/check.sh</code>. It looks at whether the required files are still present, whether links between files point to the right place, whether the main files have both Vietnamese and English parts, and whether a secret or real email address was saved by mistake. If something is wrong, it reports it so it can be fixed before saving.</span></p>
+
+<h3><span data-vi>Ba công cụ</span><span data-en>Three tools</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Công cụ</span><span data-en>Tool</span></th><th><span data-vi>Để làm gì</span><span data-en>What for</span></th><th><span data-vi>Có sẵn không?</span><span data-en>Already there?</span></th></tr></thead>
+<tbody>
+<tr><td><code>sh</code></td><td><span data-vi>Trình chạy lệnh, dùng để chạy bước kiểm tra.</span><span data-en>The command runner used to run the check.</span></td><td><span data-vi>Có sẵn trên macOS và Linux. Trên Windows, dùng trình chạy lệnh trong Git Bash đi kèm Git for Windows.</span><span data-en>Built in on macOS and Linux. On Windows, use the command runner inside Git Bash that comes with Git for Windows.</span></td></tr>
+<tr><td><code>git</code></td><td><span data-vi>Công cụ quản lý phiên bản mà GitHub dựa vào; GitHub Desktop dùng nó ở bên dưới.</span><span data-en>The version-control tool GitHub is built on; GitHub Desktop uses it underneath.</span></td><td><span data-vi>Có thể chưa có; cài từ trang chính thức của Git nếu thiếu.</span><span data-en>May be missing; install it from Git's official site if so.</span></td></tr>
+<tr><td><code>gitleaks</code></td><td><span data-vi>Công cụ dò bí mật bị lưu nhầm trong kho.</span><span data-en>A tool that finds secrets saved in the store by mistake.</span></td><td><span data-vi>Thường chưa có; nếu thiếu, bước kiểm tra báo phần dò bí mật chưa chạy.</span><span data-en>Usually missing; if so, the check reports that the secret scan did not run.</span></td></tr>
+</tbody></table></div>
+
+<h3><span data-vi>Trợ lý làm theo thứ tự nào?</span><span data-en>In which order does the assistant work?</span></h3>
+<ol class="steps">
+<li><span data-vi>Đọc hướng dẫn công cụ trong <code>docs/requirements.md</code>.</span><span data-en>Read the tools guide in <code>docs/requirements.md</code>.</span></li>
+<li><span data-vi>Kiểm tra từng công cụ đã có trên máy chưa.</span><span data-en>Check whether each tool is already on the computer.</span></li>
+<li><span data-vi>Chỉ cài phần còn thiếu, theo hướng dẫn cho đúng hệ điều hành (macOS, Linux, hoặc Windows).</span><span data-en>Install only what is missing, following the instructions for the right system (macOS, Linux, or Windows).</span></li>
+<li><span data-vi>Chạy bước kiểm tra. Nếu kết quả báo phần dò bí mật chưa chạy, nghĩa là <code>gitleaks</code> vẫn chưa có.</span><span data-en>Run the check. If the result says the secret scan did not run, <code>gitleaks</code> is still missing.</span></li>
+<li><span data-vi>Báo lại kết quả cho bạn; chỉ áp dụng thay đổi khi bước kiểm tra đạt.</span><span data-en>Report the result to you; apply changes only when the check passes.</span></li>
+</ol>
+<div class="warn callout"><p><span data-vi>Các lệnh cài trong hướng dẫn lấy từ trang chính thức ngày 18/12/2026 nhưng chưa được chạy lại khi viết, và Windows chưa được chạy thử. Vì vậy trợ lý nên kiểm tra lại từng lệnh trước khi dùng, và báo bạn nếu lệnh không chạy.</span><span data-en>The install commands in the guide come from official pages on 18 Dec 2026 but were not run again when it was written, and Windows was not tried. So the assistant should re-check each command before using it, and tell you if a command does not work.</span></p></div>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nhờ chuẩn bị công cụ</span><span data-en>Sample prompt · ask to prepare the tools</span></span>
+<p class="copy-text" id="p-req"><span data-vi>Trước khi làm việc với kho sale-memory, hãy đọc docs/requirements.md. Kiểm tra máy này đã có sh, git và gitleaks chưa. Liệt kê công cụ còn thiếu và cách cài cho hệ điều hành của máy này, nhưng hỏi tôi trước khi cài bất cứ thứ gì. Sau đó chạy sh scripts/check.sh và báo kết quả từng phần.</span><span data-en>Before working with the sale-memory store, read docs/requirements.md. Check whether this computer has sh, git, and gitleaks. List any missing tool and how to install it for this computer's system, but ask me before installing anything. Then run sh scripts/check.sh and report each part of the result.</span></p>
+<button type="button" class="copy-btn" data-target="p-req"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Bỏ qua bước kiểm tra vì nghĩ kho không có gì để kiểm.</span><span data-en>Skipping the check because the store seems to have nothing to check.</span></li>
+<li><span data-vi>Thấy kết quả báo phần dò bí mật chưa chạy mà vẫn coi là đạt.</span><span data-en>Seeing that the secret scan did not run and still treating the check as passed.</span></li>
+<li><span data-vi>Dùng lệnh cài mà không kiểm lại, dù các lệnh đó chưa được chạy lại khi viết hướng dẫn.</span><span data-en>Using an install command without re-checking it, although the commands were not run again when the guide was written.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Nếu bước kiểm tra báo phần dò bí mật chưa chạy, điều đó nghĩa là gì?</span><span data-en>If the check says the secret scan did not run, what does that mean?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>docs/requirements.md</code>, <code>scripts/check.sh</code>, <code>AGENTS.md</code>.</span><span data-en>Sources in the store: <code>docs/requirements.md</code>, <code>scripts/check.sh</code>, <code>AGENTS.md</code>.</span></p>
+</section>
+
+<section id="s12">
+<h2><span data-vi>12 · Một ngày bán hàng mẫu</span><span data-en>12 · A worked sales day</span></h2>
+<p class="lead"><span data-vi>Bài này ghép mọi bài trước vào một ngày làm việc: từ nghiên cứu khách, buổi tìm hiểu, đề xuất, trình bày, thư theo dõi, đến lưu lên GitHub. Toàn bộ tình huống là <strong>ví dụ mẫu</strong>.</span><span data-en>This lesson puts all earlier lessons into one working day: from account research, discovery, proposal, pitch, and follow-up, to saving on GitHub. The whole situation is a <strong>sample</strong>.</span></p>
+<div class="sample"><span class="lbl"><span data-vi>Tình huống mẫu</span><span data-en>Sample situation</span></span>
+<p><span data-vi>Bạn làm kinh doanh cho Example Harbor Co. (công ty mẫu), chuyên hỗ trợ logistics, quản lý kho và vận hành chuỗi cung ứng cho doanh nghiệp vừa và nhỏ. Hôm nay bạn chuẩn bị cho một khách mới: một công ty phân phối giả định, đang muốn thuê ngoài một phần việc vận hành kho. Kho riêng của khách đã được mở ở chế độ riêng tư. Người liên quan phía khách chỉ được ghi theo vai trò: người mua, tài chính, vận hành.</span><span data-en>You work in sales for Example Harbor Co. (the sample company), which provides support logistics, warehouse management, and supply-chain operations for small and medium businesses. Today you prepare for a new client: a fictional distribution company that wants to outsource part of its warehouse operations. The client's private store has already been opened. People on the client side are recorded by role only: buyer, finance, operations.</span></p></div>
+
+<ol class="steps day">
+<li><strong class="t"><span class="time">08:30</span><span data-vi>Bắt đầu cuộc trò chuyện</span><span data-en>Start the chat</span></strong>
+<p><span data-vi>Mở Claude, bảo đảm trợ lý đọc được <code>AGENTS.md</code>, luật chung, phần công ty, và hồ sơ khách. Dùng câu mẫu mở đầu ở bài 03. Đọc câu trả lời: trợ lý có nêu đúng ba luật quan trọng không, có phân biệt điều đã biết với điều chưa rõ không?</span><span data-en>Open Claude and make sure the assistant can read <code>AGENTS.md</code>, the shared rules, the company material, and the client brief. Use the opening prompt from lesson 03. Read the answer: does the assistant name the three key rules correctly, and does it separate what is known from what is unclear?</span></p></li>
+
+<li><strong class="t"><span class="time">09:00</span><span data-vi>Nghiên cứu khách</span><span data-en>Account research</span></strong>
+<p><span data-vi>Nhờ trợ lý làm theo thủ tục <code>account-research</code>, chỉ dùng sự kiện công khai bạn đã có và ghi chú trong kho khách.</span><span data-en>Ask the assistant to follow <code>account-research</code>, using only public facts you already have and notes in the client store.</span></p>
+<div class="card">
+<span class="skill"><span data-vi>Câu mẫu · nghiên cứu khách</span><span data-en>Sample prompt · account research</span></span>
+<p class="copy-text" id="p-day-ar"><span data-vi>Theo skills/account-research, lập bản nghiên cứu cho khách này với năm mục: Tài khoản, Họ làm gì, Vì sao đáng nói chuyện, Câu hỏi còn mở, Nguồn. Chỉ dùng thông tin công khai tôi đã cung cấp và ghi chú trong kho khách. Mỗi ý trong "Vì sao đáng nói chuyện" ghi nguồn. Điều chưa biết thì ghi "chưa rõ". Không thêm tên người.</span><span data-en>Following skills/account-research, prepare the account brief for this client with five parts: Account, What they do, Why they might buy, Open questions, Sources. Use only the public information I provided and the notes in the client store. Give a source for each point under "Why they might buy". Where something is unknown, write "not yet known". Add no person's name.</span></p>
+<button type="button" class="copy-btn" data-target="p-day-ar"><span data-vi>Sao chép</span><span data-en>Copy</span></button>
+</div>
+<div class="sample"><span class="lbl"><span data-vi>Kết quả mẫu (rút gọn)</span><span data-en>Sample result (shortened)</span></span>
+<p><span data-vi><strong>Tài khoản</strong>: công ty phân phối giả định; ngành phân phối; quy mô: chưa rõ.<br><strong>Họ làm gì</strong>: phân phối hàng cho cửa hàng bán lẻ trong nước (nguồn: trang công ty công khai).<br><strong>Vì sao đáng nói chuyện</strong>: khách đang muốn thuê ngoài một phần vận hành kho (nguồn: ghi chú trong kho khách).<br><strong>Câu hỏi còn mở</strong>: số lượng mặt hàng trong kho? Báo cáo hiện làm bằng cách nào? Ai duyệt ngân sách (theo vai trò)?<br><strong>Nguồn</strong>: trang công ty công khai; CLIENT_BRIEF.md.</span><span data-en><strong>Account</strong>: fictional distribution company; distribution sector; size: not yet known.<br><strong>What they do</strong>: distributes goods to domestic retail stores (source: public company site).<br><strong>Why they might buy</strong>: the client wants to outsource part of its warehouse operations (source: notes in the client store).<br><strong>Open questions</strong>: how many items in the warehouse? How are reports made today? Who approves the budget (by role)?<br><strong>Sources</strong>: public company site; CLIENT_BRIEF.md.</span></p></div></li>
+
+<li><strong class="t"><span class="time">10:30</span><span data-vi>Buổi tìm hiểu nhu cầu và cập nhật hồ sơ khách</span><span data-en>Discovery meeting and updating the client brief</span></strong>
+<p><span data-vi>Trong buổi gặp, hỏi các câu hỏi còn mở. Sau buổi gặp, cập nhật <code>CLIENT_BRIEF.md</code>: giai đoạn thương thảo, vướng mắc, ghi chú buổi họp có ghi ngày, câu hỏi còn mở. Chỉ ghi vai trò, không ghi tên hay thông tin liên hệ. Lưu kèm ghi chú, ví dụ "Cập nhật hồ sơ sau buổi tìm hiểu".</span><span data-en>In the meeting, ask the open questions. After the meeting, update <code>CLIENT_BRIEF.md</code>: deal stage, pain points, dated meeting notes, open questions. Write roles only, no names or contact details. Save with a note, for example "Update brief after discovery".</span></p></li>
+
+<li><strong class="t"><span class="time">13:30</span><span data-vi>Soạn đề xuất</span><span data-en>Draft the proposal</span></strong>
+<p><span data-vi>Xin dàn ý trước (câu mẫu ở bài 04), sửa dàn ý, rồi mới xin bản đầy đủ theo <code>proposal-and-rfp</code>.</span><span data-en>Ask for an outline first (sample prompt in lesson 04), fix the outline, and only then ask for the full draft following <code>proposal-and-rfp</code>.</span></p>
+<div class="sample"><span class="lbl"><span data-vi>Dàn ý đề xuất mẫu</span><span data-en>Sample proposal outline</span></span>
+<p><span data-vi>1. <strong>Người đọc</strong>: vai trò vận hành và tài chính; quan tâm chi phí và độ đều của báo cáo.<br>2. <strong>Nhu cầu</strong>: thuê ngoài một phần vận hành kho; muốn báo cáo định kỳ (nguồn: ghi chú buổi tìm hiểu). Giả định chưa kiểm chứng: khối lượng hàng ổn định quanh năm.<br>3. <strong>Gói đề xuất</strong>: Harbor Standard, cho vận hành ổn định; phạm vi mô tả bằng lời.<br>4. <strong>Ghi chú giá</strong>: mức tham chiếu mẫu theo company/PRODUCTS_AND_PRICING.md; đây là minh họa, không phải báo giá chốt.<br>5. <strong>Bước tiếp</strong>: gửi bản trình bày; người phụ trách duyệt trước khi gửi khách.<br>6. <strong>Chưa gồm</strong>: tùy biến ngoài gói, chiết khấu, điều khoản mức dịch vụ chưa duyệt.</span><span data-en>1. <strong>Reader</strong>: operations and finance roles; care about cost and steady reporting.<br>2. <strong>Need</strong>: outsource part of warehouse operations; wants periodic reports (source: discovery notes). Unverified assumption: goods volume is steady all year.<br>3. <strong>Offer</strong>: Harbor Standard, for steady operations; scope described in words.<br>4. <strong>Price note</strong>: sample reference level per company/PRODUCTS_AND_PRICING.md; an illustration, not a firm quote.<br>5. <strong>Next step</strong>: send the pitch; the owner approves before the client send.<br>6. <strong>Not included</strong>: custom work outside the package, discounts, unapproved service-level terms.</span></p></div></li>
+
+<li><strong class="t"><span class="time">15:00</span><span data-vi>Dàn ý trình bày</span><span data-en>Pitch outline</span></strong>
+<div class="sample"><span class="lbl"><span data-vi>Dàn ý sáu dòng mẫu</span><span data-en>Sample six-line outline</span></span>
+<p><span data-vi>1. <strong>Chúng ta là ai</strong>: Example Harbor Co. hỗ trợ logistics và vận hành kho với quy trình chuẩn hóa và báo cáo định kỳ (nguồn: company/PROFILE.md, dữ liệu mẫu).<br>2. <strong>Tình hình của họ</strong>: khách muốn thuê ngoài một phần vận hành kho và cần báo cáo định kỳ.<br>3. <strong>Gói</strong>: Harbor Standard phù hợp với vận hành ổn định.<br>4. <strong>Cách làm việc</strong>: hợp đồng khung, phụ lục theo gói, đội vận hành theo ca.<br>5. <strong>Số mẫu</strong>: xem company/PRODUCTS_AND_PRICING.md; các con số là minh họa.<br>6. <strong>Điều cần quyết</strong>: thống nhất buổi làm rõ phạm vi tiếp theo.</span><span data-en>1. <strong>Who we are</strong>: Example Harbor Co. supports logistics and warehouse operations with standardised processes and periodic reporting (source: company/PROFILE.md, sample data).<br>2. <strong>Their situation</strong>: the client wants to outsource part of its warehouse operations and needs periodic reports.<br>3. <strong>Offer</strong>: Harbor Standard fits steady operations.<br>4. <strong>How we work</strong>: master agreement, package addenda, shift-based operations team.<br>5. <strong>Sample figures</strong>: see company/PRODUCTS_AND_PRICING.md; the figures are illustrations.<br>6. <strong>Ask</strong>: agree on the next scoping session.</span></p></div></li>
+
+<li><strong class="t"><span class="time">16:00</span><span data-vi>Thư theo dõi</span><span data-en>Follow-up letter</span></strong>
+<div class="sample"><span class="lbl"><span data-vi>Thư theo dõi mẫu</span><span data-en>Sample follow-up letter</span></span>
+<p><span data-vi><strong>Chủ đề</strong>: Tóm tắt buổi tìm hiểu về vận hành kho<br><strong>Tóm tắt</strong>: Cảm ơn quý công ty đã dành thời gian. Trong buổi gặp, hai bên đã trao đổi về nhu cầu thuê ngoài một phần vận hành kho và mong muốn có báo cáo định kỳ.<br><strong>Việc đã thống nhất</strong>: Bên chúng tôi gửi đề xuất và dàn ý trình bày để quý công ty xem xét.<br><strong>Câu hỏi còn mở</strong>: Số lượng mặt hàng trong kho hiện tại? Báo cáo tồn kho hiện được làm theo cách nào?</span><span data-en><strong>Subject</strong>: Summary of our discovery meeting on warehouse operations<br><strong>Recap</strong>: Thank you for your time. In the meeting, both sides discussed the need to outsource part of the warehouse operations and the wish for periodic reports.<br><strong>Agreed next steps</strong>: We will send a proposal and a pitch outline for your review.<br><strong>Open questions</strong>: How many items are in the warehouse today? How are stock reports prepared now?</span></p></div></li>
+
+<li><strong class="t"><span class="time">16:30</span><span data-vi>Kiểm tra và duyệt độc lập</span><span data-en>Check and independent review</span></strong>
+<p><span data-vi>Tự kiểm theo bài 05: mọi con số có nguồn chưa, giá có ghi là mẫu chưa. Sau đó mở một cuộc trò chuyện mới để duyệt độc lập (câu mẫu ở bài 09). Nếu không đạt, sửa và duyệt lại; sau ba vòng thất bại thì đổi kế hoạch và làm lại. Khi lượt duyệt độc lập đạt, bạn là người dùng cuối đọc lần cuối.</span><span data-en>Check yourself as in lesson 05: does every number have a source, are prices marked as samples? Then open a fresh chat for an independent review (sample prompt in lesson 09). If it fails, fix and review again; after three failed rounds, change the plan and redo. When an independent review passes, you as the end user read it one last time.</span></p></li>
+
+<li><strong class="t"><span class="time">17:00</span><span data-vi>Làm bản gửi khách và xin duyệt gửi</span><span data-en>Make client copies and ask for send approval</span></strong>
+<p><span data-vi>Từ bản Markdown đã duyệt, một người làm đề xuất Word hoặc PDF và trang chiếu PowerPoint (bài 08). So lại với bản gốc. Người duyệt đọc bản sẽ gửi trước khi khách nhận. Chạy danh sách kiểm ở bài 13.</span><span data-en>From the approved Markdown, a person makes the Word or PDF proposal and the PowerPoint slides (lesson 08). Compare them with the source. The approver reads what will be sent before the client receives it. Run the checklist in lesson 13.</span></p></li>
+
+<li><strong class="t"><span class="time">17:30</span><span data-vi>Lưu lên GitHub</span><span data-en>Save to GitHub</span></strong>
+<p><span data-vi>Lưu các bản Markdown đã duyệt vào kho riêng của khách theo <code>save-to-github</code>, mỗi lần lưu có ghi chú ngắn. Nếu thay đổi quan trọng, lưu vào nhánh mới và gửi yêu cầu duyệt (bài 01). Nếu cuộc trò chuyện đã dài, nhờ soạn bản bàn giao bốn dòng trước khi kết thúc ngày.</span><span data-en>Save the approved Markdown files to the client's private store following <code>save-to-github</code>, each save with a short note. For an important change, save to a new branch and open a review request (lesson 01). If the chat has grown long, ask for a four-line handoff before ending the day.</span></p></li>
+</ol>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Bỏ qua bước xin dàn ý đề xuất trước khi viết bản đầy đủ.</span><span data-en>Skipping the proposal outline before writing the full draft.</span></li>
+<li><span data-vi>Ghi tên người phía khách vào hồ sơ khách thay vì ghi vai trò.</span><span data-en>Writing the names of people on the client side in the client brief instead of roles.</span></li>
+<li><span data-vi>Lưu bản chưa qua duyệt độc lập lên kho khách.</span><span data-en>Saving a draft to the client store before it has passed independent review.</span></li>
+</ul>
+<h3><span data-vi>Tự kiểm tra</span><span data-en>Check yourself</span></h3>
+<ul>
+<li><span data-vi>Trong ngày mẫu, bước nào diễn ra trước khi bạn đọc lần cuối với vai trò người dùng cuối?</span><span data-en>In the sample day, which step happens before you read the work as the end user?</span></li>
+<li><span data-vi>Vì sao dàn ý đề xuất mẫu ghi giá là "minh họa"?</span><span data-en>Why does the sample proposal outline call the price an "illustration"?</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>training/04-daily-sales-workflows.md</code>, năm thủ tục trong <code>skills/</code>, <code>templates/client-repo/CLIENT_BRIEF.md</code>, <code>company/</code>.</span><span data-en>Sources in the store: <code>training/04-daily-sales-workflows.md</code>, the five procedures in <code>skills/</code>, <code>templates/client-repo/CLIENT_BRIEF.md</code>, <code>company/</code>.</span></p>
+</section>
+
+<section id="s13">
+<h2><span data-vi>13 · Riêng tư và kiểm tra trước khi gửi</span><span data-en>13 · Privacy and the pre-send check</span></h2>
+<p class="lead"><span data-vi>Những gì không được đưa vào GitHub hay vào cuộc trò chuyện với trợ lý AI, và danh sách kiểm trước khi gửi.</span><span data-en>What must not go into GitHub or into a chat with the AI assistant, and the checklist before sending.</span></p>
+
+<h3><span data-vi>Không đưa vào kho hoặc cuộc trò chuyện</span><span data-en>Keep out of the store and the chat</span></h3>
+<div class="tbl"><table>
+<thead><tr><th><span data-vi>Loại</span><span data-en>Kind</span></th><th><span data-vi>Ví dụ</span><span data-en>Examples</span></th><th><span data-vi>Làm gì thay thế</span><span data-en>What to do instead</span></th></tr></thead>
+<tbody>
+<tr><td><span data-vi>Bí mật đăng nhập và mã truy cập</span><span data-en>Login secrets and access keys</span></td><td><span data-vi>Mật khẩu, mã đăng nhập, khóa truy cập của tài khoản hay công cụ.</span><span data-en>Passwords, login codes, access keys for an account or tool.</span></td><td><span data-vi>Không dán vào đâu cả; nếu cần chia sẻ quyền, nhờ người phụ trách cấp quyền trực tiếp.</span><span data-en>Do not paste them anywhere; if access must be shared, ask the owner to grant it directly.</span></td></tr>
+<tr><td><span data-vi>Thông tin liên hệ cá nhân</span><span data-en>Personal contact details</span></td><td><span data-vi>Số điện thoại, địa chỉ thư, tên riêng của người phía khách.</span><span data-en>A phone number, email address, or private name of someone on the client side.</span></td><td><span data-vi>Ghi vai trò: người mua, tài chính, vận hành.</span><span data-en>Write the role: buyer, finance, operations.</span></td></tr>
+<tr><td><span data-vi>Giá chưa được duyệt nội bộ</span><span data-en>Prices not yet approved internally</span></td><td><span data-vi>Mức chiết khấu đang bàn, giá tùy biến chưa chốt.</span><span data-en>A discount under discussion, a custom price not yet settled.</span></td><td><span data-vi>Ghi [cần xác nhận] và hỏi người phụ trách.</span><span data-en>Write [to confirm] and ask the owner.</span></td></tr>
+<tr><td><span data-vi>Hai khách trong một bản</span><span data-en>Two clients in one file</span></td><td><span data-vi>Ghi chú của khách A lẫn vào bản của khách B.</span><span data-en>Notes about client A mixed into client B's file.</span></td><td><span data-vi>Mỗi bản, mỗi kho chỉ một khách.</span><span data-en>One client per file and per store.</span></td></tr>
+</tbody></table></div>
+<div class="callout"><p><span data-vi>Khi cần một địa chỉ thư làm ví dụ, chỉ dùng tên miền mẫu như <code>example.com</code>.</span><span data-en>When you need an email address as an example, use only a sample domain such as <code>example.com</code>.</span></p></div>
+
+<h3><span data-vi>Danh sách kiểm trước khi gửi</span><span data-en>Pre-send checklist</span></h3>
+<div class="checks">
+<label><input type="checkbox"><span><span data-vi>Không còn bí mật đăng nhập hay mã truy cập.</span><span data-en>No login secret or access key remains.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Không còn thông tin liên hệ cá nhân; người liên quan chỉ ghi theo vai trò.</span><span data-en>No personal contact details remain; people are written by role only.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Mỗi bản chỉ có một khách.</span><span data-en>Each file has only one client.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Mọi con số, tên, ngày, cam kết đều có nguồn mở được.</span><span data-en>Every number, name, date, and commitment has a source that can be opened.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Giá mẫu được ghi rõ là minh họa; chỉ dùng giá đã được nội bộ duyệt.</span><span data-en>Sample prices are clearly marked as illustrations; only internally approved prices are used.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Bản nháp có đủ các mục theo thủ tục.</span><span data-en>The draft has every part required by the procedure.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Một lượt duyệt độc lập trong cuộc trò chuyện mới đã đạt.</span><span data-en>An independent review in a fresh chat has passed.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Bản Office khớp với bản Markdown đã duyệt.</span><span data-en>The Office file matches the approved Markdown.</span></span></label>
+<label><input type="checkbox"><span><span data-vi>Một người đã đọc bản sẽ gửi trước khi khách nhận.</span><span data-en>A person has read what will be sent before the client receives it.</span></span></label>
+</div>
+<h3><span data-vi>Nếu lỡ lưu thông tin nhạy cảm</span><span data-en>If sensitive information was saved by mistake</span></h3>
+<p><span data-vi>Báo ngay người phụ trách kho. Đừng tự viết lại lịch sử hay xóa kho. Nếu đó là mật khẩu hay mã truy cập, người phụ trách sẽ cho đổi mã đó, vì xóa bản không làm mã cũ an toàn trở lại.</span><span data-en>Tell the store owner at once. Do not rewrite history or delete the store yourself. If it was a password or access key, the owner will have it changed, because deleting the file does not make the old key safe again.</span></p>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Dán mật khẩu hoặc mã truy cập vào cuộc trò chuyện với trợ lý AI.</span><span data-en>Pasting a password or access key into a chat with the AI assistant.</span></li>
+<li><span data-vi>Ghi thông tin của hai khách vào cùng một bản.</span><span data-en>Putting two clients' information in the same file.</span></li>
+<li><span data-vi>Bỏ qua danh sách kiểm vì bản nháp trông đã sạch.</span><span data-en>Skipping the checklist because the draft already looks clean.</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span><span data-en>Sources in the store: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span></p>
+</section>
+
+<section id="s14">
+<h2><span data-vi>14 · Từ vựng, câu mẫu, và hỏi đáp</span><span data-en>14 · Glossary, sample prompts, and FAQ</span></h2>
+
+<h3><span data-vi>Từ vựng</span><span data-en>Glossary</span></h3>
+<dl class="gloss">
+<dt>repo</dt><dd><span data-vi>Kho tài liệu trên GitHub, như một tủ hồ sơ.</span><span data-en>A document store on GitHub, like a filing cabinet.</span></dd>
+<dt>Base · <span data-vi>nền chung</span><span data-en>Base</span></dt><dd><span data-vi>Kho <code>sale-memory</code>, nơi giữ luật chung và nội dung dùng chung.</span><span data-en>The <code>sale-memory</code> store, which holds the shared rules and shared content.</span></dd>
+<dt><span data-vi>Kho khách</span><span data-en>Client store</span></dt><dd><span data-vi>Kho riêng tư cho một khách, kế thừa nền chung.</span><span data-en>A private store for one client, inheriting the Base.</span></dd>
+<dt>Markdown</dt><dd><span data-vi>Văn bản thuần có vài dấu định dạng đơn giản; là nguồn chuẩn của mọi tài liệu.</span><span data-en>Plain text with a few simple formatting marks; the source of truth for every document.</span></dd>
+<dt>commit · <span data-vi>lần lưu</span><span data-en>save</span></dt><dd><span data-vi>Một lần lưu có ghi chú ai đổi gì, lúc nào.</span><span data-en>A save with a note of who changed what and when.</span></dd>
+<dt><span data-vi>Nhánh</span><span data-en>Branch</span></dt><dd><span data-vi>Dòng làm việc tách khỏi bản chính để thử trước khi gộp.</span><span data-en>A working line split from the main copy to try changes before merging.</span></dd>
+<dt>pull request · <span data-vi>yêu cầu duyệt</span><span data-en>review request</span></dt><dd><span data-vi>Gửi thay đổi cho người khác xem trước khi vào bản chính.</span><span data-en>Sending a change for someone to review before it joins the main copy.</span></dd>
+<dt><span data-vi>Gộp</span><span data-en>Merge</span></dt><dd><span data-vi>Đưa thay đổi đã duyệt từ nhánh vào bản chính.</span><span data-en>Bringing an approved change from a branch into the main copy.</span></dd>
+<dt>GitHub Desktop</dt><dd><span data-vi>Ứng dụng GitHub trên máy tính, thao tác bằng chuột.</span><span data-en>The GitHub app on your computer, used with the mouse.</span></dd>
+<dt><span data-vi>Thủ tục</span><span data-en>Procedure (skill)</span></dt><dd><span data-vi>Các bước đã ghi lại cho một việc lặp lại, nằm trong <code>skills/</code>.</span><span data-en>Written steps for a repeating job, kept under <code>skills/</code>.</span></dd>
+<dt><span data-vi>Khung mẫu</span><span data-en>Template</span></dt><dd><span data-vi>Bản khởi đầu có sẵn trong <code>templates/</code>, ví dụ hồ sơ khách còn trống.</span><span data-en>A ready starter file under <code>templates/</code>, for example the blank client brief.</span></dd>
+<dt><span data-vi>Hồ sơ khách</span><span data-en>Client brief</span></dt><dd><span data-vi><code>CLIENT_BRIEF.md</code>: sự kiện về một khách, ghi trong kho của khách đó.</span><span data-en><code>CLIENT_BRIEF.md</code>: facts about one client, kept in that client's store.</span></dd>
+<dt><span data-vi>Người điều phối</span><span data-en>Coordinator</span></dt><dd><span data-vi>Trợ lý chia việc cho các trợ lý khác và gom kết quả; không tự duyệt bài của mình.</span><span data-en>The assistant that splits work among other assistants and gathers results; it does not review its own work.</span></dd>
+<dt><span data-vi>Duyệt độc lập</span><span data-en>Independent review</span></dt><dd><span data-vi>Lượt đọc trong một cuộc trò chuyện mới, không phải trợ lý đã soạn.</span><span data-en>A reading in a fresh chat, not by the assistant that drafted.</span></dd>
+<dt><span data-vi>Người dùng cuối</span><span data-en>End user</span></dt><dd><span data-vi>Bạn, người duyệt sau cùng sau khi lượt duyệt độc lập đã đạt.</span><span data-en>You, the final reviewer after an independent review has passed.</span></dd>
+<dt><span data-vi>Lượt chữ</span><span data-en>Token</span></dt><dd><span data-vi>Đơn vị trợ lý AI dùng để đo lượng chữ.</span><span data-en>The unit an AI assistant uses to measure text.</span></dd>
+<dt><span data-vi>Bàn giao</span><span data-en>Handoff</span></dt><dd><span data-vi>Bốn dòng mở đầu cuộc trò chuyện mới: việc đã xong, quyết định, đường dẫn, việc còn lại.</span><span data-en>Four lines that open a new chat: work done, decisions, paths, work left.</span></dd>
+<dt>RFP · <span data-vi>hồ sơ mời thầu</span><span data-en>request for proposal</span></dt><dd><span data-vi>Yêu cầu chính thức của khách mời các nhà cung cấp gửi đề xuất.</span><span data-en>A client's formal request inviting suppliers to send proposals.</span></dd>
+<dt><span data-vi>Bước kiểm tra</span><span data-en>Check (gate)</span></dt><dd><span data-vi>Bước kiểm tra tự động của kho, <code>sh scripts/check.sh</code>.</span><span data-en>The store's automatic check, <code>sh scripts/check.sh</code>.</span></dd>
+</dl>
+
+<h3><span data-vi>Câu mẫu theo từng việc</span><span data-en>Sample prompts by job</span></h3>
+<p><span data-vi>Sao chép và chỉnh theo việc của bạn. Luôn giữ phần luật và thông tin công ty ở đầu, phần riêng của khách ở cuối.</span><span data-en>Copy and adapt to your job. Always keep the rules and company facts at the start, and the client-specific part at the end.</span></p>
+<div class="card"><span class="skill">account-research</span>
+<p class="copy-text" id="p-ar"><span data-vi>Tóm tắt đã biết gì và còn thiếu gì về khách, chỉ từ ghi chú đã có, không thêm tên người.</span><span data-en>Summarize what is known and what is missing about the account, using only the notes already on record, and add no person's name.</span></p>
+<button type="button" class="copy-btn" data-target="p-ar"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
+<div class="card"><span class="skill">proposal-and-rfp</span>
+<p class="copy-text" id="p-pr"><span data-vi>Soạn đề xuất từ hồ sơ khách đã có, không thêm tên người.</span><span data-en>Draft a proposal from the client facts on record, and add no person's name.</span></p>
+<button type="button" class="copy-btn" data-target="p-pr"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
+<div class="card"><span class="skill">pitch-deck</span>
+<p class="copy-text" id="p-pd"><span data-vi>Dựng dàn ý thuyết trình sáu dòng từ hồ sơ khách đã có.</span><span data-en>Build a six-line pitch outline from the client facts on record.</span></p>
+<button type="button" class="copy-btn" data-target="p-pd"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
+<div class="card"><span class="skill">follow-up-email</span>
+<p class="copy-text" id="p-fe"><span data-vi>Viết thư theo dõi sau cuộc họp, không thêm tên người.</span><span data-en>Write a follow-up letter after the meeting, and add no person's name.</span></p>
+<button type="button" class="copy-btn" data-target="p-fe"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
+<div class="card"><span class="skill">save-to-github</span>
+<p class="copy-text" id="p-sg"><span data-vi>Nói bản viết nào đã được duyệt để lưu lên GitHub.</span><span data-en>Say which approved file to save.</span></p>
+<button type="button" class="copy-btn" data-target="p-sg"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+
+<div class="faq">
+<h3><span data-vi>Hỏi đáp</span><span data-en>FAQ</span></h3>
+<h3><span data-vi>Tôi không biết kỹ thuật. Tôi có phải gõ lệnh không?</span><span data-en>I am not technical. Do I have to type commands?</span></h3>
+<p><span data-vi>Không. Bạn làm việc trên trang web GitHub hoặc trong GitHub Desktop bằng chuột (bài 01). Việc chạy bước kiểm tra bằng lệnh thường để trợ lý AI hoặc người phụ trách kho làm.</span><span data-en>No. You work on the GitHub website or in GitHub Desktop with the mouse (lesson 01). Running the check by command is usually left to the AI assistant or the store owner.</span></p>
+<h3><span data-vi>Tôi dùng ChatGPT hoặc Gemini, không dùng Claude, có được không?</span><span data-en>I use ChatGPT or Gemini, not Claude. Is that fine?</span></h3>
+<p><span data-vi>Được. Claude là trợ lý chính, nhưng cách làm giống nhau: đưa đủ ba nguồn (luật nền chung, sự kiện kho khách, thủ tục theo việc), giao việc rõ, rồi kiểm tra kết quả.</span><span data-en>Yes. Claude is the primary assistant, but the method is the same: provide the three sources (Base rules, client store facts, procedure for the job), brief clearly, then check the result.</span></p>
+<h3><span data-vi>Trợ lý AI có được tự gửi thư cho khách không?</span><span data-en>May the AI assistant send a letter to a client by itself?</span></h3>
+<p><span data-vi>Không. Không bao giờ gửi cho khách nếu chưa có người duyệt.</span><span data-en>No. Never send to a client without human approval.</span></p>
+<h3><span data-vi>Tôi có được chép luật nền chung vào kho khách không?</span><span data-en>May I copy the Base rules into a client store?</span></h3>
+<p><span data-vi>Không. Chỉ ghi một dòng nói kho kế thừa nền chung và một liên kết tới luật trên nền chung.</span><span data-en>No. Write only one line saying the store inherits the Base, and one link to the rules on the Base.</span></p>
+<h3><span data-vi>Giá trong phần công ty có dùng để báo giá không?</span><span data-en>Can the prices in the company area be used for a quote?</span></h3>
+<p><span data-vi>Không. Đó là số mẫu minh họa. Chỉ dùng số liệu đã được nội bộ duyệt khi gửi khách.</span><span data-en>No. They are sample illustrations. Use only internally approved figures when sending to a client.</span></p>
+<h3><span data-vi>Trợ lý đã tự đọc lại bản nháp. Có cần duyệt độc lập nữa không?</span><span data-en>The assistant already reread its draft. Is an independent review still needed?</span></h3>
+<p><span data-vi>Có. Việc người soạn tự đọc lại không được tính. Cần một cuộc trò chuyện mới đọc bản nháp.</span><span data-en>Yes. The drafter rereading its own work does not count. A fresh chat must read the draft.</span></p>
+<h3><span data-vi>Tên nút trên GitHub khác với mô tả thì sao?</span><span data-en>What if a GitHub button name differs from the description?</span></h3>
+<p><span data-vi>Tên trên màn hình chưa được kiểm lại và có thể thay đổi. Tìm nút có cùng ý nghĩa, hoặc hỏi người hướng dẫn.</span><span data-en>On-screen names were not re-checked and can change. Look for a button with the same meaning, or ask your trainer.</span></p>
+<h3><span data-vi>Cuộc trò chuyện đã rất dài và trợ lý bắt đầu quên ý trước. Làm gì?</span><span data-en>The chat is very long and the assistant starts forgetting earlier points. What should I do?</span></h3>
+<p><span data-vi>Nhờ soạn bản bàn giao bốn dòng, mở cuộc trò chuyện mới, và dán bản bàn giao vào đầu (bài 10).</span><span data-en>Ask for a four-line handoff, open a new chat, and paste the handoff at the start (lesson 10).</span></p>
+</div>
+<h3><span data-vi>Lỗi hay gặp</span><span data-en>Common mistakes</span></h3>
+<ul>
+<li><span data-vi>Dùng câu mẫu nguyên văn mà không đổi theo việc và khách đang làm.</span><span data-en>Using a sample prompt word for word without adapting it to the job and client at hand.</span></li>
+<li><span data-vi>Đặt phần riêng của khách ở đầu câu mẫu, trước phần luật và thông tin công ty.</span><span data-en>Putting the client-specific part at the start of a prompt, before the rules and company facts.</span></li>
+</ul>
+<p class="src"><span data-vi>Nguồn trong kho: <code>training/07-appendix-glossary-and-cheatsheet.md</code> và các bản đã nêu ở từng bài.</span><span data-en>Sources in the store: <code>training/07-appendix-glossary-and-cheatsheet.md</code> and the files named in each lesson.</span></p>
+</section>
+
 </main>
 </div>
-<p class="foot"><span data-vi>Trang này là một bản, không gọi mạng. Mở được trên GitHub Pages và trong bản xem Gist.</span><span data-en>This page is one file and calls no network. It opens on GitHub Pages and in a Gist preview.</span></p>
+<p class="foot"><span data-vi>Trang này là một trang duy nhất, không gọi mạng, mở được khi không có kết nối. Dữ liệu công ty và giá trên trang là dữ liệu mẫu.</span><span data-en>This page is a single file, makes no network calls, and opens without a connection. Company and price data on this page is sample data.</span></p>
 </div>
 <script>
 (function(){
