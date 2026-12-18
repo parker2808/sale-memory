@@ -92,7 +92,7 @@ privacy_check() {
   N7="$(printf '%s%s' 'github_pat' '_')"
   R4P="$(printf '%s_%s|%s-%s|%s%s|%s|%s%s|%s' \
     api key api key api key secret pass word token)"
-  PF_LOG="$(mktemp -t salepriv)"
+  PF_LOG="$(d=${TMPDIR:-/tmp}; d=${d%/}; mktemp "$d/salepriv.XXXXXX")"
   find "$ROOT" -path "$ROOT/.git" -prune -o -type f -print | while read -r PF; do
     grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' "$PF" 2>/dev/null | while read -r EM; do
       case "${EM#*@}" in example.com|example.org|example.net) ;; *)
