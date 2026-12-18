@@ -8,11 +8,11 @@ Các lệnh cài dưới đây lấy từ trang chính thức ngày 18 Dec 2026;
 
 Thứ tự: `command -v` cho `sh`, `git`, và `gitleaks`; chỉ cài phần còn thiếu; rồi chạy `sh scripts/check.sh`. Nếu cổng in `secrets-gitleaks NOT-RUN`, `gitleaks` vẫn chưa có trên đường lệnh.
 
-**sh** — `command -v sh`. Trên macOS và Linux đây là shell hệ thống; không thêm gói. Trên Windows, `sh` là shell trong Git Bash đi kèm Git for Windows từ https://git-scm.com/install/windows. Not re-checked.
+**sh** — `command -v sh`. Trên macOS và Linux đây là trình lệnh có sẵn của hệ thống; không thêm gói. Trên Windows, `sh` là trình lệnh trong Git Bash đi kèm Git for Windows từ https://git-scm.com/install/windows. Not re-checked.
 
 **git** — `command -v git`. macOS: `brew install git` hoặc `xcode-select --install`. Not re-checked. Linux Debian hoặc Ubuntu: `apt-get install git`. Not re-checked. Linux bản phát hành khác: https://git-scm.com/install/linux. Not re-checked. Windows: tải từ https://git-scm.com/install/windows. Not re-checked.
 
-**gitleaks** — `command -v gitleaks`. Nếu `command -v brew` thành công: `brew install gitleaks`. Not re-checked. Nếu `brew` không có trên macOS: giải nén `gitleaks_8.30.1_darwin_arm64.tar.gz` hoặc `gitleaks_8.30.1_darwin_x64.tar.gz` từ https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1. Linux: `gitleaks_8.30.1_linux_arm64.tar.gz` hoặc `gitleaks_8.30.1_linux_x64.tar.gz` từ cùng tag. Windows Git Bash: `gitleaks_8.30.1_windows_x64.zip` hoặc `gitleaks_8.30.1_windows_arm64.zip` từ cùng tag, rồi dùng `gitleaks.exe`. Not re-checked.
+**gitleaks** — `command -v gitleaks`. Trên macOS. Nếu `command -v brew` thành công: `brew install gitleaks`. Not re-checked. Nếu `brew` không có trên macOS: giải nén `gitleaks_8.30.1_darwin_arm64.tar.gz` hoặc `gitleaks_8.30.1_darwin_x64.tar.gz` từ https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1. Linux: `gitleaks_8.30.1_linux_arm64.tar.gz` hoặc `gitleaks_8.30.1_linux_x64.tar.gz` từ cùng trang phát hành đó. Windows Git Bash: `gitleaks_8.30.1_windows_x64.zip` hoặc `gitleaks_8.30.1_windows_arm64.zip` từ cùng trang phát hành đó, rồi dùng `gitleaks.exe`. Not re-checked.
 
 Giải nén, rồi chép chương trình vào một thư mục mà cửa sổ lệnh đã tìm. Chạy lại `command -v gitleaks`.
 
@@ -28,7 +28,7 @@ Order: `command -v` for `sh`, `git`, and `gitleaks`; install only what is missin
 
 **git** — `command -v git`. macOS: `brew install git` or `xcode-select --install`. Not re-checked. Linux Debian or Ubuntu: `apt-get install git`. Not re-checked. Other Linux distributions: https://git-scm.com/install/linux. Not re-checked. Windows: download from https://git-scm.com/install/windows. Not re-checked.
 
-**gitleaks** — `command -v gitleaks`. If `command -v brew` succeeds: `brew install gitleaks`. Not re-checked. If `brew` is missing on macOS: unpack `gitleaks_8.30.1_darwin_arm64.tar.gz` or `gitleaks_8.30.1_darwin_x64.tar.gz` from https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1. Linux: `gitleaks_8.30.1_linux_arm64.tar.gz` or `gitleaks_8.30.1_linux_x64.tar.gz` from the same tag. Windows Git Bash: `gitleaks_8.30.1_windows_x64.zip` or `gitleaks_8.30.1_windows_arm64.zip` from the same tag, then use `gitleaks.exe`. Not re-checked.
+**gitleaks** — `command -v gitleaks`. On macOS, if `command -v brew` succeeds: `brew install gitleaks`. Not re-checked. If `brew` is missing on macOS: unpack `gitleaks_8.30.1_darwin_arm64.tar.gz` or `gitleaks_8.30.1_darwin_x64.tar.gz` from https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1. Linux: `gitleaks_8.30.1_linux_arm64.tar.gz` or `gitleaks_8.30.1_linux_x64.tar.gz` from the same tag. Windows Git Bash: `gitleaks_8.30.1_windows_x64.zip` or `gitleaks_8.30.1_windows_arm64.zip` from the same tag, then use `gitleaks.exe`. Not re-checked.
 
 Unpack it, then copy the program into a folder the terminal already searches. Run `command -v gitleaks` again.
 
