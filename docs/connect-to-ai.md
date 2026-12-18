@@ -16,4 +16,4 @@ On-screen labels were not re-checked on 18 Dec 2026.
 
 1. **Base rules:** read [rules/COMMON_RULES.md](../rules/COMMON_RULES.md) and the sample company area ([PROFILE.md](../company/PROFILE.md), [PRODUCTS_AND_PRICING.md](../company/PRODUCTS_AND_PRICING.md)).
 2. **Client repo facts:** read `CLIENT_BRIEF.md` in the client repo and notes already in the client repo (not in this Base).
-3. **Task skill:** describe the skill you need in plain language; the `skills/` folder is not in the tree yet. When a skill file exists later, paste or attach that skill content to the agent the same way.
+3. **Task skill:** pick the skill under `skills/` that matches your task: [account-research](../skills/account-research/SKILL.md), [proposal-and-rfp](../skills/proposal-and-rfp/SKILL.md), [pitch-deck](../skills/pitch-deck/SKILL.md), [follow-up-email](../skills/follow-up-email/SKILL.md) or [save-to-github](../skills/save-to-github/SKILL.md). Paste or attach that skill content to the agent the same way.
