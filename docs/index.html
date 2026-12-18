@@ -37,7 +37,7 @@
 
   --header-h: 56px;
   --bottom-h: 58px;
-  --side-w: 348px;
+  --side-w: 372px;
   --measure: 68ch;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -119,6 +119,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: rgba(250, 248, 245, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
@@ -267,13 +270,13 @@ code {
 
 .side {
   position: sticky;
-  top: calc(var(--header-h) + 3px);
-  height: calc(100vh - var(--header-h) - 3px);
-  height: calc(100dvh - var(--header-h) - 3px);
+  top: calc(var(--header-h) + 3px + env(safe-area-inset-top, 0px));
+  height: calc(100vh - var(--header-h) - 3px - env(safe-area-inset-top, 0px));
+  height: calc(100dvh - var(--header-h) - 3px - env(safe-area-inset-top, 0px));
   overflow-y: auto;
   background: var(--color-surface-subtle);
   border-right: 1px solid var(--color-border);
-  padding: 12px 12px 18px;
+  padding: 12px 8px 18px;
 }
 
 .side-lbl {
@@ -298,9 +301,9 @@ code {
 .side-link {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) 16px;
-  gap: 6px;
+  gap: 5px;
   align-items: baseline;
-  padding: 5.5px 10px;
+  padding: 5.5px 6px;
   border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--color-ink-secondary);
@@ -343,7 +346,7 @@ code {
 
 .main {
   min-width: 0;
-  padding: 36px 48px 80px;
+  padding: 36px calc(48px + env(safe-area-inset-right, 0px)) 80px calc(48px + env(safe-area-inset-left, 0px));
 }
 .main-inner {
   max-width: var(--measure);
@@ -438,7 +441,7 @@ code {
 .hero-toc-link .toc-st { display: none; }
 
 section {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(var(--header-h) + 20px + env(safe-area-inset-top, 0px));
   padding-bottom: 48px;
   margin-bottom: 48px;
   border-bottom: 1px solid var(--color-border);
@@ -494,7 +497,7 @@ section h2 {
 }
 
 section h3 {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(var(--header-h) + 20px + env(safe-area-inset-top, 0px));
   margin: 30px 0 12px;
   font-size: 19px;
   line-height: 1.32;
@@ -919,7 +922,7 @@ li { margin: 6px 0; }
 }
 
 .sgrp {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: calc(var(--header-h) + 20px + env(safe-area-inset-top, 0px));
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -1155,6 +1158,8 @@ li { margin: 6px 0; }
   transform: translateY(105%);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 .sheet.open { transform: translateY(0); }
 .sheet[hidden] { display: none; }
@@ -1253,7 +1258,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
   .side { display: none; }
 
   .main {
-    padding: 24px 16px calc(var(--bottom-h) + 40px + env(safe-area-inset-bottom, 0px));
+    padding: 24px calc(16px + env(safe-area-inset-right, 0px)) calc(var(--bottom-h) + 40px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
   }
   .main-inner { max-width: 100%; }
 
@@ -1272,7 +1277,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
     background: rgba(250, 248, 245, 0.97);
     backdrop-filter: blur(8px);
     border-top: 1px solid var(--color-border);
-    padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px calc(12px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
   }
   .bbar button, .bbar a {
     min-height: 44px;
@@ -1400,20 +1405,20 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
     <div class="side-lbl"><span data-vi>Mục lục · 15 bài</span><span data-en>Contents · 15 lessons</span></div>
     <ol>
 <li><a href="#s00" data-sec="s00" class="side-link"><span class="toc-n">00</span><span class="toc-t"><span data-vi>Tổng quan và cách nghĩ</span><span data-en>Overview and mindset</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s01" data-sec="s01" class="side-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from scratch</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s02" data-sec="s02" class="side-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base store and client stores</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s03" data-sec="s03" class="side-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connecting Claude and AI</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s04" data-sec="s04" class="side-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Giving work to an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s05" data-sec="s05" class="side-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking AI drafts for accuracy</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s06" data-sec="s06" class="side-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and rule writing</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s01" data-sec="s01" class="side-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from zero</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s02" data-sec="s02" class="side-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base and client repos</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s03" data-sec="s03" class="side-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connect Claude and other AI assistants</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s04" data-sec="s04" class="side-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Briefing an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s05" data-sec="s05" class="side-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking an AI draft</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s06" data-sec="s06" class="side-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and writing a rule</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
 <li><a href="#s07" data-sec="s07" class="side-link"><span class="toc-n">07</span><span class="toc-t"><span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s08" data-sec="s08" class="side-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown and Office files</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s09" data-sec="s09" class="side-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before sending</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s10" data-sec="s10" class="side-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving turns and handoffs</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s11" data-sec="s11" class="side-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before rollout</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s12" data-sec="s12" class="side-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A sample sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s13" data-sec="s13" class="side-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and pre-send checks</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s14" data-sec="s14" class="side-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, and FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s08" data-sec="s08" class="side-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown source and Office copies</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s09" data-sec="s09" class="side-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before the end user</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s10" data-sec="s10" class="side-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving tokens and handing off</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s11" data-sec="s11" class="side-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before applying sale-memory</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s12" data-sec="s12" class="side-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A worked sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s13" data-sec="s13" class="side-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and the pre-send check</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s14" data-sec="s14" class="side-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
     </ol>
   </aside>
 
@@ -1437,20 +1442,20 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
           <div class="hero-toc-lbl"><span data-vi>15 bài · bấm để mở</span><span data-en>15 lessons · tap to jump</span></div>
           <ol class="hero-toc">
 <li><a href="#s00" data-sec="s00" class="hero-toc-link"><span class="toc-n">00</span><span class="toc-t"><span data-vi>Tổng quan và cách nghĩ</span><span data-en>Overview and mindset</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s01" data-sec="s01" class="hero-toc-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from scratch</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s02" data-sec="s02" class="hero-toc-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base store and client stores</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s03" data-sec="s03" class="hero-toc-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connecting Claude and AI</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s04" data-sec="s04" class="hero-toc-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Giving work to an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s05" data-sec="s05" class="hero-toc-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking AI drafts for accuracy</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s06" data-sec="s06" class="hero-toc-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and rule writing</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s01" data-sec="s01" class="hero-toc-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from zero</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s02" data-sec="s02" class="hero-toc-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base and client repos</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s03" data-sec="s03" class="hero-toc-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connect Claude and other AI assistants</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s04" data-sec="s04" class="hero-toc-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Briefing an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s05" data-sec="s05" class="hero-toc-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking an AI draft</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s06" data-sec="s06" class="hero-toc-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and writing a rule</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
 <li><a href="#s07" data-sec="s07" class="hero-toc-link"><span class="toc-n">07</span><span class="toc-t"><span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s08" data-sec="s08" class="hero-toc-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown and Office files</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s09" data-sec="s09" class="hero-toc-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before sending</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s10" data-sec="s10" class="hero-toc-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving turns and handoffs</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s11" data-sec="s11" class="hero-toc-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before rollout</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s12" data-sec="s12" class="hero-toc-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A sample sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s13" data-sec="s13" class="hero-toc-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and pre-send checks</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s14" data-sec="s14" class="hero-toc-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, and FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s08" data-sec="s08" class="hero-toc-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown source and Office copies</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s09" data-sec="s09" class="hero-toc-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before the end user</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s10" data-sec="s10" class="hero-toc-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving tokens and handing off</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s11" data-sec="s11" class="hero-toc-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before applying sale-memory</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s12" data-sec="s12" class="hero-toc-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A worked sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s13" data-sec="s13" class="hero-toc-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and the pre-send check</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s14" data-sec="s14" class="hero-toc-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
           </ol>
         </div>
       </div>
@@ -1481,7 +1486,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>rules/STYLE_GUIDE.md</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Cách viết một bản trong kho: mỗi bản một mục đích, song ngữ, tách sự kiện với luật.</span><span data-en>How to write a file in the store: one purpose per file, bilingual, facts kept apart from rules.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Khi bạn hoặc trợ lý thêm, sửa một bản trong kho.</span><span data-en>When you or the assistant add or change a file in the store.</span></td></tr>
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>rules/NEW_CLIENT.md</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Năm bước mở một kho riêng cho khách mới.</span><span data-en>Five steps to open a separate store for a new client.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Khi bắt đầu làm việc với một khách mới.</span><span data-en>When you start working with a new client.</span></td></tr>
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>company/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Hồ sơ công ty mẫu (<code>PROFILE.md</code>) và gói, giá mẫu (<code>PRODUCTS_AND_PRICING.md</code>). Đây là dữ liệu mẫu.</span><span data-en>Sample company profile (<code>PROFILE.md</code>) and sample packages and prices (<code>PRODUCTS_AND_PRICING.md</code>). This is sample data.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Khi soạn đề xuất, dàn ý trình bày, thư giới thiệu.</span><span data-en>When drafting a proposal, pitch outline, or introduction.</span></td></tr>
-<tr><td data-label-vi="Phần" data-label-en="Part"><code>skills/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Mười chín thủ tục lặp lại, xếp theo 6 giai đoạn bán hàng trong bài 07.</span><span data-en>Five procedures: account research, proposal and tender reply, pitch outline, follow-up letter, saving to GitHub.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Mỗi khi làm một trong mười chín việc đó.</span><span data-en>Each time you do one of those five jobs.</span></td></tr>
+<tr><td data-label-vi="Phần" data-label-en="Part"><code>skills/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Mười chín thủ tục lặp lại, xếp theo 6 giai đoạn bán hàng trong bài 07.</span><span data-en>Nineteen repeatable procedures, grouped into 6 sales stages in lesson 07.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Mỗi khi làm một trong mười chín việc đó.</span><span data-en>Each time you do one of those nineteen jobs.</span></td></tr>
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>templates/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Ba bản khởi đầu cho kho khách (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) và mô tả bản gửi khách dạng Office.</span><span data-en>Three starter files for a client store (<code>README.md</code>, <code>AGENTS.md</code>, <code>CLIENT_BRIEF.md</code>) and a description of Office files sent to clients.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Khi mở kho khách mới; khi xuất bản gửi khách.</span><span data-en>When opening a new client store; when producing a client copy.</span></td></tr>
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>docs/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Cách nối AI với kho, công cụ cần có, cách trợ lý AI làm việc và duyệt, bốn thói quen tiết kiệm lượt chữ, và trang bạn đang đọc.</span><span data-en>How to connect AI to the store, the tools needed, how agents work and review, four habits for saving tokens, and this page.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Khi cài đặt, khi tổ chức việc cho trợ lý.</span><span data-en>When setting up, and when organising work for the assistant.</span></td></tr>
 <tr><td data-label-vi="Phần" data-label-en="Part"><code>training/</code></td><td data-label-vi="Chứa gì" data-label-en="What it holds"><span data-vi>Tám bài đào tạo ngắn, từ 00 đến 07.</span><span data-en>Eight short training lessons, 00 to 07.</span></td><td data-label-vi="Khi nào dùng" data-label-en="When you use it"><span data-vi>Để tra nhanh một ý.</span><span data-en>To look up one point quickly.</span></td></tr>
@@ -1524,7 +1529,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 <li><span data-vi>Một bản nháp của AI đã rất hay. Có được gửi thẳng cho khách không? Vì sao?</span><span data-en>An AI draft looks very good. May it go straight to the client? Why or why not?</span></li>
 </ul></div>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><span class="pn-spacer" aria-hidden="true"></span><a class="pn-card pn-next" href="#s01"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">01</span> <span data-vi>GitHub từ số không</span><span data-en>GitHub from scratch</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><span class="pn-spacer" aria-hidden="true"></span><a class="pn-card pn-next" href="#s01"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">01</span> <span data-vi>GitHub từ số không</span><span data-en>GitHub from zero</span></span></a></nav>
 </section>
 <section id="s01">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 01 / 14</span><span data-en>Lesson 01 / 14</span></span><a class="sec-link" href="#s01" aria-label="Liên kết tới bài 01 / Link to lesson 01"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1542,14 +1547,14 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 <div class="tbl"><table class="analogies">
 <thead><tr><th><span data-vi>Từ</span><span data-en>Term</span></th><th><span data-vi>Hình ảnh</span><span data-en>Picture</span></th><th><span data-vi>Nghĩa trong công việc</span><span data-en>Meaning in your work</span></th></tr></thead>
 <tbody>
-<tr><td>repo</td><td><span data-vi>Một tủ hồ sơ</span><span data-en>A filing cabinet</span></td><td><span data-vi>Kho chứa toàn bộ tài liệu của một dự án hoặc một khách, lưu trên GitHub.</span><span data-en>The store holding all documents of one project or one client, kept on GitHub.</span></td></tr>
-<tr><td><span data-vi>thư mục</span><span data-en>folder</span></td><td><span data-vi>Một ngăn kéo trong tủ</span><span data-en>A drawer in the cabinet</span></td><td><span data-vi>Nhóm các bản cùng loại, ví dụ ngăn <code>rules/</code> chứa luật, ngăn <code>skills/</code> chứa thủ tục.</span><span data-en>A group of related files, for example the <code>rules/</code> drawer holds rules and the <code>skills/</code> drawer holds procedures.</span></td></tr>
-<tr><td><span data-vi>bản Markdown</span><span data-en>Markdown file</span></td><td><span data-vi>Một trang tài liệu</span><span data-en>One document page</span></td><td><span data-vi>Một bản văn bản thuần, tên kết thúc bằng <code>.md</code>. Dấu như <code>#</code> hay <code>**</code> chỉ để làm tiêu đề hoặc in đậm; bạn vẫn đọc được như văn bản thường.</span><span data-en>A plain-text file whose name ends in <code>.md</code>. Marks such as <code>#</code> or <code>**</code> only make a heading or bold text; you can still read it like normal text.</span></td></tr>
-<tr><td>commit</td><td><span data-vi>Lần lưu có ghi chú ai đổi gì, lúc nào</span><span data-en>A save with a note of who changed what and when</span></td><td><span data-vi>Mỗi lần lưu trên GitHub tạo một mốc có ghi chú ngắn, tên người lưu và thời điểm.</span><span data-en>Each save on GitHub creates a point with a short note, the name of the person who saved, and the time.</span></td></tr>
-<tr><td><span data-vi>lịch sử</span><span data-en>history</span></td><td><span data-vi>Chồng bản cũ trong ngăn kéo</span><span data-en>The stack of older copies in the drawer</span></td><td><span data-vi>Danh sách các lần lưu trước. Bạn xem lại được bản ở một thời điểm cũ và biết ai đã sửa.</span><span data-en>The list of earlier saves. You can look back at the file as it was at an earlier time and see who changed it.</span></td></tr>
-<tr><td><span data-vi>nhánh</span><span data-en>branch</span></td><td><span data-vi>Bản photocopy mang ra bàn riêng để sửa</span><span data-en>A photocopy taken to a separate desk to edit</span></td><td><span data-vi>Một dòng làm việc tách khỏi bản chính, để thử thay đổi mà chưa đụng bản chính.</span><span data-en>A working line split from the main copy, to try a change without touching the main copy.</span></td></tr>
-<tr><td>pull request</td><td><span data-vi>Gửi bản sửa cho người khác xem trước khi đưa vào hồ sơ gốc</span><span data-en>Sending an edit for someone to review before it joins the master file</span></td><td><span data-vi>Yêu cầu duyệt: đồng nghiệp xem thay đổi, góp ý, rồi mới cho vào bản chính.</span><span data-en>A review request: a colleague looks at the change, comments, and only then lets it into the main copy.</span></td></tr>
-<tr><td><span data-vi>riêng tư / công khai</span><span data-en>private / public</span></td><td><span data-vi>Tủ có khóa / tủ đặt ngoài hành lang</span><span data-en>A locked cabinet / a cabinet in the corridor</span></td><td><span data-vi>Kho riêng tư chỉ người được mời mới xem được. Kho công khai thì ai cũng xem được.</span><span data-en>Only invited people can see a private store. Anyone can see a public store.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term">repo</td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Một tủ hồ sơ</span><span data-en>A filing cabinet</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Kho chứa toàn bộ tài liệu của một dự án hoặc một khách, lưu trên GitHub.</span><span data-en>The store holding all documents of one project or one client, kept on GitHub.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term"><span data-vi>thư mục</span><span data-en>folder</span></td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Một ngăn kéo trong tủ</span><span data-en>A drawer in the cabinet</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Nhóm các bản cùng loại, ví dụ ngăn <code>rules/</code> chứa luật, ngăn <code>skills/</code> chứa thủ tục.</span><span data-en>A group of related files, for example the <code>rules/</code> drawer holds rules and the <code>skills/</code> drawer holds procedures.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term"><span data-vi>bản Markdown</span><span data-en>Markdown file</span></td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Một trang tài liệu</span><span data-en>One document page</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Một bản văn bản thuần, tên kết thúc bằng <code>.md</code>. Dấu như <code>#</code> hay <code>**</code> chỉ để làm tiêu đề hoặc in đậm; bạn vẫn đọc được như văn bản thường.</span><span data-en>A plain-text file whose name ends in <code>.md</code>. Marks such as <code>#</code> or <code>**</code> only make a heading or bold text; you can still read it like normal text.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term">commit</td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Lần lưu có ghi chú ai đổi gì, lúc nào</span><span data-en>A save with a note of who changed what and when</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Mỗi lần lưu trên GitHub tạo một mốc có ghi chú ngắn, tên người lưu và thời điểm.</span><span data-en>Each save on GitHub creates a point with a short note, the name of the person who saved, and the time.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term"><span data-vi>lịch sử</span><span data-en>history</span></td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Chồng bản cũ trong ngăn kéo</span><span data-en>The stack of older copies in the drawer</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Danh sách các lần lưu trước. Bạn xem lại được bản ở một thời điểm cũ và biết ai đã sửa.</span><span data-en>The list of earlier saves. You can look back at the file as it was at an earlier time and see who changed it.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term"><span data-vi>nhánh</span><span data-en>branch</span></td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Bản photocopy mang ra bàn riêng để sửa</span><span data-en>A photocopy taken to a separate desk to edit</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Một dòng làm việc tách khỏi bản chính, để thử thay đổi mà chưa đụng bản chính.</span><span data-en>A working line split from the main copy, to try a change without touching the main copy.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term">pull request</td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Gửi bản sửa cho người khác xem trước khi đưa vào hồ sơ gốc</span><span data-en>Sending an edit for someone to review before it joins the master file</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Yêu cầu duyệt: đồng nghiệp xem thay đổi, góp ý, rồi mới cho vào bản chính.</span><span data-en>A review request: a colleague looks at the change, comments, and only then lets it into the main copy.</span></td></tr>
+<tr><td data-label-vi="Từ" data-label-en="Term"><span data-vi>riêng tư / công khai</span><span data-en>private / public</span></td><td data-label-vi="Hình ảnh" data-label-en="Picture"><span data-vi>Tủ có khóa / tủ đặt ngoài hành lang</span><span data-en>A locked cabinet / a cabinet in the corridor</span></td><td data-label-vi="Nghĩa trong công việc" data-label-en="Meaning in your work"><span data-vi>Kho riêng tư chỉ người được mời mới xem được. Kho công khai thì ai cũng xem được.</span><span data-en>Only invited people can see a private store. Anyone can see a public store.</span></td></tr>
 </tbody></table></div>
 
 <div class="warn callout"><p><span data-vi><strong>Về tên nút trên màn hình:</strong> tên các nút và mục trên GitHub chưa được kiểm lại vào ngày 18/12/2026, và giao diện có thể đổi theo thời gian. Vì vậy bài này mô tả <em>việc cần làm</em> thay vì bắt bạn tìm đúng một chữ. Nếu không thấy đúng chữ như mô tả, hãy tìm nút có ý nghĩa tương tự, hoặc hỏi người hướng dẫn.</span><span data-en><strong>About on-screen button names:</strong> the names of GitHub buttons and menu items were not re-checked on 18 Dec 2026, and the layout can change over time. So this lesson describes <em>what to do</em> instead of asking you to find one exact word. If you do not see the wording described, look for a button with the same meaning, or ask your trainer.</span></p></div>
@@ -1627,7 +1632,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/01-github-from-zero.md</code>, <code>skills/save-to-github/SKILL.md</code>, <code>rules/NEW_CLIENT.md</code>.</span><span data-en>Sources in the store: <code>training/01-github-from-zero.md</code>, <code>skills/save-to-github/SKILL.md</code>, <code>rules/NEW_CLIENT.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s00"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">00</span> <span data-vi>Tổng quan và cách nghĩ</span><span data-en>Overview and mindset</span></span></a><a class="pn-card pn-next" href="#s02"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">02</span> <span data-vi>Nền chung và kho từng khách</span><span data-en>Base store and client stores</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s00"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">00</span> <span data-vi>Tổng quan và cách nghĩ</span><span data-en>Overview and mindset</span></span></a><a class="pn-card pn-next" href="#s02"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">02</span> <span data-vi>Nền chung và kho từng khách</span><span data-en>Base and client repos</span></span></a></nav>
 </section>
 <section id="s02">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 02 / 14</span><span data-en>Lesson 02 / 14</span></span><a class="sec-link" href="#s02" aria-label="Liên kết tới bài 02 / Link to lesson 02"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1697,7 +1702,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/02-base-and-client-repos.md</code>, <code>rules/NEW_CLIENT.md</code>, <code>templates/client-repo/</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>training/02-base-and-client-repos.md</code>, <code>rules/NEW_CLIENT.md</code>, <code>templates/client-repo/</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s01"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">01</span> <span data-vi>GitHub từ số không</span><span data-en>GitHub from scratch</span></span></a><a class="pn-card pn-next" href="#s03"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">03</span> <span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connecting Claude and AI</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s01"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">01</span> <span data-vi>GitHub từ số không</span><span data-en>GitHub from zero</span></span></a><a class="pn-card pn-next" href="#s03"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">03</span> <span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connect Claude and other AI assistants</span></span></a></nav>
 </section>
 <section id="s03">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 03 / 14</span><span data-en>Lesson 03 / 14</span></span><a class="sec-link" href="#s03" aria-label="Liên kết tới bài 03 / Link to lesson 03"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1758,7 +1763,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>docs/connect-to-ai.md</code>, <code>training/03-connect-claude-and-ai.md</code>, <code>templates/client-repo/AGENTS.md</code>.</span><span data-en>Sources in the store: <code>docs/connect-to-ai.md</code>, <code>training/03-connect-claude-and-ai.md</code>, <code>templates/client-repo/AGENTS.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s02"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">02</span> <span data-vi>Nền chung và kho từng khách</span><span data-en>Base store and client stores</span></span></a><a class="pn-card pn-next" href="#s04"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">04</span> <span data-vi>Giao việc cho trợ lý AI</span><span data-en>Giving work to an AI assistant</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s02"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">02</span> <span data-vi>Nền chung và kho từng khách</span><span data-en>Base and client repos</span></span></a><a class="pn-card pn-next" href="#s04"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">04</span> <span data-vi>Giao việc cho trợ lý AI</span><span data-en>Briefing an AI assistant</span></span></a></nav>
 </section>
 <section id="s04">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 04 / 14</span><span data-en>Lesson 04 / 14</span></span><a class="sec-link" href="#s04" aria-label="Liên kết tới bài 04 / Link to lesson 04"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1820,7 +1825,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>skills/follow-up-email/SKILL.md</code>, <code>skills/proposal-and-rfp/SKILL.md</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s03"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">03</span> <span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connecting Claude and AI</span></span></a><a class="pn-card pn-next" href="#s05"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">05</span> <span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking AI drafts for accuracy</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s03"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">03</span> <span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connect Claude and other AI assistants</span></span></a><a class="pn-card pn-next" href="#s05"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">05</span> <span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking an AI draft</span></span></a></nav>
 </section>
 <section id="s05">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 05 / 14</span><span data-en>Lesson 05 / 14</span></span><a class="sec-link" href="#s05" aria-label="Liên kết tới bài 05 / Link to lesson 05"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1891,7 +1896,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>company/PROFILE.md</code>, <code>company/PRODUCTS_AND_PRICING.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>company/PROFILE.md</code>, <code>company/PRODUCTS_AND_PRICING.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s04"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">04</span> <span data-vi>Giao việc cho trợ lý AI</span><span data-en>Giving work to an AI assistant</span></span></a><a class="pn-card pn-next" href="#s06"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">06</span> <span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and rule writing</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s04"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">04</span> <span data-vi>Giao việc cho trợ lý AI</span><span data-en>Briefing an AI assistant</span></span></a><a class="pn-card pn-next" href="#s06"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">06</span> <span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and writing a rule</span></span></a></nav>
 </section>
 <section id="s06">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 06 / 14</span><span data-en>Lesson 06 / 14</span></span><a class="sec-link" href="#s06" aria-label="Liên kết tới bài 06 / Link to lesson 06"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -1968,7 +1973,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>rules/STYLE_GUIDE.md</code>, <code>archive/README.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>rules/STYLE_GUIDE.md</code>, <code>archive/README.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s05"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">05</span> <span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking AI drafts for accuracy</span></span></a><a class="pn-card pn-next" href="#s07"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">07</span> <span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s05"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">05</span> <span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking an AI draft</span></span></a><a class="pn-card pn-next" href="#s07"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">07</span> <span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span></a></nav>
 </section>
 <section id="s07">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 07 / 14</span><span data-en>Lesson 07 / 14</span></span><a class="sec-link" href="#s07" aria-label="Liên kết tới bài 07 / Link to lesson 07"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2271,7 +2276,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: 19 thủ tục trong <code>skills/*/SKILL.vi.md</code> và <code>skills/*/SKILL.md</code>.</span><span data-en>Sources in the store: 19 procedures in <code>skills/*/SKILL.md</code> and <code>skills/*/SKILL.vi.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s06"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">06</span> <span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and rule writing</span></span></a><a class="pn-card pn-next" href="#s08"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">08</span> <span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown and Office files</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s06"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">06</span> <span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and writing a rule</span></span></a><a class="pn-card pn-next" href="#s08"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">08</span> <span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown source and Office copies</span></span></a></nav>
 </section>
 <section id="s08">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 08 / 14</span><span data-en>Lesson 08 / 14</span></span><a class="sec-link" href="#s08" aria-label="Liên kết tới bài 08 / Link to lesson 08"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2331,7 +2336,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>rules/COMMON_RULES.md</code>, <code>templates/office/DELIVERABLE_SPECS.md</code>, <code>training/05-office-deliverables.md</code>, <code>rules/STYLE_GUIDE.md</code>.</span><span data-en>Sources in the store: <code>rules/COMMON_RULES.md</code>, <code>templates/office/DELIVERABLE_SPECS.md</code>, <code>training/05-office-deliverables.md</code>, <code>rules/STYLE_GUIDE.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s07"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">07</span> <span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span></a><a class="pn-card pn-next" href="#s09"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">09</span> <span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before sending</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s07"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">07</span> <span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span></a><a class="pn-card pn-next" href="#s09"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">09</span> <span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before the end user</span></span></a></nav>
 </section>
 <section id="s09">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 09 / 14</span><span data-en>Lesson 09 / 14</span></span><a class="sec-link" href="#s09" aria-label="Liên kết tới bài 09 / Link to lesson 09"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2393,7 +2398,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>docs/agent-work.md</code>, <code>rules/COMMON_RULES.md</code>.</span><span data-en>Sources in the store: <code>docs/agent-work.md</code>, <code>rules/COMMON_RULES.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s08"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">08</span> <span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown and Office files</span></span></a><a class="pn-card pn-next" href="#s10"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">10</span> <span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving turns and handoffs</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s08"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">08</span> <span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown source and Office copies</span></span></a><a class="pn-card pn-next" href="#s10"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">10</span> <span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving tokens and handing off</span></span></a></nav>
 </section>
 <section id="s10">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 10 / 14</span><span data-en>Lesson 10 / 14</span></span><a class="sec-link" href="#s10" aria-label="Liên kết tới bài 10 / Link to lesson 10"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2448,7 +2453,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>docs/token-habits.md</code>, <code>docs/agent-work.md</code>.</span><span data-en>Sources in the store: <code>docs/token-habits.md</code>, <code>docs/agent-work.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s09"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">09</span> <span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before sending</span></span></a><a class="pn-card pn-next" href="#s11"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">11</span> <span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before rollout</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s09"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">09</span> <span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before the end user</span></span></a><a class="pn-card pn-next" href="#s11"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">11</span> <span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before applying sale-memory</span></span></a></nav>
 </section>
 <section id="s11">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 11 / 14</span><span data-en>Lesson 11 / 14</span></span><a class="sec-link" href="#s11" aria-label="Liên kết tới bài 11 / Link to lesson 11"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2493,7 +2498,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>docs/requirements.md</code>, <code>scripts/check.sh</code>, <code>AGENTS.md</code>.</span><span data-en>Sources in the store: <code>docs/requirements.md</code>, <code>scripts/check.sh</code>, <code>AGENTS.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s10"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">10</span> <span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving turns and handoffs</span></span></a><a class="pn-card pn-next" href="#s12"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">12</span> <span data-vi>Một ngày bán hàng mẫu</span><span data-en>A sample sales day</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s10"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">10</span> <span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving tokens and handing off</span></span></a><a class="pn-card pn-next" href="#s12"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">12</span> <span data-vi>Một ngày bán hàng mẫu</span><span data-en>A worked sales day</span></span></a></nav>
 </section>
 <section id="s12">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 12 / 14</span><span data-en>Lesson 12 / 14</span></span><a class="sec-link" href="#s12" aria-label="Liên kết tới bài 12 / Link to lesson 12"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2554,7 +2559,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/04-daily-sales-workflows.md</code>, mười chín thủ tục trong <code>skills/</code>, <code>templates/client-repo/CLIENT_BRIEF.md</code>, <code>company/</code>.</span><span data-en>Sources in the store: <code>training/04-daily-sales-workflows.md</code>, the nineteen procedures in <code>skills/</code>, <code>templates/client-repo/CLIENT_BRIEF.md</code>, <code>company/</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s11"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">11</span> <span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before rollout</span></span></a><a class="pn-card pn-next" href="#s13"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">13</span> <span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and pre-send checks</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s11"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">11</span> <span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before applying sale-memory</span></span></a><a class="pn-card pn-next" href="#s13"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">13</span> <span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and the pre-send check</span></span></a></nav>
 </section>
 <section id="s13">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 13 / 14</span><span data-en>Lesson 13 / 14</span></span><a class="sec-link" href="#s13" aria-label="Liên kết tới bài 13 / Link to lesson 13"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2594,7 +2599,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span><span data-en>Sources in the store: <code>training/06-privacy-and-review-checklist.md</code>, <code>rules/COMMON_RULES.md</code>, <code>docs/agent-work.md</code>.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s12"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">12</span> <span data-vi>Một ngày bán hàng mẫu</span><span data-en>A sample sales day</span></span></a><a class="pn-card pn-next" href="#s14"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">14</span> <span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, and FAQ</span></span></a></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s12"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">12</span> <span data-vi>Một ngày bán hàng mẫu</span><span data-en>A worked sales day</span></span></a><a class="pn-card pn-next" href="#s14"><span class="pn-dir"><span data-vi>Bài sau ›</span><span data-en>Next ›</span></span><span class="pn-title"><span class="pn-n">14</span> <span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, FAQ</span></span></a></nav>
 </section>
 <section id="s14">
 <div class="sec-kicker"><span class="sec-num"><span data-vi>Bài 14 / 14</span><span data-en>Lesson 14 / 14</span></span><a class="sec-link" href="#s14" aria-label="Liên kết tới bài 14 / Link to lesson 14"><span data-vi># liên kết</span><span data-en># link</span></a></div>
@@ -2640,7 +2645,6 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 <div class="card"><span class="skill">save-to-github</span>
 <p class="copy-text" id="p-sg"><span data-vi>Nói bản viết nào đã được duyệt để lưu lên GitHub.</span><span data-en>Say which approved file to save.</span></p>
 <button type="button" class="copy-btn" data-target="p-sg"><span data-vi>Sao chép</span><span data-en>Copy</span></button></div>
-<p class="copy-status" id="copy-status" aria-live="polite"></p>
 
 <div class="faq">
 <h3 id="s14-h3"><span data-vi>Hỏi đáp</span><span data-en>FAQ</span></h3>
@@ -2668,7 +2672,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
 </ul></div>
 <p class="src"><span data-vi>Nguồn trong kho: <code>training/07-appendix-glossary-and-cheatsheet.md</code> và các bản đã nêu ở từng bài.</span><span data-en>Sources in the store: <code>training/07-appendix-glossary-and-cheatsheet.md</code> and the files named in each lesson.</span></p>
 
-<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s13"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">13</span> <span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and pre-send checks</span></span></a><span class="pn-spacer" aria-hidden="true"></span></nav>
+<nav class="pn-nav" aria-label="Điều hướng bài / Lesson navigation"><a class="pn-card pn-prev" href="#s13"><span class="pn-dir"><span data-vi>‹ Bài trước</span><span data-en>‹ Previous</span></span><span class="pn-title"><span class="pn-n">13</span> <span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and the pre-send check</span></span></a><span class="pn-spacer" aria-hidden="true"></span></nav>
 </section>
 
       <footer class="foot">
@@ -2695,20 +2699,20 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
   </div>
   <ol class="sheet-list">
 <li><a href="#s00" data-sec="s00" class="sheet-link"><span class="toc-n">00</span><span class="toc-t"><span data-vi>Tổng quan và cách nghĩ</span><span data-en>Overview and mindset</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s01" data-sec="s01" class="sheet-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from scratch</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s02" data-sec="s02" class="sheet-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base store and client stores</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s03" data-sec="s03" class="sheet-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connecting Claude and AI</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s04" data-sec="s04" class="sheet-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Giving work to an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s05" data-sec="s05" class="sheet-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking AI drafts for accuracy</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s06" data-sec="s06" class="sheet-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and rule writing</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s01" data-sec="s01" class="sheet-link"><span class="toc-n">01</span><span class="toc-t"><span data-vi>GitHub từ số không</span><span data-en>GitHub from zero</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s02" data-sec="s02" class="sheet-link"><span class="toc-n">02</span><span class="toc-t"><span data-vi>Nền chung và kho từng khách</span><span data-en>Base and client repos</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s03" data-sec="s03" class="sheet-link"><span class="toc-n">03</span><span class="toc-t"><span data-vi>Nối Claude và trợ lý AI khác</span><span data-en>Connect Claude and other AI assistants</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s04" data-sec="s04" class="sheet-link"><span class="toc-n">04</span><span class="toc-t"><span data-vi>Giao việc cho trợ lý AI</span><span data-en>Briefing an AI assistant</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s05" data-sec="s05" class="sheet-link"><span class="toc-n">05</span><span class="toc-t"><span data-vi>Kiểm chứng bản nháp của AI</span><span data-en>Checking an AI draft</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s06" data-sec="s06" class="sheet-link"><span class="toc-n">06</span><span class="toc-t"><span data-vi>Sự kiện, luật, và cách viết luật</span><span data-en>Facts, rules, and writing a rule</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
 <li><a href="#s07" data-sec="s07" class="sheet-link"><span class="toc-n">07</span><span class="toc-t"><span data-vi>Thủ tục lặp lại</span><span data-en>Repeatable procedures</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s08" data-sec="s08" class="sheet-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown and Office files</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s09" data-sec="s09" class="sheet-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before sending</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s10" data-sec="s10" class="sheet-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving turns and handoffs</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s11" data-sec="s11" class="sheet-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before rollout</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s12" data-sec="s12" class="sheet-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A sample sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s13" data-sec="s13" class="sheet-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and pre-send checks</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
-<li><a href="#s14" data-sec="s14" class="sheet-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, and FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s08" data-sec="s08" class="sheet-link"><span class="toc-n">08</span><span class="toc-t"><span data-vi>Bản Markdown và bản Office</span><span data-en>Markdown source and Office copies</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s09" data-sec="s09" class="sheet-link"><span class="toc-n">09</span><span class="toc-t"><span data-vi>Duyệt độc lập trước người dùng cuối</span><span data-en>Independent review before the end user</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s10" data-sec="s10" class="sheet-link"><span class="toc-n">10</span><span class="toc-t"><span data-vi>Tiết kiệm lượt chữ và bàn giao</span><span data-en>Saving tokens and handing off</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s11" data-sec="s11" class="sheet-link"><span class="toc-n">11</span><span class="toc-t"><span data-vi>Công cụ cần có trước khi áp dụng</span><span data-en>Tools needed before applying sale-memory</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s12" data-sec="s12" class="sheet-link"><span class="toc-n">12</span><span class="toc-t"><span data-vi>Một ngày bán hàng mẫu</span><span data-en>A worked sales day</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s13" data-sec="s13" class="sheet-link"><span class="toc-n">13</span><span class="toc-t"><span data-vi>Riêng tư và kiểm tra trước khi gửi</span><span data-en>Privacy and the pre-send check</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
+<li><a href="#s14" data-sec="s14" class="sheet-link"><span class="toc-n">14</span><span class="toc-t"><span data-vi>Từ vựng, câu mẫu, hỏi đáp</span><span data-en>Glossary, prompts, FAQ</span></span><span class="toc-st" aria-hidden="true"></span></a></li>
   </ol>
 </div>
 
@@ -2733,6 +2737,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
   var openBtns = [document.getElementById('toc-open-top'), document.getElementById('toc-open-bot')];
   var closeBtn = document.getElementById('toc-close');
   var lastOpener = null;
+  var pendingTargetId = null;
 
   var titlesVi = [
     "Tổng quan và cách nghĩ", "GitHub từ số không", "Nền chung và kho từng khách",
@@ -2742,11 +2747,11 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
     "Một ngày bán hàng mẫu", "Riêng tư và kiểm tra trước khi gửi", "Từ vựng, câu mẫu, hỏi đáp"
   ];
   var titlesEn = [
-    "Overview and mindset", "GitHub from scratch", "Base store and client stores",
-    "Connecting Claude and AI", "Giving work to an AI assistant", "Checking AI drafts for accuracy",
-    "Facts, rules, and rule writing", "Repeatable procedures", "Markdown and Office files",
-    "Independent review before sending", "Saving turns and handoffs", "Tools needed before rollout",
-    "A sample sales day", "Privacy and pre-send checks", "Glossary, prompts, and FAQ"
+    "Overview and mindset", "GitHub from zero", "Base and client repos",
+    "Connect Claude and other AI assistants", "Briefing an AI assistant", "Checking an AI draft",
+    "Facts, rules, and writing a rule", "Repeatable procedures", "Markdown source and Office copies",
+    "Independent review before the end user", "Saving tokens and handing off", "Tools needed before applying sale-memory",
+    "A worked sales day", "Privacy and the pre-send check", "Glossary, prompts, FAQ"
   ];
 
   var activeIdx = 0;
@@ -2868,6 +2873,21 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
     }
   });
 
+  function setBackgroundInert(on) {
+    var bg = [document.querySelector('header.top'), document.querySelector('.layout'), document.querySelector('.bbar'), document.querySelector('.skip-link')];
+    for (var i = 0; i < bg.length; i++) {
+      if (!bg[i]) continue;
+      if (on) bg[i].setAttribute('inert', '');
+      else bg[i].removeAttribute('inert');
+    }
+  }
+
+  function sheetFocusables() {
+    return Array.prototype.slice.call(tocSheet.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+  }
+
   function openSheet(opener) {
     lastOpener = opener || null;
     tocSheet.hidden = false;
@@ -2879,6 +2899,7 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
       if (openBtns[i]) openBtns[i].setAttribute('aria-expanded', 'true');
     }
     document.body.style.overflow = 'hidden';
+    setBackgroundInert(true);
     if (closeBtn) closeBtn.focus();
   }
 
@@ -2889,10 +2910,21 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
       if (openBtns[i]) openBtns[i].setAttribute('aria-expanded', 'false');
     }
     document.body.style.overflow = '';
+    setBackgroundInert(false);
     window.setTimeout(function () {
       if (!tocSheet.classList.contains('open')) tocSheet.hidden = true;
     }, 220);
     if (restoreFocus && lastOpener) lastOpener.focus();
+    else if (!restoreFocus && pendingTargetId) {
+      var targetId = pendingTargetId;
+      pendingTargetId = null;
+      // Focus after the hash jump has landed; focusing synchronously gets reset by the navigation.
+      window.setTimeout(function () {
+        var tgt = document.getElementById(targetId);
+        var h = tgt && (tgt.querySelector('h2') || tgt);
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      }, 0);
+    }
   }
 
   for (var b = 0; b < openBtns.length; b++) {
@@ -2907,13 +2939,24 @@ html[data-lang="en"] .sheet-link.active .toc-st::after { content: "reading"; }
   if (sheetBackdrop) sheetBackdrop.addEventListener('click', function () { closeSheet(true); });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && tocSheet.classList.contains('open')) {
+    if (!tocSheet.classList.contains('open')) return;
+    if (e.key === 'Escape') {
       closeSheet(true);
+      return;
+    }
+    if (e.key === 'Tab') {
+      var f = sheetFocusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], cur = document.activeElement;
+      if (!tocSheet.contains(cur)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
     }
   });
 
   for (var s = 0; s < sheetLinks.length; s++) {
     sheetLinks[s].addEventListener('click', function () {
+      pendingTargetId = this.getAttribute('data-sec');
       closeSheet(false);
     });
   }
