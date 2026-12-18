@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 English source: [CHANGELOG.md](CHANGELOG.md)
 
+- 18 Dec 2026: tách bản tiếng Việt của training module 0 đến 3 sang file .vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của skill follow-up-email và save-to-github sang file SKILL.vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của skill account-research, proposal-and-rfp và pitch-deck sang file SKILL.vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của company/ và templates/ sang file .vi.md; nguồn chỉ còn tiếng Anh.
