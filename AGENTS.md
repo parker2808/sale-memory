@@ -14,6 +14,8 @@ Công cụ cần có: [docs/requirements.md](docs/requirements.md).
 
 Cách agent làm việc: [docs/agent-work.md](docs/agent-work.md).
 
+Tiết kiệm lượt chữ: [docs/token-habits.md](docs/token-habits.md).
+
 **rules** — chính sách bán hàng và giới hạn nội dung; cập nhật khi chủ repo yêu cầu.
 
 **company** — bối cảnh công ty và sản phẩm; chỉ thông tin đã được phép chia sẻ nội bộ.
@@ -37,6 +39,8 @@ Run `sh scripts/check.sh` before commit or handoff.
 Tools you need: [docs/requirements.md](docs/requirements.md).
 
 How agents work: [docs/agent-work.md](docs/agent-work.md).
+
+Saving tokens: [docs/token-habits.md](docs/token-habits.md).
 
 **rules** — sales policy and content limits; update when the repo owner asks.
 

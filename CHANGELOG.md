@@ -3,6 +3,7 @@ What: local gate for sale-memory.
 Last updated: 18 Dec 2026.
 
 ### VN
+- 18 Dec 2026: thêm docs/token-habits.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm docs/agent-work.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
 - 18 Dec 2026: thêm docs/requirements.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
 - 18 Dec 2026: đổi mktemp sang mẫu có chữ X; đã chạy trên Linux; chưa chạy trên Windows.
@@ -20,6 +21,7 @@ Last updated: 18 Dec 2026.
 - 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
 - 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
 ### EN
+- 18 Dec 2026: add docs/token-habits.md; update README, AGENTS, and PROJECT_CONTEXT.
 - 18 Dec 2026: add docs/agent-work.md; update README, AGENTS, and PROJECT_CONTEXT.
 - 18 Dec 2026: add docs/requirements.md; update README, AGENTS, and PROJECT_CONTEXT.
 - 18 Dec 2026: point mktemp at a template with X characters; ran on Linux; not run on Windows.
