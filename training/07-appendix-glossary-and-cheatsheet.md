@@ -4,7 +4,7 @@ Last updated: 18 Dec 2026.
 
 ### VN
 
-**repo** — kho lưu file bán hàng trên GitHub.
+**repo** — kho lưu bản bán hàng trên GitHub.
 **branch** — nhánh làm việc tách khỏi bản chính để thử trước khi gộp.
 **commit** — lần lưu ghi chú lên trang web; không cần gõ lệnh trong cửa sổ đen.
 **pull request** — yêu cầu duyệt trước khi đổi vào bản chính.

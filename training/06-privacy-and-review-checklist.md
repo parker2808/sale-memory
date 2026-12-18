@@ -9,13 +9,13 @@ Trước khi dán vào GitHub hoặc vào Claude, loại bỏ nội dung nhạy 
 - bí mật đăng nhập và mã truy cập
 - thông tin liên hệ cá nhân
 - giá chưa được duyệt nội bộ
-- hai khách trong một file
+- hai khách trong một bản
 
 Trước khi gửi, tự kiểm:
 
 - không còn bí mật
 - không còn liên hệ cá nhân
-- mỗi file chỉ một khách
+- mỗi bản chỉ một khách
 
 Một người đọc trước khi khách nhận.
 

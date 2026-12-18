@@ -4,7 +4,7 @@ Last updated: 18 Dec 2026.
 
 ### VN
 
-Mở đúng skill trong thư mục skills/ cho từng bước trong ngày bán hàng.
+Mở đúng thủ tục trong thư mục skills/ cho từng bước trong ngày bán hàng.
 
 - [../skills/account-research/SKILL.md](../skills/account-research/SKILL.md) — tóm tắt đã biết gì và còn thiếu gì về khách.
 - [../skills/proposal-and-rfp/SKILL.md](../skills/proposal-and-rfp/SKILL.md) — soạn đề xuất từ sự kiện khách đã ghi.
