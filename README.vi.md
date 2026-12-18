@@ -29,6 +29,20 @@ sale-memory là nền chung cho nhân viên kinh doanh B2B phi kỹ thuật, kh�
 | Dàn ý pitch | [skills/pitch-deck/SKILL.vi.md](skills/pitch-deck/SKILL.vi.md) |
 | Email theo dõi | [skills/follow-up-email/SKILL.vi.md](skills/follow-up-email/SKILL.vi.md) |
 | Lưu lên GitHub | [skills/save-to-github/SKILL.vi.md](skills/save-to-github/SKILL.vi.md) |
+| Chuẩn bị buổi họp | [skills/meeting-prep/SKILL.vi.md](skills/meeting-prep/SKILL.vi.md) |
+| Email tiếp cận đầu tiên | [skills/outreach-email/SKILL.vi.md](skills/outreach-email/SKILL.vi.md) |
+| Ghi chú discovery | [skills/discovery-notes/SKILL.vi.md](skills/discovery-notes/SKILL.vi.md) |
+| Bản đồ người liên quan | [skills/stakeholder-map/SKILL.vi.md](skills/stakeholder-map/SKILL.vi.md) |
+| Xử lý phản đối | [skills/objection-handling/SKILL.vi.md](skills/objection-handling/SKILL.vi.md) |
+| Đánh giá cơ hội presales | [skills/presales-qualification/SKILL.vi.md](skills/presales-qualification/SKILL.vi.md) |
+| Ghi chú CRM | [skills/crm-notes/SKILL.vi.md](skills/crm-notes/SKILL.vi.md) |
+| Nghiên cứu đối thủ | [skills/competitive-research/SKILL.vi.md](skills/competitive-research/SKILL.vi.md) |
+| Nghiên cứu thị trường | [skills/market-research/SKILL.vi.md](skills/market-research/SKILL.vi.md) |
+| Bảng tuân thủ RFP | [skills/rfp-compliance-matrix/SKILL.vi.md](skills/rfp-compliance-matrix/SKILL.vi.md) |
+| Thiết kế slide | [skills/slide-design/SKILL.vi.md](skills/slide-design/SKILL.vi.md) |
+| Markdown sang Office | [skills/markdown-to-office/SKILL.vi.md](skills/markdown-to-office/SKILL.vi.md) |
+| Đề xuất Word | [skills/docx-proposal/SKILL.vi.md](skills/docx-proposal/SKILL.vi.md) |
+| Bảng giá Excel | [skills/xlsx-pricing-sheet/SKILL.vi.md](skills/xlsx-pricing-sheet/SKILL.vi.md) |
 | Bắt đầu đào tạo | [training/00-overview-and-mindset.vi.md](training/00-overview-and-mindset.vi.md) |
 | Trang đào tạo độc lập | [docs/index.html](docs/index.html) |
 | Khung repo khách | [templates/client-repo/README.vi.md](templates/client-repo/README.vi.md) |
