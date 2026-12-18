@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 English source: [CHANGELOG.md](CHANGELOG.md)
 
+- 18 Dec 2026: cổng cuối: từ chối bố cục cũ dùng chung tiêu đề VN/EN; mọi file Markdown nguồn phải chỉ tiếng Anh và trỏ tới file .vi.md của nó.
 - 18 Dec 2026: cho liên kết trong các file .vi.md trỏ tới file .vi.md tương ứng.
 - 18 Dec 2026: tách bản tiếng Việt của training module 4 đến 7 sang file .vi.md; nguồn chỉ còn tiếng Anh.
 - 18 Dec 2026: tách bản tiếng Việt của training module 0 đến 3 sang file .vi.md; nguồn chỉ còn tiếng Anh.

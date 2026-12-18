@@ -41,11 +41,7 @@ bilingual_check() {
         ;;
       *)
         if grep -qx '### VN' "$ROOT/$BF" || grep -qx '### EN' "$ROOT/$BF"; then
-          # Transition only: the old shared layout stays valid until the content is split.
-          if ! grep -qx '### VN' "$ROOT/$BF" || ! grep -qx '### EN' "$ROOT/$BF"; then
-            printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
-          fi
-          continue
+          printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return
         fi
         if LC_ALL=C.UTF-8 grep -q "[${VI_MARKS}]" "$ROOT/$BF"; then
           printf 'bilingual FAIL %s\n' "$BF"; gate_bad; rm -f "$BL_LIST"; return

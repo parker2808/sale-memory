@@ -4,6 +4,7 @@ Last updated: 18 Dec 2026.
 
 Vietnamese reference: [CHANGELOG.vi.md](CHANGELOG.vi.md)
 
+- 18 Dec 2026: final gate: reject the old shared VN/EN heading layout; every Markdown source must be English only and link to its .vi.md file.
 - 18 Dec 2026: point links inside the Vietnamese .vi.md files at the matching .vi.md files.
 - 18 Dec 2026: move the Vietnamese text of training modules 4 to 7 into .vi.md files; the sources are English only.
 - 18 Dec 2026: move the Vietnamese text of training modules 0 to 3 into .vi.md files; the sources are English only.
