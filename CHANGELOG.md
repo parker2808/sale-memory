@@ -2,27 +2,20 @@ Who: sale-memory maintainers.
 What: change log for sale-memory.
 Last updated: 18 Dec 2026.
 
-### VN
-- 18 Dec 2026: viết lại docs/index.html thành trang đào tạo song ngữ đầy đủ, 15 bài, dạy ngay trên trang.
-- 18 Dec 2026: chuyển cổng bắt buộc sang CI của pull request, hai việc chạy song song; cập nhật README, AGENTS, PROJECT_CONTEXT và requirements.
-- 18 Dec 2026: thêm docs/token-habits.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
-- 18 Dec 2026: thêm docs/agent-work.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
-- 18 Dec 2026: thêm docs/requirements.md; cập nhật README, AGENTS và PROJECT_CONTEXT.
-- 18 Dec 2026: đổi mktemp sang mẫu có chữ X; đã chạy trên Linux; chưa chạy trên Windows.
-- 18 Dec 2026: thêm docs/index.html; cập nhật README và PROJECT_CONTEXT.
-- 18 Dec 2026: thêm training module 4 đến 7.
-- 18 Dec 2026: thêm training module 0 đến 3.
-- 18 Dec 2026: thêm khung repo khách và spec file Office trong templates/.
-- 18 Dec 2026: thêm skill follow-up-email và save-to-github; cập nhật PROJECT_CONTEXT.
-- 18 Dec 2026: thêm ba skill bán hàng: account-research, proposal-and-rfp, pitch-deck.
-- 18 Dec 2026: thêm docs/connect-to-ai.md; cập nhật README và PROJECT_CONTEXT.
-- 18 Dec 2026: thêm hồ sơ công ty mẫu và sản phẩm giá mẫu trong company/.
-- 18 Dec 2026: cổng bắt buộc và kiểm tra liên kết cho COMMON_RULES và NEW_CLIENT.
-- 18 Dec 2026: thêm cổng kiểm tra cục bộ.
-- 18 Dec 2026: thêm tài liệu vào; cổng bắt buộc các file đó.
-- 18 Dec 2026: thêm STYLE_GUIDE và archive/README; cập nhật PROJECT_CONTEXT.
-- 18 Dec 2026: thêm rules/COMMON_RULES.md và rules/NEW_CLIENT.md; cập nhật AGENTS và PROJECT_CONTEXT.
-### EN
+Vietnamese reference: [CHANGELOG.vi.md](CHANGELOG.vi.md)
+
+- 18 Dec 2026: final gate: reject the old shared VN/EN heading layout; every Markdown source must be English only and link to its .vi.md file.
+- 18 Dec 2026: point links inside the Vietnamese .vi.md files at the matching .vi.md files.
+- 18 Dec 2026: move the Vietnamese text of training modules 4 to 7 into .vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of training modules 0 to 3 into .vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of the follow-up-email and save-to-github skills into SKILL.vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of the account-research, proposal-and-rfp, and pitch-deck skills into SKILL.vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of company/ and templates/ into .vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of the docs Markdown files into .vi.md files; the sources are English only.
+- 18 Dec 2026: move the Vietnamese text of STYLE_GUIDE, COMMON_RULES, NEW_CLIENT, and archive/README into .vi.md files; the sources are English only; STYLE_GUIDE and archive/README describe the English source and its .vi.md reference.
+- 18 Dec 2026: move the Vietnamese text of CHANGELOG into CHANGELOG.vi.md; the source is English only.
+- 18 Dec 2026: move the Vietnamese text of README, AGENTS, and PROJECT_CONTEXT into .vi.md files; the sources are English only; PROJECT_CONTEXT says the repo is public.
+- 18 Dec 2026: let the gate accept both the old shared layout and the new split .vi.md layout during the transition; check links in every Markdown file.
 - 18 Dec 2026: rewrite docs/index.html as a full bilingual training page, 15 lessons, taught on the page itself.
 - 18 Dec 2026: move the required gate to pull request CI, with two jobs in parallel; update README, AGENTS, PROJECT_CONTEXT, and requirements.
 - 18 Dec 2026: add docs/token-habits.md; update README, AGENTS, and PROJECT_CONTEXT.

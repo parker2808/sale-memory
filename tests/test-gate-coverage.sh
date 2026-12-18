@@ -45,29 +45,56 @@ take() {
 
 trap 'rm -rf "$TD"' EXIT
 
+# Language split: the final gate accepts only the English source plus .vi.md
+# layout, and rejects the old shared layout. Later cases cover mixed content, a missing
+# Vietnamese reference, an orphan .vi.md, and links outside the old file list.
+split_pair() {
+  SP_DIR="$(dirname "$TD/$1")"
+  mkdir -p "$SP_DIR"
+  SP_BASE="$(basename "$1")"
+  SP_VI="${SP_BASE%.md}.vi.md"
+  SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${SP_B}${SP_P}${SP_VI})" \
+    '- gate stub en.' > "$TD/$1"
+  printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+    'Last updated: 18 Dec 2026.' "English source: [x${SP_B}${SP_P}${SP_BASE})" \
+    '- gate stub vn.' > "$TD/${1%.md}.vi.md"
+}
+
 entry_stubs() {
+  NC_B="$(printf '%s' ']')"; NC_P="$(printf '%s' '(')";
   mkdir -p "$TD/docs" "$TD/rules" "$TD/archive"
   for EP in README.md AGENTS.md PROJECT_CONTEXT.md; do
     printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-      'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/$EP"
+      'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}${EP%.md}.vi.md)" '- gate stub en.' > "$TD/$EP"
+    printf '%s\n' "English source: [x${NC_B}${NC_P}$EP)" '- gate stub vn.' > "$TD/${EP%.md}.vi.md"
   done
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/docs/LESSONS.md"
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}LESSONS.vi.md)" '- gate stub en.' > "$TD/docs/LESSONS.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}LESSONS.md)" '- gate stub vn.' > "$TD/docs/LESSONS.vi.md"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}STYLE_GUIDE.vi.md)" '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}STYLE_GUIDE.md)" '- gate stub vn.' > "$TD/rules/STYLE_GUIDE.vi.md"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/archive/README.md"
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}README.vi.md)" '- gate stub en.' > "$TD/archive/README.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}README.md)" '- gate stub vn.' > "$TD/archive/README.vi.md"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/rules/COMMON_RULES.md"
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}COMMON_RULES.vi.md)" '- gate stub en.' > "$TD/rules/COMMON_RULES.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}COMMON_RULES.md)" '- gate stub vn.' > "$TD/rules/COMMON_RULES.vi.md"
   NC_B="$(printf '%s' ']')"; NC_P="$(printf '%s' '(')"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}NEW_CLIENT.vi.md)" \
     "- ref [x${NC_B}${NC_P}COMMON_RULES.md)" '- gate stub en.' > "$TD/rules/NEW_CLIENT.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}NEW_CLIENT.md)" '- gate stub vn.' > "$TD/rules/NEW_CLIENT.vi.md"
 }
+
+NC_B="$(printf '%s' ']')"; NC_P="$(printf '%s' '(')"
 
 cl() {
   printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- x' '### EN' '- x' > "$TD/CHANGELOG.md"
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}CHANGELOG.vi.md)" '- x' > "$TD/CHANGELOG.md"
+  printf '%s\n' "English source: [x${NC_B}${NC_P}CHANGELOG.md)" '- x' > "$TD/CHANGELOG.vi.md"
   entry_stubs
 }
 
@@ -87,8 +114,8 @@ echo "$OUT" | grep 'privacy RAN' && exit 1
 newtd
 printf '2026-12-18 ok name@example.com sentence password\n' > "$TD/ok.txt"
 printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- 18 Dec 2026: thêm cổng kiểm tra cục bộ.' \
-  '### EN' '- 18 Dec 2026: add the local gate.' > "$TD/CHANGELOG.md"
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${NC_B}${NC_P}CHANGELOG.vi.md)" '- 18 Dec 2026: add the local gate.' > "$TD/CHANGELOG.md"
+printf '%s\n' "English source: [x${NC_B}${NC_P}CHANGELOG.md)" '- 18 Dec 2026: thêm cổng kiểm tra cục bộ.' > "$TD/CHANGELOG.vi.md"
 entry_stubs
 take
 [ "$RC" -eq 0 ] || exit 1
@@ -120,7 +147,7 @@ echo "$OUT" | grep 'privacy RAN' && exit 1
 
 newtd
 printf '%s\n' 'Who: sale-memory maintainers.' 'What: local gate for sale-memory.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- x' > "$TD/CHANGELOG.md"
+  'Last updated: 18 Dec 2026.' '### VN' '- x' '### EN' '- x' > "$TD/CHANGELOG.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'bilingual FAIL CHANGELOG.md' || exit 1
@@ -151,7 +178,7 @@ echo "$OUT" | grep 'privacy RAN' && exit 1
 
 newtd; cl
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/AGENTS.md"
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/AGENTS.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'bilingual FAIL AGENTS.md' || exit 1
@@ -169,7 +196,7 @@ done
 newtd; cl
 LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${LK_B}${LK_P}README.vi.md)" \
   "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/README.md"
 take
 [ "$RC" -ne 0 ] || exit 1
@@ -186,7 +213,7 @@ for OM in rules/STYLE_GUIDE.md archive/README.md; do
 done
 newtd; cl
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/archive/README.md"
+  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/archive/README.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'bilingual FAIL archive/README.md' || exit 1
@@ -195,7 +222,7 @@ echo "$OUT" | grep 'bilingual RAN' && exit 1
 newtd; cl
 LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${LK_B}${LK_P}STYLE_GUIDE.vi.md)" \
   "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/rules/STYLE_GUIDE.md"
 take
 [ "$RC" -ne 0 ] || exit 1
@@ -214,7 +241,7 @@ done
 for OM in rules/COMMON_RULES.md rules/NEW_CLIENT.md; do
   newtd; cl
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' > "$TD/$OM"
+    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' '- gate stub en.' > "$TD/$OM"
   take
   [ "$RC" -ne 0 ] || exit 1
   echo "$OUT" | grep -qx "bilingual FAIL ${OM}" || exit 1
@@ -223,9 +250,10 @@ done
 
 for OM in rules/COMMON_RULES.md rules/NEW_CLIENT.md; do
   newtd; cl
+  OM_BASE="$(basename "$OM")"
   LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"; LK_T="missing-target.md"
   printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-    'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+    'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${LK_B}${LK_P}${OM_BASE%.md}.vi.md)" \
     "- bad [x${LK_B}${LK_P}${LK_T})" '- gate stub en.' > "$TD/$OM"
   take
   [ "$RC" -ne 0 ] || exit 1
@@ -236,7 +264,7 @@ done
 newtd; cl
 rm -f "$TD/rules/COMMON_RULES.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- decoy vn.' '### EN' '- decoy en.' > "$TD/COMMON_RULES.md"
+  'Last updated: 18 Dec 2026.' '- decoy en.' > "$TD/COMMON_RULES.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'links FAIL COMMON_RULES.md' || exit 1
@@ -245,7 +273,7 @@ echo "$OUT" | grep 'links RAN' && exit 1
 newtd; cl
 RB_B="$(printf '%s' ']')"; RB_P="$(printf '%s' '(')"; RB_T="root-only.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${RB_B}${RB_P}README.vi.md)" \
   "- bad [x${RB_B}${RB_P}${RB_T})" '- gate stub en.' > "$TD/archive/README.md"
 printf '%s\n' 'root stub' > "$TD/$RB_T"
 take
@@ -256,7 +284,7 @@ echo "$OUT" | grep 'links RAN' && exit 1
 newtd; cl
 RB_B="$(printf '%s' ']')"; RB_P="$(printf '%s' '(')"; RB_T="root-only.md"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${RB_B}${RB_P}README.vi.md)" \
   "- bad [x${RB_B}${RB_P}${RB_T})" '- gate stub en.' > "$TD/archive/README.md"
 printf '%s\n' 'rules stub' > "$TD/rules/$RB_T"
 take
@@ -267,11 +295,80 @@ echo "$OUT" | grep 'links RAN' && exit 1
 newtd; cl
 SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"; SP_T="$(printf '%s%s' 'COMMON_RULES' '.md')"
 printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
-  'Last updated: 18 Dec 2026.' '### VN' '- gate stub vn.' '### EN' \
+  'Last updated: 18 Dec 2026.' "Vietnamese reference: [x${SP_B}${SP_P}README.vi.md)" \
   "- bad [x${SP_B}${SP_P}${SP_T})" '- gate stub en.' > "$TD/archive/README.md"
 take
 [ "$RC" -ne 0 ] || exit 1
 echo "$OUT" | grep -qx 'links FAIL COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+for SP in README.md rules/COMMON_RULES.md training/00-overview-and-mindset.md; do split_pair "$SP"; done
+take
+[ "$RC" -eq 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual RAN' || exit 1
+
+newtd; cl
+split_pair README.md
+printf '%s\n' '- Tiếng Việt còn sót.' >> "$TD/README.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL README.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair rules/COMMON_RULES.md
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' '- gate stub en.' > "$TD/rules/COMMON_RULES.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL rules/COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair rules/COMMON_RULES.md
+rm -f "$TD/rules/COMMON_RULES.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL rules/COMMON_RULES.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+SP_B="$(printf '%s' ']')"; SP_P="$(printf '%s' '(')"
+printf '%s\n' 'What: gate stub.' 'Who: sale-memory maintainers.' \
+  'Last updated: 18 Dec 2026.' "English source: [x${SP_B}${SP_P}GONE.md)" \
+  '- gate stub vn.' > "$TD/GONE.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL GONE.vi.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+split_pair CHANGELOG.md
+printf '%s\n' '- gate stub vn.' > "$TD/CHANGELOG.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'bilingual FAIL CHANGELOG.vi.md' || exit 1
+echo "$OUT" | grep 'bilingual RAN' && exit 1
+
+newtd; cl
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"
+mkdir -p "$TD/training"
+split_pair training/00-overview-and-mindset.md
+printf '%s\n' "- bad [x${LK_B}${LK_P}missing-training.md)" >> "$TD/training/00-overview-and-mindset.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-training.md' || exit 1
+echo "$OUT" | grep 'links RAN' && exit 1
+
+newtd; cl
+mkdir -p "$TD/skills/pitch-deck"
+split_pair skills/pitch-deck/SKILL.md
+LK_B="$(printf '%s' ']')"; LK_P="$(printf '%s' '(')"
+printf '%s\n' "- bad [x${LK_B}${LK_P}missing-vi-target.md)" >> "$TD/skills/pitch-deck/SKILL.vi.md"
+take
+[ "$RC" -ne 0 ] || exit 1
+echo "$OUT" | grep -qx 'links FAIL missing-vi-target.md' || exit 1
 echo "$OUT" | grep 'links RAN' && exit 1
 
 exit 0

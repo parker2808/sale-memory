@@ -2,15 +2,7 @@ What: how a Markdown draft becomes an Office file.
 Who: sale-memory maintainers.
 Last updated: 18 Dec 2026.
 
-### VN
-
-Bản viết trên GitHub là nguồn; từ đó xuất Word, PDF, PowerPoint hoặc Excel gửi khách. Chi tiết tại [../templates/office/DELIVERABLE_SPECS.md](../templates/office/DELIVERABLE_SPECS.md).
-
-Đầu ra thường gặp: đề xuất Word hoặc PDF, trình chiếu PowerPoint, bảng Excel, và thư theo dõi sau họp.
-
-Một người đọc trước khi khách nhận.
-
-### EN
+Vietnamese reference: [05-office-deliverables.vi.md](05-office-deliverables.vi.md)
 
 A draft in the repo is the source; from it you produce Office files for the client. See [../templates/office/DELIVERABLE_SPECS.md](../templates/office/DELIVERABLE_SPECS.md).
 
